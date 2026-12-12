@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asbtar-readiness-v5';
+const CACHE_NAME = 'asbtar-readiness-v6';
 const ASSETS = ['./', './index.html', './manifest.json', './README.md'];
 
 self.addEventListener('install', (event) => {
