@@ -6,28 +6,28 @@
   <meta name="theme-color" content="#6b0f1a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="تهيئة اسبطر" />
+  <meta name="apple-mobile-web-app-title" content="تهيئة أسبطر" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>تهيئة اسبطر — ثانوية أسبطر مسارات</title>
+  <title>تهيئة أسبطر — ثانوية أسبطر مسارات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --maroon: #006847;
-      --maroon-dark: #004731;
-      --gold: #c5a059;
-      --gold-light: #f4efe4;
-      --bg: #f8faf8;
+      --maroon: #6b0f1a;
+      --maroon-dark: #4a0810;
+      --gold: #c89d3c;
+      --gold-light: #f7efe0;
+      --bg: #fbf8f3;
       --card: #ffffff;
-      --text: #13231d;
-      --muted: #4e635b;
-      --border: #d5e2dc;
-      --done: #0f7648;
-      --not-done: #b4232a;
-      --warn: #b4690e;
+      --text: #221718;
+      --muted: #6b5c5e;
+      --border: #e3d3b4;
+      --done: #1f7a46;
+      --not-done: #9e2323;
+      --warn: #a66308;
       --font-ar: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
     }
 
@@ -64,7 +64,7 @@
       background: var(--bg);
     }
 
-    /* الغلاف الترحيبي — شاشة واحدة بدون تمرير يمين ويسار فوق وتحت */
+    /* 1- الغلاف بتحديثه الجديد */
     .cover-screen {
       position: fixed;
       inset: 0;
@@ -74,7 +74,7 @@
       max-height: 100dvh;
       overflow: hidden;
       z-index: 120;
-      background: radial-gradient(circle at top right, #007e57 0%, #004d35 65%, #003323 100%);
+      background: radial-gradient(circle at top right, #7e1522 0%, #4a0810 65%, #32040a 100%);
       color: #fff;
       display: flex;
       flex-direction: column;
@@ -93,48 +93,61 @@
       flex: 1 1 auto;
       min-height: 0;
       width: 100%;
-      overflow: hidden;
-      border: 1.5px solid rgba(200, 157, 60, 0.65);
+      overflow-y: auto;
+      overflow-x: hidden;
+      border: 1.5px solid rgba(200, 157, 60, 0.72);
       border-radius: 14px;
-      padding: 12px 12px 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       text-align: center;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.16) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.2) 100%);
     }
 
     .cover-top-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 11px;
+      padding: 3px 12px;
       border-radius: 999px;
       border: 1px solid var(--gold);
-      background: rgba(200, 157, 60, 0.16);
+      background: rgba(200, 157, 60, 0.18);
       color: #f9e6b8;
       font-size: 10.5px;
       font-weight: 700;
-      flex: 0 0 auto;
     }
 
-    .cover-emblem-wrap {
+    .cover-emblems-bar {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 4px;
-      flex: 0 0 auto;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
     }
 
-    .cover-logo {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-      background: #fff;
+    .emblem-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px 3px 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--gold);
+      color: var(--maroon-dark);
+      font-size: 10px;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .emblem-chip img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: contain;
+      display: block;
     }
 
     .cover-title {
@@ -146,58 +159,54 @@
     }
 
     .cover-principal {
-      margin: 1px 0;
-      padding: 2px 10px;
+      margin: 2px 0;
+      padding: 2px 11px;
       border-radius: 999px;
       background: rgba(255, 243, 207, 0.14);
-      border: 1px solid rgba(244, 214, 140, 0.65);
-      font-size: 13px;
+      border: 1px solid rgba(244, 214, 140, 0.7);
+      font-size: 12px;
       font-weight: 800;
       color: #fff3cf;
-      line-height: 1.3;
     }
 
     .cover-subtitle {
       margin: 0;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #f4d68c;
-      line-height: 1.25;
     }
 
     .cover-welcome-card {
       width: 100%;
-      max-width: 580px;
+      max-width: 600px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(200, 157, 60, 0.55);
       border-radius: 11px;
-      padding: 9px 12px;
+      padding: 8px 11px;
       text-align: right;
-      flex: 0 1 auto;
     }
 
     .cover-welcome-heading {
-      margin: 0 0 4px;
-      font-size: 12px;
+      margin: 0 0 3px;
+      font-size: 11.5px;
       font-weight: 800;
       color: #f9e2a4;
     }
 
     .cover-welcome-text {
       margin: 0;
-      font-size: 10.6px;
-      line-height: 1.5;
+      font-size: 10.5px;
+      line-height: 1.48;
       color: #f7f1e6;
     }
 
     .cover-below-welcome {
       width: 100%;
-      max-width: 580px;
+      max-width: 600px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 7px;
-      flex: 0 0 auto;
     }
 
     .cover-icons-row {
@@ -208,8 +217,8 @@
     }
 
     .cover-icon-action {
-      background: rgba(0, 0, 0, 0.24);
-      border: 1px solid rgba(200, 157, 60, 0.55);
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(200, 157, 60, 0.6);
       border-radius: 10px;
       padding: 6px 4px;
       color: #f9e6b8;
@@ -234,68 +243,67 @@
 
     .cover-enter-btn {
       width: 100%;
-      max-width: 300px;
+      max-width: 310px;
       height: 36px;
       border-radius: 999px;
-      border: 1.5px solid #f7ebd2;
-      background: linear-gradient(135deg, #d4b16a, #b38c43);
-      color: #06281c;
+      border: 1.5px solid #fff3cf;
+      background: linear-gradient(135deg, #d9ae4c, #b68624);
+      color: #2b060a;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
 
-    .cover-emblems-bar {
+    /* 2- نسق الهامش: السطر الأول اسم المدير، الثاني إعداد وتصميم */
+    .two-line-margin {
+      width: 100%;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 2px;
+      flex-direction: column;
+      gap: 1px;
+      font-weight: 700;
+      line-height: 1.3;
     }
 
-    .emblem-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px 4px 6px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1.5px solid var(--gold);
-      color: #06281c;
+    .cover-margin {
       font-size: 10px;
-      font-weight: 800;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      color: #f4dfab;
+      text-align: center;
     }
 
-    .emblem-chip img {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .cover-credit {
-      font-size: 9.5px;
-      color: #ebd6a3;
-      line-height: 1.25;
+    .fixed-footer-note {
       flex: 0 0 auto;
+      width: 100%;
+      padding: 5px 10px;
+      background: var(--gold-light);
+      border-top: 1.5px solid var(--gold);
+      color: var(--maroon-dark);
+      font-size: 10px;
     }
 
-    /* شريط علوي منسق بشعارات رسمية واسم مدرسة مكبر (دبل) */
+    .fixed-footer-note .margin-line-1 {
+      font-weight: 800;
+      color: var(--maroon-dark);
+    }
+
+    .fixed-footer-note .margin-line-2 {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* شريط علوي مضغوط بزر ثلاث خطوط */
     .top-header {
       flex: 0 0 auto;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 7px 10px;
+      gap: 6px;
+      padding: 6px 8px;
       background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
       color: #fff;
       border-bottom: 2px solid var(--gold);
@@ -304,16 +312,16 @@
     .header-left-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       min-width: 0;
     }
 
     .hamburger-btn {
       flex: 0 0 auto;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 1.5px solid var(--gold);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
       background: rgba(255, 255, 255, 0.12);
       color: #fff;
       display: inline-flex;
@@ -324,38 +332,25 @@
     }
 
     .hamburger-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
     }
 
     .brand-box {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       min-width: 0;
     }
 
-    .header-logos-pair {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 6px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-      flex: 0 0 auto;
-    }
-
     .brand-icon {
-      width: 28px;
-      height: 28px;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
-      object-fit: contain;
-      padding: 1px;
+      object-fit: cover;
+      border: 1px solid var(--gold);
       background: #fff;
       flex: 0 0 auto;
-      display: block;
     }
 
     .brand-titles {
@@ -364,13 +359,11 @@
     }
 
     .brand-title {
-      font-size: 22px;
+      font-size: 12px;
       font-weight: 800;
-      color: #fff9ea;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      letter-spacing: -0.2px;
     }
 
     .brand-sub {
@@ -402,8 +395,8 @@
     }
 
     .search-box {
-      flex: 0 1 125px;
-      min-width: 78px;
+      flex: 0 1 120px;
+      min-width: 72px;
       height: 26px;
       padding: 0 8px;
       border-radius: 999px;
@@ -414,11 +407,11 @@
       outline: none;
     }
 
-    /* القائمة الجانبية المنبثقة */
+    /* القائمة الجانبية */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 24, 17, 0.55);
+      background: rgba(24, 4, 7, 0.55);
       z-index: 90;
       opacity: 0;
       visibility: hidden;
@@ -437,7 +430,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(280px, 82vw);
+      width: min(290px, 84vw);
       max-width: 100vw;
       background: var(--card);
       border-left: 2px solid var(--gold);
@@ -490,11 +483,11 @@
       padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .drawer-group-label {
-      margin: 4px 2px 2px;
+      margin: 6px 2px 2px;
       font-size: 10px;
       font-weight: 800;
       color: var(--muted);
@@ -506,12 +499,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 7px 9px;
-      border-radius: 9px;
+      padding: 6px 9px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: #fcfaf5;
       color: var(--maroon-dark);
-      font-size: 11px;
+      font-size: 10.8px;
       font-weight: 700;
       text-align: right;
       cursor: pointer;
@@ -593,7 +586,44 @@
       color: var(--maroon);
     }
 
-    /* بطاقات مؤشرات القدرات والتحصيلي والتقويم الذاتي */
+    .welcome-banner {
+      width: 100%;
+      background: linear-gradient(135deg, #fffdf8, #f7efe0);
+      border: 1px solid var(--gold);
+      border-right: 4px solid var(--maroon);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .welcome-banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .welcome-banner-title {
+      margin: 0;
+      font-size: 11.8px;
+      font-weight: 800;
+      color: var(--maroon);
+    }
+
+    .welcome-banner-body {
+      margin: 0;
+      font-size: 10.6px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
     .kpi-grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -601,48 +631,12 @@
       margin-bottom: 6px;
     }
 
-    .kpi-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    .exam-box {
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 9px;
-      background: #fcfaf5;
-    }
-
-    .exam-box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 6px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #eadcc0;
-    }
-
-    .exam-box-title {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--maroon-dark);
-    }
-
-    .exam-metrics-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      text-align: center;
-    }
-
     .metric-cell {
-      background: #fff;
+      background: #fcfaf5;
       border: 1px solid #efe4cf;
-      border-radius: 7px;
-      padding: 5px 4px;
+      border-radius: 8px;
+      padding: 6px 6px;
+      text-align: center;
     }
 
     .metric-val {
@@ -652,20 +646,12 @@
       line-height: 1.2;
     }
 
-    .metric-val.pos {
-      color: var(--done);
-    }
-
-    .metric-val.neg {
-      color: var(--not-done);
-    }
-
-    .metric-val.warn {
-      color: var(--warn);
-    }
+    .metric-val.pos { color: var(--done); }
+    .metric-val.neg { color: var(--not-done); }
+    .metric-val.warn { color: var(--warn); }
 
     .metric-lbl {
-      font-size: 9.5px;
+      font-size: 9.8px;
       font-weight: 700;
       color: var(--muted);
       line-height: 1.25;
@@ -679,61 +665,29 @@
       gap: 8px;
       padding: 6px 9px;
       border-radius: 8px;
-      background: #fff5f5;
-      border: 1px solid #ebc0c0;
-      color: #8f1d1d;
-      font-size: 10.5px;
+      background: #fdf7ea;
+      border: 1px solid #e6cfa0;
+      color: var(--maroon-dark);
+      font-size: 10.4px;
       font-weight: 700;
       margin-bottom: 6px;
       flex-wrap: wrap;
     }
 
-    .notes-list {
-      margin: 4px 0 0;
-      padding: 0 16px 0 0;
-      font-size: 10.6px;
-      line-height: 1.55;
-      color: var(--text);
-    }
-
-    .notes-list li {
-      margin-bottom: 3px;
-    }
-
-    .welcome-banner {
-      width: 100%;
-      background: linear-gradient(135deg, #fffdf8, #f7efe0);
-      border: 1px solid var(--gold);
-      border-right: 4px solid var(--maroon);
-      border-radius: 10px;
-      padding: 7px 10px;
-    }
-
-    .welcome-banner-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 3px;
-    }
-
-    .welcome-banner-title {
-      margin: 0;
-      font-size: 11.5px;
+    .sub-group-title {
+      margin: 7px 0 5px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--gold-light);
+      border-right: 3px solid var(--maroon);
+      color: var(--maroon-dark);
+      font-size: 11px;
       font-weight: 800;
-      color: var(--maroon);
-    }
-
-    .welcome-banner-body {
-      margin: 0;
-      font-size: 10.5px;
-      line-height: 1.48;
-      color: var(--text);
     }
 
     .school-form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 6px;
       margin-bottom: 4px;
     }
@@ -750,32 +704,30 @@
       color: var(--maroon-dark);
     }
 
-    .field-input {
+    .field-input, .field-textarea {
       width: 100%;
-      height: 28px;
-      padding: 0 8px;
+      padding: 5px 8px;
       border-radius: 7px;
       border: 1px solid var(--border);
       background: #fcfaf5;
       color: var(--text);
-      font-size: 11px;
+      font-size: 10.8px;
       outline: none;
     }
 
-    .field-input:focus {
-      border-color: var(--gold);
-      background: #fff;
+    .field-input {
+      height: 28px;
+      padding: 0 8px;
     }
 
-    .sub-group-title {
-      margin: 7px 0 5px;
-      padding: 4px 8px;
-      border-radius: 7px;
-      background: var(--gold-light);
-      border-right: 3px solid var(--maroon);
-      color: var(--maroon-dark);
-      font-size: 11px;
-      font-weight: 800;
+    .field-textarea {
+      min-height: 54px;
+      resize: vertical;
+    }
+
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--gold);
+      background: #fff;
     }
 
     .req-grid {
@@ -821,19 +773,19 @@
     }
 
     .circle-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
+      min-width: 34px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 999px;
       border: 1.5px solid #cbb99a;
       background: #fff;
       color: var(--muted);
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      padding: 0;
       line-height: 1;
       transition: all 0.15s ease;
     }
@@ -848,29 +800,6 @@
       background: var(--not-done);
       border-color: var(--not-done);
       color: #fff;
-    }
-
-    .pdf-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 9px;
-      border: 1px dashed var(--gold);
-      border-radius: 8px;
-      background: #fdf9f0;
-      font-size: 10.5px;
-      flex-wrap: wrap;
-      margin-bottom: 5px;
-    }
-
-    .pdf-preview-frame {
-      width: 100%;
-      height: 210px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-top: 6px;
-      background: #fff;
     }
 
     .mini-actions {
@@ -894,12 +823,19 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      gap: 3px;
     }
 
     .mini-btn.primary {
       background: var(--maroon);
       border-color: var(--maroon-dark);
       color: #fff;
+    }
+
+    .mini-btn.open-link {
+      background: #eef7f1;
+      border-color: #9fd3b4;
+      color: #145c32;
     }
 
     .mini-btn.danger {
@@ -953,23 +889,9 @@
       white-space: nowrap;
     }
 
-    .tag.crit {
-      background: #fdecec;
-      border-color: #e6b8b8;
-      color: #8f1d1d;
-    }
-
-    .tag.opp {
-      background: #fef6e4;
-      border-color: #e5c682;
-      color: #8a5206;
-    }
-
-    .tag.ok {
-      background: #eaf7ef;
-      border-color: #b7dfc7;
-      color: #166534;
-    }
+    .tag.crit { background: #fdecec; border-color: #e6b8b8; color: #8f1d1d; }
+    .tag.opp { background: #fef6e4; border-color: #e5c682; color: #8a5206; }
+    .tag.ok { background: #eaf7ef; border-color: #b7dfc7; color: #166534; }
 
     .empty-note {
       text-align: center;
@@ -978,42 +900,29 @@
       padding: 12px 8px;
     }
 
-    /* هامش سفلي مثبت مع اسم المدير خلف فريح العنزي */
-    .fixed-footer-note {
-      flex: 0 0 auto;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 5px 10px;
-      background: var(--gold-light);
-      border-top: 1.5px solid var(--gold);
-      color: var(--maroon-dark);
-      font-size: 9.8px;
-      font-weight: 700;
-      line-height: 1.25;
+    .notes-list {
+      margin: 4px 0 0;
+      padding: 0 16px 0 0;
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: var(--text);
     }
 
-    .fixed-footer-note .note-main {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .notes-list li {
+      margin-bottom: 3px;
     }
 
-    .fixed-footer-note .note-badge {
-      flex: 0 0 auto;
-      background: var(--maroon);
-      color: #fff;
-      border-radius: 999px;
-      padding: 1px 7px;
-      font-size: 9.5px;
-      white-space: nowrap;
+    .domain-entry-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px;
+      background: #fcfaf5;
+      margin-bottom: 7px;
     }
 
     .status-toast {
       position: fixed;
-      bottom: 34px;
+      bottom: 44px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--maroon-dark);
@@ -1035,13 +944,13 @@
   </style>
 </head>
 <body>
-  <!-- غلاف ترحيبي — شاشة واحدة بدون تمرير يمين ويسار فوق وتحت، والأيقونات تحت الرسالة الترحيبية -->
+  <!-- 1- الغلاف بتحديثه الجديد -->
   <div id="coverScreen" class="cover-screen" role="dialog" aria-label="غلاف ملف التهيئة التفاعلي">
     <div class="cover-inner-frame">
       <div class="cover-top-badge">التقويم المدرسي الخارجي • ملف التهيئة الرقمي</div>
 
-      <div class="cover-emblem-wrap">
-        <div class="cover-emblems-bar" aria-label="شعار ثانوية أسبطر وشعار وزارة التعليم وشعار هيئة التقويم">
+      <div>
+        <div class="cover-emblems-bar" aria-label="الشعارات الرسمية والمدرسية">
           <div class="emblem-chip">
             <img src="icon-192.png" alt="شعار ثانوية أسبطر" onerror="this.style.display='none'" />
             <span>ثانوية أسبطر</span>
@@ -1055,37 +964,41 @@
             <span>هيئة التقويم والتدريب</span>
           </div>
         </div>
-        <h1 class="cover-title" id="coverSchoolTitle">ثانوية أسبطر - مسارات</h1>
+        <h1 class="cover-title" id="coverSchoolTitle">ثانوية أسبطر — نظام المسارات</h1>
         <div class="cover-principal">مدير المدرسة: خلف فريح العنزي</div>
-        <div class="cover-subtitle">منصة التهيئة والاستعداد للتقويم المدرسي • الرقم الوزاري: S-M3973500</div>
+        <div class="cover-subtitle">الإدارة العامة للتعليم بمنطقة حائل • الرقم الوزاري: S-M3973500</div>
       </div>
 
       <div class="cover-welcome-card">
         <h2 class="cover-welcome-heading">مقدمة ترحيبية</h2>
         <p class="cover-welcome-text">
-          مرحباً بأعضاء فريق التقويم المدرسي الخارجي، ومنسوبي المدرسة، وأولياء الأمور الكرام.
-          يُجسّد هذا الملف التفاعلي تكامل الجهود المدرسية والمجتمعية لتهيئة البيئة التعليمية وتوثيق المتطلبات والوثائق الأساسية، واستعراض ملفات وبيانات وشواهد المدرسة للتقويم الذاتي (الدورة الثانية) والتقويم الخارجي وبطاقات القدرات والتحصيلي لثانوية أسبطر - مسارات بوضوح ودقة.
+          مرحباً بأعضاء فريق التقويم المدرسي الخارجي، ومنسوبي ثانوية أسبطر، وأولياء الأمور الكرام.
+          يجمع هذا الملف التفاعلي السجلات الأساسية، ومصفوفة الشواهد، وبيانات التقويم الذاتي والخارجي وبطاقات القدرات والتحصيلي، وحقول المجالات والملفات المساندة في منصة واحدة منظمة وسهلة الوصول.
         </p>
       </div>
 
       <div class="cover-below-welcome">
-        <div class="cover-icons-row" aria-label="أيقونات الوصول السريع في الغلاف">
-          <button type="button" class="cover-icon-action" data-cover-nav="self_eval">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-6"/></svg>
-            <span>التقويم الذاتي</span>
+        <div class="cover-icons-row" style="grid-template-columns: repeat(5, 1fr);" aria-label="أيقونات الوصول السريع في الغلاف">
+          <button type="button" class="cover-icon-action" data-cover-nav="intro_steps">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3v-10.5z"/></svg>
+            <span>الخطوات الخمس</span>
           </button>
-          <button type="button" class="cover-icon-action" data-cover-nav="tahseeli">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
-            <span>القدرات والتحصيلي</span>
-          </button>
-          <button type="button" class="cover-icon-action" data-cover-nav="requirements">
+          <button type="button" class="cover-icon-action" data-cover-nav="evidence">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <span>المتطلبات والوثائق</span>
+            <span>مصفوفة الشواهد</span>
           </button>
-          <button type="button" class="cover-icon-action" id="coverBtnExcel">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15l3-3 3 3"/></svg>
-            <span>نموذج الجوالات</span>
+          <button type="button" class="cover-icon-action" data-cover-nav="eval_cards">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-6"/></svg>
+            <span>التقويم والقدرات</span>
           </button>
+          <button type="button" class="cover-icon-action" data-cover-nav="contacts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>الأسماء والتواصل</span>
+          </button>
+          <a href="https://drive.google.com/drive/folders/1i5ncK1-dQY8LNfXCbJWdXwhl_mM7opCA" target="_blank" rel="noopener" class="cover-icon-action" style="text-decoration:none;" title="سحابة المعلومات الشاملة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <span>سحابة المعلومات الشاملة</span>
+          </a>
         </div>
 
         <button type="button" id="btnEnterApp" class="cover-enter-btn">
@@ -1094,136 +1007,114 @@
         </button>
       </div>
 
-      <div class="cover-credit">مدير المدرسة خلف فريح العنزي — تصميم واعداد ولي الامر مدير مدرسة متوسطة اسبطر عياش الاسمر العنزي</div>
+      <!-- 2- نسق الهامش: السطر الأول اسم المدير، الثاني إعداد وتصميم -->
+      <div class="two-line-margin cover-margin">
+        <div>مدير المدرسة: خلف فريح العنزي</div>
+        <div>إعداد وتصميم: عياش الأسمر العنزي (مدير مدرسة متوسطة أسبطر وولي أمر)</div>
+      </div>
     </div>
   </div>
 
-  <!-- القائمة الجانبية المنبثقة عند الضغط على زر الثلاث خطوط في جميع الصفحات -->
+  <!-- القائمة الجانبية -->
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
   <aside id="sideDrawer" class="side-drawer" aria-label="القائمة الجانبية">
     <div class="drawer-top">
-      <div class="drawer-top-title">قائمة ملف التهيئة</div>
+      <div class="drawer-top-title">فهرس ملف التهيئة — ثانوية أسبطر</div>
       <button type="button" id="btnCloseDrawer" class="drawer-close-btn" aria-label="إغلاق القائمة">✕</button>
     </div>
     <div class="drawer-body">
-      <div class="drawer-group-label">أقسام التهيئة والبيانات</div>
-
-      <button type="button" class="drawer-item active" data-view="self_eval">
+      <div class="drawer-group-label">التهيئة والأساسيات</div>
+      <button type="button" class="drawer-item active" data-view="intro_steps">
         <span class="drawer-item-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-6"/></svg>
-          <span>التقويم الذاتي (الدورة ٢)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3v-10.5z"/></svg>
+          <span>٣. المقدمة والخطوات الخمس</span>
         </span>
       </button>
-
-      <button type="button" class="drawer-item" data-view="ext_eval">
+      <button type="button" class="drawer-item" data-view="contacts">
         <span class="drawer-item-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          <span>التقويم الخارجي (الدورة ١)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <span>٤. الأسماء وأرقام التواصل</span>
         </span>
+        <span class="drawer-badge" id="drawerContactsCount">0</span>
       </button>
-
-      <button type="button" class="drawer-item" data-view="activity_plan">
-        <span class="drawer-item-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          <span>خطة النشاط الأسبوعية</span>
-        </span>
-      </button>
-
-      <button type="button" class="drawer-item" data-view="school_schedule">
-        <span class="drawer-item-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M9 4v18M15 4v18M3 10h18M3 16h18"/></svg>
-          <span>الجدول المدرسي</span>
-        </span>
-      </button>
-
-      <button type="button" class="drawer-item" data-view="tahseeli">
-        <span class="drawer-item-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
-          <span>القدرات والتحصيلي</span>
-        </span>
-      </button>
-
       <button type="button" class="drawer-item" data-view="requirements">
         <span class="drawer-item-left">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          <span>متطلبات الفريق والوثائق</span>
+          <span>٥. متطلبات الفريق (تم / لم يتم)</span>
         </span>
       </button>
-
-      <button type="button" class="drawer-item" data-view="all">
-        <span class="drawer-item-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <span>عرض الكل</span>
-        </span>
-      </button>
-
-      <button type="button" class="drawer-item" data-view="welcome">
-        <span class="drawer-item-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3v-10.5z"/></svg>
-          <span>١. الترحيب والخطوات</span>
-        </span>
-      </button>
-
       <button type="button" class="drawer-item" data-view="records">
         <span class="drawer-item-left">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3V7z"/></svg>
-          <span>٢. السجلات الأساسية</span>
+          <span>٦. السجلات الأساسية</span>
         </span>
       </button>
-
       <button type="button" class="drawer-item" data-view="evidence">
         <span class="drawer-item-left">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          <span>٣. مصفوفة الشواهد</span>
+          <span>٧. مصفوفة الشواهد</span>
         </span>
       </button>
 
-      <button type="button" class="drawer-item" data-view="interview">
+      <div class="drawer-group-label">التقويم والقدرات والتحصيلي</div>
+      <button type="button" class="drawer-item" data-view="eval_cards">
         <span class="drawer-item-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
-          <span>٤. مقابلة المدير</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-6"/></svg>
+          <span>٨. التقويم والتحليل والتحسين والقدرات</span>
         </span>
       </button>
 
-      <button type="button" class="drawer-item" data-view="schedule">
-        <span class="drawer-item-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <span>٥. الجدول الزمني</span>
-        </span>
+      <div class="drawer-group-label">المجالات والملفات المساندة</div>
+      <button type="button" class="drawer-item" data-view="domain_admin">
+        <span class="drawer-item-left"><span>٩. مجال الإدارة المدرسية</span></span>
+      </button>
+      <button type="button" class="drawer-item" data-view="domain_teaching">
+        <span class="drawer-item-left"><span>١٠. مجال التعليم والتعلم</span></span>
+      </button>
+      <button type="button" class="drawer-item" data-view="domain_outcomes">
+        <span class="drawer-item-left"><span>١١. مجال نواتج التعلم</span></span>
+      </button>
+      <button type="button" class="drawer-item" data-view="domain_env">
+        <span class="drawer-item-left"><span>١٢. مجال البيئة المدرسية</span></span>
+      </button>
+      <button type="button" class="drawer-item" data-view="activity">
+        <span class="drawer-item-left"><span>١٣. النشاط الطلابي</span></span>
+      </button>
+      <button type="button" class="drawer-item" data-view="volunteering">
+        <span class="drawer-item-left"><span>١٤. ملف التطوع</span></span>
+      </button>
+      <button type="button" class="drawer-item" data-view="gifted">
+        <span class="drawer-item-left"><span>١٥. ملف الموهوبين</span></span>
+      </button>
+      <button type="button" class="drawer-item" data-view="health_counselor">
+        <span class="drawer-item-left"><span>١٦. الموجه الصحي</span></span>
+      </button>
+      <button type="button" class="drawer-item" data-view="asbtar_extras">
+        <span class="drawer-item-left"><span>١٧. إضافات ثانوية أسبطر (مسارات)</span></span>
+      </button>
+      <button type="button" class="drawer-item" data-view="conclusion">
+        <span class="drawer-item-left"><span>١٨. الخاتمة وبيانات المدرسة</span></span>
+      </button>
+      <button type="button" class="drawer-item" data-view="all">
+        <span class="drawer-item-left"><span>عرض الملف كاملاً</span></span>
       </button>
 
-      <button type="button" class="drawer-item" data-view="drive">
-        <span class="drawer-item-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          <span>٦. هيكلة Drive</span>
-        </span>
-      </button>
-
-      <button type="button" class="drawer-item" data-view="directories">
-        <span class="drawer-item-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span>٧. قوائم الجوالات</span>
-        </span>
-        <span class="drawer-badge" id="drawerPhoneCount">0</span>
-      </button>
-
-      <div class="drawer-group-label">الملفات والنماذج</div>
-
+      <div class="drawer-group-label">استيراد وتصدير</div>
       <button type="button" class="drawer-item" id="drawerBtnSurveyExcel">
-        <span class="drawer-item-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15l3-3 3 3"/></svg>
-          <span>نموذج الجوالات (Excel)</span>
-        </span>
+        <span class="drawer-item-left"><span>استيراد جوالات (Excel)</span></span>
         <span class="drawer-badge" id="drawerExcelCount">0</span>
       </button>
-
       <button type="button" class="drawer-item" id="drawerBtnSchedulePdf">
-        <span class="drawer-item-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/></svg>
-          <span>إرفاق ملف PDF</span>
-        </span>
+        <span class="drawer-item-left"><span>إرفاق ملف PDF</span></span>
         <span class="drawer-badge" id="drawerPdfBadge">لا</span>
       </button>
+      <a href="https://drive.google.com/drive/folders/1i5ncK1-dQY8LNfXCbJWdXwhl_mM7opCA" target="_blank" rel="noopener" class="drawer-item" style="text-decoration:none;">
+        <span class="drawer-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span>سحابة المعلومات الشاملة</span>
+        </span>
+        <span class="drawer-badge ready">رابط</span>
+      </a>
     </div>
   </aside>
 
@@ -1231,7 +1122,6 @@
   <input type="file" id="fileSchedulePdf" accept="application/pdf,.pdf" hidden />
 
   <div class="app-shell">
-    <!-- ترويسة علوية ثابتة مع زر الثلاث خطوط -->
     <header class="top-header">
       <div class="header-left-group">
         <button type="button" id="btnOpenDrawer" class="hamburger-btn" aria-label="فتح القائمة الجانبية" title="القائمة">
@@ -1242,248 +1132,65 @@
           </svg>
         </button>
         <div class="brand-box">
-          <div class="header-logos-pair" aria-label="شعار ثانوية أسبطر وشعار وزارة التعليم وهيئة التقويم والتدريب">
-            <img class="brand-icon" src="icon-192.png" alt="شعار ثانوية أسبطر" onerror="this.style.display='none'" />
-            <img class="brand-icon" src="moe-logo.svg" alt="شعار وزارة التعليم" onerror="this.style.display='none'" />
-            <img class="brand-icon" src="etec-logo.svg" alt="شعار هيئة التقويم والتدريب" onerror="this.style.display='none'" />
-          </div>
+          <img class="brand-icon" src="icon-192.png" alt="شعار ثانوية أسبطر" onerror="this.style.display='none'" />
           <div class="brand-titles">
-            <div class="brand-title" id="headerSchoolName">ثانوية أسبطر - مسارات</div>
+            <div class="brand-title" id="headerSchoolName">ثانوية أسبطر — مسارات</div>
             <div class="brand-sub">ملف التهيئة التفاعلي</div>
           </div>
         </div>
       </div>
 
       <div class="header-actions">
+        <a href="https://drive.google.com/drive/folders/1i5ncK1-dQY8LNfXCbJWdXwhl_mM7opCA" target="_blank" rel="noopener" class="cover-reopen-btn" style="text-decoration:none; display:inline-flex; align-items:center; gap:4px;" title="سحابة المعلومات الشاملة">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+          <span>سحابة المعلومات</span>
+        </a>
         <button type="button" id="btnOpenCover" class="cover-reopen-btn" title="عرض الغلاف">الغلاف</button>
         <input id="searchInput" class="search-box" type="search" placeholder="بحث سريع..." />
       </div>
     </header>
 
-    <!-- المحتوى الرئيسي -->
     <main id="contentViewport" class="content-viewport"></main>
 
-    <!-- هامش سفلي مثبت مع اسم المدير خلف فريح العنزي -->
+    <!-- 2- نسق الهامش: السطر الأول اسم المدير، الثاني إعداد وتصميم -->
     <footer class="fixed-footer-note" aria-label="الهامش الثابت">
-      <div class="note-main">مدير المدرسة خلف فريح العنزي • تصميم واعداد ولي الامر مدير مدرسة متوسطة اسبطر عياش الاسمر العنزي</div>
-      <span class="note-badge">خلف فريح العنزي</span>
+      <div class="two-line-margin">
+        <div class="margin-line-1">مدير المدرسة: خلف فريح العنزي</div>
+        <div class="margin-line-2">إعداد وتصميم: عياش الأسمر العنزي (مدير مدرسة متوسطة أسبطر وولي أمر)</div>
+      </div>
     </footer>
   </div>
 
   <div id="statusToast" class="status-toast"></div>
 
   <script>
-    const STORAGE_KEY = "asbtar_readiness_v5";
-    const PDF_DB_NAME = "asbtar_pdf_db";
-    const PDF_STORE = "schedules";
+    const STORAGE_KEY = "asbtar_readiness_v6";
+    const PDF_DB_NAME = "asbtar_pdf_db_v6";
+    const PDF_STORE = "pdfs";
 
-    const REPORT_META = {
-      ministry: "وزارة التعليم",
-      educationDept: "الإدارة العامة للتعليم بمنطقة حائل — منطقة حائل",
-      schoolName: "ثانوية أسبطر - مسارات",
-      ministryCode: "S-M3973500",
-      principalName: "خلف فريح العنزي",
-      criticalAspectsCount: 6,
-      tagline: "معاً .. نحو نتائج أفضل"
-    };
-
-    // بيانات تقرير التقويم المدرسي - الذاتي (الدورة الثانية) وتحليل النتائج (9 أكتوبر 2026م / 28 ربيع الآخر 1448هـ)
-    const SELF_EVAL_SUMMARY = {
-      cycle: "دورة التقويم الثانية",
-      evalType: "ذاتي",
-      overallPerf: "86%",
-      overallLevel: "التقدم",
-      totalStudents: "204",
-      authority: "حكومي",
-      gender: "بنين",
-      analysisDate: "28 ربيع الآخر 1448 هـ - 9 أكتوبر 2026 م",
-      measuredIndicators: 45,
-      strengthsCount: 43,
-      opportunitiesCount: 1,
-      criticalCount: 1,
-      domains: [
-        { name: "التعليم والتعلم", score: "97.5%", mean: "97.26%", indCount: 18, strength: 18, opp: 0, crit: 0 },
-        { name: "البيئة المدرسية", score: "97.5%", mean: "97.32%", indCount: 7, strength: 7, opp: 0, crit: 0 },
-        { name: "الإدارة المدرسية", score: "96.25%", mean: "96.8%", indCount: 11, strength: 11, opp: 0, crit: 0 },
-        { name: "نواتج التعلم", score: "60%", mean: "88.26%", indCount: 9, strength: 7, opp: 1, crit: 1 }
-      ],
-      standards: [
-        { code: "1-1", name: "التخطيط", score: "95.25%", mean: "98.38%" },
-        { code: "1-2", name: "قيادة العملية التعليمية", score: "96.5%", mean: "96.6%" },
-        { code: "1-3", name: "المجتمع المدرسي", score: "96.25%", mean: "96.5%" },
-        { code: "1-4", name: "التطوير المؤسسي", score: "96%", mean: "95.5%" },
-        { code: "2-1", name: "بناء خبرات التعلم", score: "98.75%", mean: "97.72%" },
-        { code: "2-2", name: "تقويم التعلم", score: "96.75%", mean: "96.75%" },
-        { code: "2-4", name: "المعيار 2-4", score: "97.75%", mean: "97.92%" },
-        { code: "2-5", name: "حقوق المتعلم وحمايته", score: "50.25%", mean: "95.25%" },
-        { code: "3-1", name: "التحصيل التعليمي", score: "98.75%", mean: "51.17%" },
-        { code: "3-2", name: "التطور الشخصي والصحي والاجتماعي", score: "99%", mean: "98.86%" },
-        { code: "4-1", name: "المبنى المدرسي", score: "96%", mean: "96%" },
-        { code: "4-2", name: "الأمن والسلامة", score: "99%", mean: "99.08%" }
-      ],
-      priorities: [
-        {
-          rank: "1",
-          code: "3-1-1-1",
-          indicator: "يحقق المتعلمون نتائج متقدمة في الاختبارات التحصيلية للمرحلة الثانوية.",
-          score: "49.16%",
-          gap: "25.84",
-          priorityScore: "72.89",
-          category: "عاجلة",
-          status: "لم يبدأ",
-          goal: "رفع نتيجة المؤشر (3-1-1-1) من 49.16% إلى 75% على الأقل خلال الفترة المحددة."
-        },
-        {
-          rank: "2",
-          code: "3-1-1-2",
-          indicator: "يحقق المتعلمون نتائج متقدمة في اختبارات القدرات العامة للمرحلة الثانوية.",
-          score: "53.17%",
-          gap: "21.83",
-          priorityScore: "68.78",
-          category: "عالية",
-          status: "لم يبدأ",
-          goal: "رفع نتيجة المؤشر (3-1-1-2) من 53.17% إلى 75% على الأقل خلال الفترة المحددة."
-        }
-      ],
-      keyNotes: [
-        "الأداء العام في تقرير التقويم الذاتي (الدورة الثانية): 86% بمستوى «التقدم» (التميز: 90 فأكثر، التقدم: من 75 إلى أقل من 90، الانطلاق: من 50 إلى أقل من 75، التهيئة: أقل من 50).",
-        "أعلى المجالات أداءً: التعليم والتعلم (97.5%) والبيئة المدرسية (97.5%)، يليهما الإدارة المدرسية (96.25%)، وأقلها نواتج التعلم (60%).",
-        "إجمالي المؤشرات المقروعة: 45 مؤشراً؛ منها 43 نقطة قوة، و1 فرصة تحسين (3-1-1-2 بنسبة 53.17%)، و1 جانب حرج يتطلب تدخلاً عاجلاً (3-1-1-1 بنسبة 49.16%)."
-      ]
-    };
-
-
-    // بيانات خطة النشاط الطلابي اللاصفية الأسبوعية — الفصل الدراسي الأول 1448 هـ (مدرسة ثانوية أسبطر - المرحلة الثانوية)
-    const ACTIVITY_PLAN_META = {
-      title: "خطة النشاط الطلابي اللاصفية الأسبوعية",
-      subtitle: "توزيع الأنشطة والفعاليات على الأسابيع مع إبراز القيم التربوية - الفصل الدراسي الأول لعام 1448 هـ",
-      goal: "بناء شخصية وقدرات الطلاب بما يسهم في تعزيز قيمهم وتلبية احتياجاتهم وهواياتهم",
-      school: "مدرسة ثانوية أسبطر - المرحلة الثانوية",
+    const SCHOOL_DEFAULTS = {
+      name: "ثانوية أسبطر — مسارات",
+      ministryId: "S-M3973500",
       dept: "الإدارة العامة للتعليم بمنطقة حائل",
-      counselor: "أحمد صالح الحربي",
-      activityLeader: "بندر شليويح العنزي",
       principal: "خلف فريح العنزي",
-      slogan: "معاً.. نبني جيلاً واعداً يعتز بقيمه ويصنع مستقبله",
-      holidays: [
-        { name: "إجازة الخريف", period: "من 1448/10/24 هـ إلى 1448/11/4 هـ" },
-        { name: "إجازة منتصف العام الدراسي", period: "من 1448/4/30 هـ إلى 1448/5/8 هـ" }
-      ],
-      evaluationCriteria: [
-        "مدى تحقيق الأهداف",
-        "مشاركة الطلاب",
-        "جودة التنفيذ",
-        "أثر البرامج"
-      ],
-      continuousPrograms: [
-        "الروتين اليومي وفترة الصلاة (نداء الرحمن - طهارة ونقاء ووضوئي صحيح)"
-      ]
+      designer: "عياش الأسمر العنزي",
+      studentsCount: "204",
+      teachersCount: ""
     };
 
-    const WEEKLY_ACTIVITY_PLAN = [
-      { week: "1", label: "الأسبوع 1", date: "10 - 14 ربيع الأول", activities: "برنامج حياكم التهيئة والترحيب لطلاب الأول ثانوي", values: "الانضباط • الترحيب • الروح الإيجابية", field: "رحلة نجاح - التهيئة الإرشادية" },
-      { week: "2", label: "الأسبوع 2", date: "17 - 21 ربيع الأول", activities: "الزي المدرسي والرياضي • التخطيط يصنع النجاح", values: "المسؤولية • الانضباط • التعاون", field: "صحتي مسؤوليتي" },
-      { week: "3", label: "الأسبوع 3", date: "24 - 28 ربيع الأول", activities: "الاستخدام الآمن للإنترنت والألعاب الإلكترونية • المجلس الطلابي", values: "الوعي الرقمي • العزيمة • الأمانة", field: "مهارات المستقبل - كن وتدياً" },
-      { week: "4", label: "الأسبوع 4", date: "2 - 6 ربيع الآخر", activities: "الأنشطة الخاصة بالأيام والمناسبات الوطنية (اليوم الوطني 96)", values: "الانتماء الوطني • الاعتزاز بالموروث • الوحدة", field: "الإرث والأمجاد" },
-      { week: "5", label: "الأسبوع 5", date: "9 - 13 ربيع الآخر", activities: "مسيرة وطن وطموح جيل - أمن الوطن مسؤولية الجميع", values: "المواطنة • العطاء • التكاتف", field: "الإرث والأمجاد" },
-      { week: "6", label: "الأسبوع 6", date: "16 - 20 ربيع الآخر", activities: "نحو بيئة تربوية آمنة (الحد من التنمر) • تعزيز السلوك الإيجابي", values: "التسامح • الاحترام • الإيثار", field: "صانع الأثر" },
-      { week: "7", label: "الأسبوع 7", date: "23 - 27 ربيع الآخر", activities: "التوجيه المهني • قيادة راسخة وأثر ممتد", values: "الطموح • التميز • التخطيط", field: "مهارات المستقبل" },
-      { week: "8", label: "الأسبوع 8", date: "30 ربيع الآخر - 4 جمادى الأولى", activities: "الذكاء الاصطناعي • أفكار تبتكر حلولاً", values: "الإبداع والابتكار • الشغف العلمي • التميز", field: "مهارات المستقبل" },
-      { week: "9", label: "الأسبوع 9", date: "7 - 11 جمادى الأولى", activities: "التوجيه وقت الأزمات • دقة البيانات وموثوقيتها", values: "الصدق • المسؤولية • الثقة", field: "كن واعياً" },
-      { week: "10", label: "الأسبوع 10", date: "14 - 18 جمادى الأولى", activities: "سفراء الاستدامة والوعي البيئي • أرضنا بعونها وعينا", values: "الوعي البيئي • الاستدامة • المحافظة على الممتلكات", field: "سفراء الاستدامة" },
-      { week: "11", label: "الأسبوع 11", date: "21 - 25 جمادى الأولى", activities: "رعاية ودعم الفئات الخاصة - تعزيز المهارات النفسية", values: "الرحمة • التعاطف • التكافل الاجتماعي", field: "صانع الأثر" },
-      { week: "12", label: "الأسبوع 12", date: "28 جمادى الأولى - 2 جمادى الآخرة", activities: "تنمية الدافعية لرفع التحصيل الدراسي • المجلس الطلابي", values: "الجد والمثابرة • المشاركة • التفوق", field: "رحلة نجاح" },
-      { week: "13", label: "الأسبوع 13", date: "5 - 9 جمادى الآخرة", activities: "النادي الثقافي • كنوز السعودية إرث وإبداع", values: "الاعتزاز بالهوية • الثقافة • التعبير البناء", field: "النادي الثقافي" },
-      { week: "14", label: "الأسبوع 14", date: "12 - 16 جمادى الآخرة", activities: "قواعد السلوك والمواظبة - احترام الحقوق واجب وطني", values: "الانضباط • احترام النظام • المسؤولية", field: "كن واعياً" },
-      { week: "15", label: "الأسبوع 15", date: "19 - 23 جمادى الآخرة", activities: "برنامج إرشادي لخفض العنف (رفق) • التسامح والوئام", values: "التسامح • الرفق • السلم المجتمعي", field: "صانع الأثر" },
-      { week: "16", label: "الأسبوع 16", date: "26 جمادى الآخرة - 4 رجب", activities: "الاستخدام الآمن للإنترنت والتقنية • الوعي السيبراني", values: "الحكمة • الأمانة الرقمية • الوعي", field: "مهارات المستقبل" },
-      { week: "17", label: "الأسبوع 17", date: "7 - 11 رجب", activities: "إطار الاحتفاء والتكريم للمتميزين • حفل الختام", values: "التقدير • الامتنان • روح المنافسة الشريفة", field: "رحلة نجاح" },
-      { week: "18", label: "الأسبوع 18", date: "14 - 18 رجب", activities: "التهيئة للاختبارات النهائية وتوزيع المهام", values: "الانضباط • الأمانة العلمية • الهدوء والتركيز", field: "رحلة نجاح" }
+    const FIVE_STEPS = [
+      { step: "١", title: "تشكيل فرق العمل وتوزيع الأدوار", owner: "إدارة المدرسة واللجان", desc: "تحديد مسؤوليات المجالات والملفات ومتابعة الجاهزية اليومية." },
+      { step: "٢", title: "حصر السجلات وتحديث الشواهد", owner: "منسق التوثيق واللجان", desc: "ربط كل سجل وشاهد برابط مباشر يسهل فتحه ومشاهدته أثناء الزيارة." },
+      { step: "٣", title: "قراءة التقويم الذاتي والخارجي والقدرات والتحصيلي", owner: "لجنة التميز والجودة", desc: "متابعة نقاط القوة والجوانب الحرجة وأولويات خطة التحسين." },
+      { step: "٤", title: "تهيئة البيئة المدرسية والفصول والخدمات", owner: "الوكلاء والمنسقون", desc: "تجهيز مقر الفريق، الفصول الدراسية، النشاط، التطوع، الموهوبين، والموجه الصحي." },
+      { step: "٥", title: "التدقيق النهائي قبل الزيارة", owner: "مدير المدرسة", desc: "التحقق من اكتمال المتطلبات، وضوح الروابط، وجاهزية قوائم التواصل." }
     ];
 
-    // بيانات تقرير التقويم المدرسي - الخارجي (دورة التقويم الأولى) وتحليل النتائج
-    const EXTERNAL_EVAL_SUMMARY = {
-      cycle: "دورة التقويم الأولى",
-      evalType: "خارجي",
-      overallPerf: "70%",
-      overallLevel: "الانطلاق",
-      totalStudents: "203",
-      authority: "حكومي",
-      gender: "بنين",
-      analysisDate: "28 ربيع الآخر 1448 هـ - 9 أكتوبر 2026 م",
-      measuredIndicators: 43,
-      strengthsCount: 24,
-      opportunitiesCount: 17,
-      criticalCount: 2,
-      domains: [
-        { name: "البيئة المدرسية", score: "83.5%", mean: "83.25%", indCount: 6, strength: 6, opp: 0, crit: 0 },
-        { name: "الإدارة المدرسية", score: "78%", mean: "79.13%", indCount: 15, strength: 9, opp: 6, crit: 0 },
-        { name: "التعليم والتعلم", score: "66%", mean: "66.67%", indCount: 13, strength: 2, opp: 10, crit: 1 },
-        { name: "نواتج التعلم", score: "59%", mean: "85.09%", indCount: 9, strength: 7, opp: 1, crit: 1 }
-      ],
-      standards: [
-        { code: "1-1", name: "التخطيط", score: "59.25%", mean: "63%" },
-        { code: "1-2", name: "قيادة العملية التعليمية", score: "86.25%", mean: "86.38%" },
-        { code: "1-3", name: "المجتمع المدرسي", score: "81.75%", mean: "79.92%" },
-        { code: "1-4", name: "التطوير المؤسسي", score: "75.75%", mean: "75.75%" },
-        { code: "2-1", name: "بناء خبرات التعلم", score: "67.75%", mean: "68.03%" },
-        { code: "2-2", name: "تقويم التعلم", score: "61.75%", mean: "62.17%" },
-        { code: "3-1", name: "التحصيل التعليمي", score: "50%", mean: "50.54%" },
-        { code: "3-2", name: "التطور الشخصي والصحي والاجتماعي", score: "95.25%", mean: "94.96%" },
-        { code: "4-1", name: "المبنى المدرسي", score: "84.75%", mean: "84.75%" },
-        { code: "4-2", name: "الأمن والسلامة", score: "82%", mean: "81.75%" }
-      ],
-      topPriorities: [
-        { rank: "1", code: "2-1-1-7", indicator: "تنمي المدرسة مهارات التفكير العليا لدى المتعلمين.", score: "44%", gap: "31", priorityScore: "76.17", category: "عاجلة", status: "لم يبدأ" },
-        { rank: "2", code: "3-1-1-1", indicator: "يحقق المتعلمون نتائج متقدمة في الاختبارات التحصيلية للمرحلة الثانوية.", score: "49.22%", gap: "25.78", priorityScore: "74.78", category: "عاملة", status: "لم يبدأ" },
-        { rank: "3", code: "3-1-1-2", indicator: "يحقق المتعلمون نتائج متقدمة في اختبارات القدرات العامة للمرحلة الثانوية.", score: "51.86%", gap: "23.14", priorityScore: "72.29", category: "عاملة", status: "لم يبدأ" },
-        { rank: "4", code: "1-1-1-2", indicator: "تتابع المدرسة تنفيذ خطتها وتطورها بما يضمن تحقيق أهدافها.", score: "53.75%", gap: "21.25", priorityScore: "69.97", category: "عالية", status: "لم يبدأ" }
-      ],
-      keyNotes: [
-        "الأداء العام في تقرير التقويم الخارجي (الدورة الأولى): 70% بمستوى «الانطلاق» لعدد 203 طلاب.",
-        "أعلى المجالات أداءً: البيئة المدرسية (83.5%) والإدارة المدرسية (78%)، يليهما التعليم والتعلم (66%) ونواتج التعلم (59%).",
-        "إجمالي المؤشرات المقروعة: 43 مؤشراً؛ منها 24 نقطة قوة، و17 فرصة تحسين، و2 مؤشر حرج (2-1-1-7 بنسبة 44% و3-1-1-1 بنسبة 49.22%)."
-      ]
-    };
-
-    const EXAM_CARDS = [
-      {
-        id: "tahseeli_sci",
-        title: "التحصيلي - علمي",
-        avgScore: 54,
-        aboveKingdomCaption: "9.54% أعلى من المملكة",
-        changeText: "-0.07%",
-        changePositive: false,
-        testedCount: 177,
-        adminScore: 57.75,
-        kingdomScore: 62.39,
-        diffFromKingdom: "-8.39",
-        nationalIndex: "9.54% (1983/2192)",
-        percentileAdmin: "21.59% (70/89)",
-        aboveAvgStudentsShare: "33.9%"
-      },
-      {
-        id: "qudurat_sci",
-        title: "القدرات العامة - علمي",
-        avgScore: 56.3,
-        aboveKingdomCaption: "7.94% أعلى من المملكة",
-        changeText: "+0.52%",
-        changePositive: true,
-        testedCount: 180,
-        adminScore: 61.61,
-        kingdomScore: 65.72,
-        diffFromKingdom: "-5.31",
-        nationalIndex: "7.94% (2029/2204)",
-        percentileAdmin: "15.91% (75/89)",
-        aboveAvgStudentsShare: "48.9%"
-      }
-    ];
-
-    const EXECUTIVE_AND_FINDINGS = [
-      "مقارنة الاختبارين: متوسط التحصيلي - علمي (54) مقابل القدرات العامة - علمي (56.3) بفارق (-2.3)، والمئيني الوطني 7.94% مقابل 9.54%.",
-      "التحصيلي - علمي: متوسط المدرسة (54)، المملكة (62.39) بفارق (-8.39)، الإدارة (57.75) بفارق (-3.75)، والتغير (-0.07%). المدرسة أعلى من 9.54% من مدارس المملكة، و33.9% من الطلبة في مستوى متوسط فأعلى.",
-      "القدرات العامة - علمي: متوسط المدرسة (56.3)، المملكة (65.72) بفارق (-5.31)، الإدارة (61.61) بفارق (-5.31)، والتغير (+0.52%). المدرسة أعلى من 7.94% من مدارس المملكة، و48.9% من الطلبة في مستوى متوسط فأعلى.",
-      "يوجد (6) جوانب حرجة تستدعي تدخلاً عاجلاً.",
-      "الأولويات المقترحة: التركيز على الترتيب المئيني في التحصيلي - علمي على مستوى المملكة (9.54%)."
+    const INITIAL_CONTACTS = [
+      { id: "c1", name: "خلف فريح العنزي", role: "مدير المدرسة", phone: "966500000000", link: "" },
+      { id: "c2", name: "بندر شليويح العنزي", role: "رائد النشاط الطلابي", phone: "", link: "" },
+      { id: "c3", name: "أحمد صالح الحربي", role: "الموجه الطلابي", phone: "", link: "" },
+      { id: "c4", name: "عياش الأسمر العنزي", role: "إعداد وتصميم الملف / ولي أمر", phone: "", link: "" }
     ];
 
     const TEAM_REQUIREMENTS = [
@@ -1509,129 +1216,111 @@
       "ملف العمل التطوعي"
     ];
 
-    const ATTACHED_PDF_FILES = [
-      {
-        id: "pdf_self_eval_cycle2",
-        title: "تقرير التقويم المدرسي - الذاتي (دورة التقويم الثانية)",
-        fileName: "التقويم الذاتي ثانوية الدورة2.pdf",
-        pages: 11,
-        summary: "الأداء العام 86% (التقدم) لعدد 204 طلاب — المجالات والمعايير و45 مؤشراً"
-      },
-      {
-        id: "pdf_self_eval_analysis",
-        title: "تقرير تحليل نتائج التقويم الذاتي (ثانوية أسبطر - مسارات)",
-        fileName: "تحليل التقويم الذاتي0ثانوية اسبطر.pdf",
-        pages: 7,
-        summary: "تحليل 45 مؤشراً (43 نقطة قوة، 1 فرصة تحسين، 1 حرج) وأولويات خطة التحسين"
-      },
-      {
-        id: "pdf_ext_eval_cycle1",
-        title: "تقرير التقويم المدرسي - الخارجي (دورة التقويم الأولى)",
-        fileName: "ثانوية أسبطر - مسارات - تقرير التقويم المدرسي - الخارجي.pdf",
-        pages: 10,
-        summary: "الأداء العام 70% (الانطلاق) لعدد 203 طلاب — المجالات والمعايير والمؤشرات"
-      },
-      {
-        id: "pdf_ext_eval_analysis",
-        title: "تقرير تحليل نتائج التقويم الخارجي (ثانوية أسبطر - مسارات)",
-        fileName: "تحليل نتائج التقويم الخارجي0 ثانوية اسبطر.pdf",
-        pages: 16,
-        summary: "تحليل 43 مؤشراً (24 نقطة قوة، 17 فرصة تحسين، 2 حرج) وخطة التحسين"
-      },
-      {
-        id: "img_weekly_activity_plan",
-        title: "خطة النشاط الطلابي اللاصفية الأسبوعية (الفصل الدراسي الأول 1448 هـ)",
-        fileName: "6b6df206-6f0a-46b1-9cbf-bfaeb1bb492e.jpeg",
-        pages: 1,
-        summary: "توزيع 18 أسبوعاً من الأنشطة والقيم التربوية والبرامج المستمرة"
-      }
+    const INITIAL_RECORDS = [
+      { id: "rec_1", code: "سجل-١", title: "الخطة التشغيلية للمدرسة ومؤشرات أدائها", owner: "الإدارة المدرسية", link: "" },
+      { id: "rec_2", code: "سجل-٢", title: "خطة التحسين المدرسية (التقويم الذاتي والخارجي)", owner: "لجنة التميز", link: "" },
+      { id: "rec_3", code: "سجل-٣", title: "سجل متابعة التحصيل الدراسي والاختبارات", owner: "وكيل الشؤون التعليمية", link: "" },
+      { id: "rec_4", code: "سجل-٤", title: "سجل الأمن والسلامة والخطط الإخلاء", owner: "منسق الأمن والسلامة", link: "" },
+      { id: "rec_5", code: "سجل-٥", title: "تقرير التقويم الذاتي — الدورة الثانية (86% التقدم)", owner: "منسق التقويم الذاتي", link: "" },
+      { id: "rec_6", code: "سجل-٦", title: "تقرير تحليل نتائج التقويم الذاتي — ثانوية أسبطر", owner: "لجنة الجودة", link: "" },
+      { id: "rec_7", code: "سجل-٧", title: "تقرير التقويم الخارجي — الدورة الأولى (70% الانطلاق)", owner: "إدارة المدرسة", link: "" },
+      { id: "rec_8", code: "سجل-٨", title: "تقرير تحليل نتائج التقويم الخارجي — ثانوية أسبطر", owner: "لجنة الجودة", link: "" },
+      { id: "rec_9", code: "سجل-٩", title: "خطة النشاط الطلابي اللاصفية الأسبوعية (1448هـ)", owner: "رائد النشاط", link: "" }
     ];
 
-    const SECTIONS_DATA = {
-      welcome: {
-        title: "١. الترحيب والخطوات الخمس",
-        rows: [
-          ["١", "تشكيل فرق العمل وتوزيع المهام", "الإدارة المدرسية"],
-          ["٢", "حصر السجلات وتحديث الشواهد", "اللجان المدرسية"],
-          ["٣", "تنظيم مجلدات الأدلة الرقمية", "منسق التوثيق"],
-          ["٤", "مراجعة الجاهزية والخطط التشغيلية", "لجنة التميز"],
-          ["٥", "التدقيق النهائي قبل الزيارة", "مدير المدرسة"]
-        ],
-        headers: ["م", "الخطوة", "المسؤول"]
+    const INITIAL_EVIDENCE = [
+      { id: "ev_1", code: "شاهد-١", title: "تقرير التقويم المدرسي الذاتي (الدورة الثانية — 86%)", domain: "التقويم الذاتي", status: "مكتمل", link: "" },
+      { id: "ev_2", code: "شاهد-٢", title: "تحليل نتائج التقويم الذاتي وأولويات التحسين (3-1-1-1 و3-1-1-2)", domain: "خطة التحسين", status: "مكتمل", link: "" },
+      { id: "ev_3", code: "شاهد-٣", title: "تقرير التقويم المدرسي الخارجي (الدورة الأولى — 70%)", domain: "التقويم الخارجي", status: "مكتمل", link: "" },
+      { id: "ev_4", code: "شاهد-٤", title: "تحليل نتائج التقويم الخارجي (43 مؤشراً)", domain: "التقويم الخارجي", status: "مكتمل", link: "" },
+      { id: "ev_5", code: "شاهد-٥", title: "بطاقات القدرات العامة والتحصيلي العلمي ومؤشراتها", domain: "نواتج التعلم", status: "مكتمل", link: "" },
+      { id: "ev_6", code: "شاهد-٦", title: "شواهد النشاط الطلابي والتطوع والموهوبين والموجه الصحي", domain: "الملفات المساندة", status: "قيد التحديث", link: "" }
+    ];
+
+    const EVAL_SUMMARY_DATA = {
+      selfEval: {
+        cycle: "الدورة الثانية (ذاتي)",
+        perf: "86%",
+        level: "التقدم",
+        students: "204",
+        indicators: "45 (43 قوة، 1 فرصة، 1 حرج)",
+        analysis: "أعلى المجالات: التعليم والتعلم (97.5%) والبيئة المدرسية (97.5%)، يليهما الإدارة المدرسية (96.25%)، ونواتج التعلم (60%).",
+        improvement: "رفع المؤشر (3-1-1-1) من 49.16% إلى 75% والمؤشر (3-1-1-2) من 53.17% إلى 75%."
       },
-      records: {
-        title: "٢. السجلات الأساسية",
-        rows: [
-          ["١", "الخطة التشغيلية للمدرسة ومؤشرات أدائها", "الإدارة المدرسية"],
-          ["٢", "خطة التحسين المدرسية بناءً على التقويم الذاتي والخارجي", "لجنة التميز"],
-          ["٣", "سجل متابعة التحصيل الدراسي والاختبارات", "وكيل الشؤون التعليمية"],
-          ["٤", "سجل الأمن والسلامة والخطط الإخلاء", "منسق الأمن والسلامة"],
-          ["٥", "تقرير التقويم الذاتي — الدورة الثانية (11 صفحة)", "مرفق وشاهد معتمد"],
-          ["٦", "تقرير تحليل نتائج التقويم الذاتي — ثانوية أسبطر (7 صفحات)", "مرفق وشاهد معتمد"],
-          ["٧", "تقرير التقويم الخارجي — الدورة الأولى (10 صفحات)", "مرفق وشاهد معتمد"],
-          ["٨", "تقرير تحليل نتائج التقويم الخارجي — ثانوية أسبطر (16 صفحة)", "مرفق وشاهد معتمد"],
-          ["٩", "خطة النشاط الطلابي اللاصفية الأسبوعية (18 أسبوعاً — 1448هـ)", "مرفق وشاهد معتمد"]
-        ],
-        headers: ["م", "مسمى السجل / التقرير / الخطة", "الجهة المسؤولة / الحالة"]
+      extEval: {
+        cycle: "الدورة الأولى (خارجي)",
+        perf: "70%",
+        level: "الانطلاق",
+        students: "203",
+        indicators: "43 (24 قوة، 17 فرصة، 2 حرج)",
+        analysis: "البيئة المدرسية (83.5%) والإدارة المدرسية (78%) والتعليم والتعلم (66%) ونواتج التعلم (59%).",
+        improvement: "معالجة الجوانب الحرجة وأولويات التحسين في مهارات التفكير العليا والقدرات والتحصيلي والمتابعة."
       },
-      evidence: {
-        title: "٣. مصفوفة الشواهد",
-        rows: [
-          ["١", "تقرير التقويم المدرسي الذاتي (دورة التقويم الثانية — 86% التقدم)", "شاهد معتمد"],
-          ["٢", "تقرير تحليل نتائج التقويم الذاتي (43 نقطة قوة + خطة التحسين للمؤشرين 3-1-1-1 و3-1-1-2)", "شاهد معتمد"],
-          ["٣", "تقرير التقويم المدرسي الخارجي (دورة التقويم الأولى — 70% الانطلاق)", "شاهد معتمد"],
-          ["٤", "تقرير تحليل نتائج التقويم الخارجي (43 مؤشراً: 24 قوة، 17 فرصة، 2 حرج)", "شاهد معتمد"],
-          ["٥", "خطة النشاط الطلابي اللاصفية الأسبوعية (18 أسبوعاً والقيم التربوية والبرامج المستمرة)", "شاهد معتمد"],
-          ["٦", "تقارير الأداء والمبادرات المدرسية", "مكتمل"],
-          ["٧", "محاضر الاجتماعات والتوصيات المعتمدة", "قيد المراجعة"],
-          ["٨", "شواهد الشراكة المجتمعية والتواصل", "مكتمل"]
-        ],
-        headers: ["م", "الشاهد", "الحالة"]
+      aptitudeTahseeli: [
+        { exam: "التحصيلي - علمي", avg: "54", tested: "177", admin: "57.75", kingdom: "62.39", change: "-0.07%", national: "9.54% (1983/2192)", percentile: "21.59% (70/89)", aboveAvg: "33.9%" },
+        { exam: "القدرات العامة - علمي", avg: "56.3", tested: "180", admin: "61.61", kingdom: "65.72", change: "+0.52%", national: "7.94% (2029/2204)", percentile: "15.91% (75/89)", aboveAvg: "48.9%" }
+      ]
+    };
+
+    const DOMAIN_CONFIGS = {
+      domain_admin: {
+        title: "٩. مجال الإدارة المدرسية",
+        desc: "التخطيط التشغيلي، قيادة العملية التعليمية، الشراكة المجتمعية، التطوير المؤسسي، ومتابعة تنفيذ الخطط.",
+        defaultScore: "96.25% (ذاتي) / 78% (خارجي)"
       },
-      interview: {
-        title: "٤. مقابلة مدير المدرسة",
-        rows: [
-          ["١", "الرؤية التطويرية وأولويات التحسين (القدرات والتحصيلي)", "جاهز"],
-          ["٢", "متابعة نواتج التعلم والبرامج العلاجية", "جاهز"]
-        ],
-        headers: ["م", "المحور", "الاستعداد"]
+      domain_teaching: {
+        title: "١٠. مجال التعليم والتعلم",
+        desc: "بناء خبرات التعلم، تقويم التعلم، تنويع الاستراتيجيات، وتفعيل خطط توزيع المقررات وأهداف الدروس.",
+        defaultScore: "97.5% (ذاتي) / 66% (خارجي)"
       },
-      schedule: {
-        title: "٥. الجدول الزمني للزيارة",
-        rows: [
-          ["الفترة ١", "الاستقبال وعرض نبذة المدرسة وتقرير التقويم الذاتي", "الإدارة"],
-          ["الفترة ٢", "فحص السجلات والشواهد والزيارة الصفية", "الفرق واللجان"]
-        ],
-        headers: ["الفترة", "النشاط", "المنفذ"]
+      domain_outcomes: {
+        title: "١١. مجال نواتج التعلم",
+        desc: "التحصيل التعليمي، نتائج القدرات والتحصيلي، التطور الشخصي والصحي والاجتماعي، ومعالجة الفجوات.",
+        defaultScore: "60% (ذاتي) / 59% (خارجي)"
       },
-      drive: {
-        title: "٦. هيكلة مجلدات Drive",
-        rows: [
-          ["01", "الخطط والتقارير الإدارية (تقارير التقويم الذاتي والتحليل)", "مجلد رئيسي"],
-          ["02", "الشواهد والأدلة الرقمية", "مجلد رئيسي"],
-          ["03", "البيانات والقوائم المدرسية", "مجلد رئيسي"]
-        ],
-        headers: ["الرمز", "اسم المجلد", "التصنيف"]
+      domain_env: {
+        title: "١٢. مجال البيئة المدرسية",
+        desc: "جاهزية المبنى المدرسي، مرافق نظام المسارات، الصيانة، الأمن والسلامة، وتهيئة بيئة جاذبة وآمنة.",
+        defaultScore: "97.5% (ذاتي) / 83.5% (خارجي)"
+      },
+      activity: {
+        title: "١٣. حقول النشاط الطلابي",
+        desc: "الخطة الأسبوعية للنشاط الطلابي، القيم التربوية، البرامج المستمرة، والفعاليات والمبادرات الطلابية.",
+        defaultScore: "رائد النشاط: بندر شليويح العنزي"
+      },
+      volunteering: {
+        title: "١٤. حقول ملف التطوع",
+        desc: "الفرص التطوعية في نظام العمل التطوعي، ساعات التطوع للطلاب، والشراكات المجتمعية التطوعية.",
+        defaultScore: "ملف العمل التطوعي"
+      },
+      gifted: {
+        title: "١٥. حقول ملف الموهوبين",
+        desc: "اكتشاف الموهوبين في المرحلة الثانوية (مسارات)، برامج الرعاية والإثراء، والمسابقات والابتكار.",
+        defaultScore: "رعاية الموهوبين والموهوبات"
+      },
+      health_counselor: {
+        title: "١٦. حقول الموجه الصحي",
+        desc: "التوعية الصحية، الوقاية والسلامة الصحية، متابعة الحالات الصحية، وبرامج الشراكة الصحية.",
+        defaultScore: "الإرشاد الصحي والوقائي"
       }
     };
 
+    const ASBTAR_EXTRAS = [
+      "متابعة مسارات الثانوية (المسار العام / علوم الحاسب والهندسة / الصحة والحياة وغيرها) وتهيئة الطلاب للاختيار والتميز.",
+      "برامج رفع جاهزية طلاب الثانوية لاختباري القدرات العامة والتحصيلي العلمي عبر خطط دعم منظمة.",
+      "تعزيز التكامل بين المدرسة والأسرة والمجتمع المحلي في أسبطر لدعم الانضباط والتحصيل والسلوك الإيجابي."
+    ];
+
     const state = {
-      view: "self_eval",
+      view: "intro_steps",
       query: "",
-      checks: {
-        doc_5: "done"
-      },
-      school: {
-        name: REPORT_META.schoolName,
-        ministryId: REPORT_META.ministryCode,
-        teachersCount: "",
-        studentsCount: SELF_EVAL_SUMMARY.totalStudents
-      },
-      lists: {
-        parents: [],
-        teachers: [],
-        students: []
-      },
+      school: { ...SCHOOL_DEFAULTS },
+      checks: {},
+      contacts: INITIAL_CONTACTS.map((c) => ({ ...c })),
+      records: INITIAL_RECORDS.map((r) => ({ ...r })),
+      evidence: INITIAL_EVIDENCE.map((e) => ({ ...e })),
+      domainEntries: {},
+      lists: { parents: [], teachers: [], students: [] },
       pdfMeta: null,
       pdfUrl: null
     };
@@ -1654,26 +1343,19 @@
       document.getElementById("drawerBackdrop").classList.remove("open");
     }
 
-    function loadSavedState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state.checks = parsed.checks && typeof parsed.checks === "object" ? parsed.checks : { doc_5: "done" };
-          state.school = {
-            name: parsed.school?.name ?? REPORT_META.schoolName,
-            ministryId: parsed.school?.ministryId ?? REPORT_META.ministryCode,
-            teachersCount: parsed.school?.teachersCount ?? "",
-            studentsCount: parsed.school?.studentsCount ?? SELF_EVAL_SUMMARY.totalStudents
-          };
-          state.lists.parents = Array.isArray(parsed.lists?.parents) ? parsed.lists.parents : [];
-          state.lists.teachers = Array.isArray(parsed.lists?.teachers) ? parsed.lists.teachers : [];
-          state.lists.students = Array.isArray(parsed.lists?.students) ? parsed.lists.students : [];
-          state.pdfMeta = parsed.pdfMeta || null;
-        }
-      } catch (e) {}
-      syncHeaderTitle();
-      updateCounters();
+    function escapeAttr(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function normalizeUrl(url) {
+      const u = String(url ?? "").trim();
+      if (!u) return "";
+      if (/^https?:\/\//i.test(u)) return u;
+      return "https://" + u;
     }
 
     function saveState() {
@@ -1681,42 +1363,76 @@
         localStorage.setItem(
           STORAGE_KEY,
           JSON.stringify({
-            checks: state.checks,
             school: state.school,
+            checks: state.checks,
+            contacts: state.contacts,
+            records: state.records,
+            evidence: state.evidence,
+            domainEntries: state.domainEntries,
             lists: state.lists,
             pdfMeta: state.pdfMeta
           })
         );
       } catch (e) {}
-      syncHeaderTitle();
-      updateCounters();
+      syncHeaderAndCover();
+      updateBadges();
     }
 
-    function syncHeaderTitle() {
-      const schoolTitle = state.school.name.trim() ? state.school.name.trim() : REPORT_META.schoolName;
-      document.getElementById("headerSchoolName").textContent = schoolTitle;
-      const coverTitle = document.getElementById("coverSchoolTitle");
-      if (coverTitle) coverTitle.textContent = schoolTitle;
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          state.school = { ...SCHOOL_DEFAULTS, ...(p.school || {}) };
+          state.checks = p.checks && typeof p.checks === "object" ? p.checks : {};
+          state.contacts = Array.isArray(p.contacts) && p.contacts.length ? p.contacts : INITIAL_CONTACTS.map((c) => ({ ...c }));
+          state.records = Array.isArray(p.records) && p.records.length ? p.records : INITIAL_RECORDS.map((r) => ({ ...r }));
+          state.evidence = Array.isArray(p.evidence) && p.evidence.length ? p.evidence : INITIAL_EVIDENCE.map((e) => ({ ...e }));
+          state.domainEntries = p.domainEntries && typeof p.domainEntries === "object" ? p.domainEntries : {};
+          state.lists = {
+            parents: Array.isArray(p.lists?.parents) ? p.lists.parents : [],
+            teachers: Array.isArray(p.lists?.teachers) ? p.lists.teachers : [],
+            students: Array.isArray(p.lists?.students) ? p.lists.students : []
+          };
+          state.pdfMeta = p.pdfMeta || null;
+        }
+      } catch (e) {}
+      syncHeaderAndCover();
+      updateBadges();
     }
 
-    function updateCounters() {
-      const total =
-        state.lists.parents.length + state.lists.teachers.length + state.lists.students.length;
-      const dPhone = document.getElementById("drawerPhoneCount");
-      const dExcel = document.getElementById("drawerExcelCount");
-      if (dPhone) dPhone.textContent = total;
-      if (dExcel) dExcel.textContent = total;
+    function syncHeaderAndCover() {
+      const name = (state.school.name || "").trim() || SCHOOL_DEFAULTS.name;
+      const hName = document.getElementById("headerSchoolName");
+      const cName = document.getElementById("coverSchoolTitle");
+      if (hName) hName.textContent = name;
+      if (cName) cName.textContent = name;
+    }
 
-      const pdfBadge = document.getElementById("drawerPdfBadge");
-      if (pdfBadge) {
+    function updateBadges() {
+      const cBadge = document.getElementById("drawerContactsCount");
+      if (cBadge) cBadge.textContent = state.contacts.length;
+
+      const totalPhones = state.lists.parents.length + state.lists.teachers.length + state.lists.students.length;
+      const eBadge = document.getElementById("drawerExcelCount");
+      if (eBadge) eBadge.textContent = totalPhones;
+
+      const pBadge = document.getElementById("drawerPdfBadge");
+      if (pBadge) {
         if (state.pdfMeta) {
-          pdfBadge.textContent = "تم";
-          pdfBadge.classList.add("ready");
+          pBadge.textContent = "تم";
+          pBadge.classList.add("ready");
         } else {
-          pdfBadge.textContent = "مرفق";
-          pdfBadge.classList.add("ready");
+          pBadge.textContent = "لا";
+          pBadge.classList.remove("ready");
         }
       }
+    }
+
+    function matchesQuery(txt) {
+      const q = state.query.trim().toLowerCase();
+      if (!q) return true;
+      return String(txt || "").toLowerCase().includes(q);
     }
 
     function openPdfDb() {
@@ -1736,7 +1452,7 @@
       const db = await openPdfDb();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(PDF_STORE, "readwrite");
-        tx.objectStore(PDF_STORE).put(file, "schedule_pdf");
+        tx.objectStore(PDF_STORE).put(file, "attached_pdf");
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
       });
@@ -1746,7 +1462,7 @@
       try {
         const db = await openPdfDb();
         const tx = db.transaction(PDF_STORE, "readonly");
-        const req = tx.objectStore(PDF_STORE).get("schedule_pdf");
+        const req = tx.objectStore(PDF_STORE).get("attached_pdf");
         req.onsuccess = () => {
           if (req.result instanceof Blob) {
             if (state.pdfUrl) URL.revokeObjectURL(state.pdfUrl);
@@ -1757,34 +1473,15 @@
       } catch (e) {}
     }
 
-    async function clearPdfFromDb() {
-      try {
-        const db = await openPdfDb();
-        const tx = db.transaction(PDF_STORE, "readwrite");
-        tx.objectStore(PDF_STORE).delete("schedule_pdf");
-      } catch (e) {}
-      if (state.pdfUrl) {
-        URL.revokeObjectURL(state.pdfUrl);
-        state.pdfUrl = null;
-      }
-      state.pdfMeta = null;
-      saveState();
-      render();
-      showToast("تم حذف ملف PDF الإضافي");
-    }
-
     async function handlePdfUpload(file) {
       if (!file) return;
       await savePdfToDb(file);
       if (state.pdfUrl) URL.revokeObjectURL(state.pdfUrl);
       state.pdfUrl = URL.createObjectURL(file);
-      state.pdfMeta = {
-        name: file.name,
-        sizeKb: Math.max(1, Math.round(file.size / 1024))
-      };
+      state.pdfMeta = { name: file.name, sizeKb: Math.max(1, Math.round(file.size / 1024)) };
       saveState();
       render();
-      showToast("تم حفظ ملف PDF");
+      showToast("تم إرفاق ملف PDF");
     }
 
     function formatPhone966(val) {
@@ -1802,43 +1499,6 @@
       return "966" + digits;
     }
 
-    function parseSurveyWorkbook(rawRows) {
-      const parents = [];
-      const teachers = [];
-      const students = [];
-
-      let colMap = { parents: 0, teachers: 1, students: 2 };
-      let dataStartRow = 4;
-
-      for (let r = 0; r < Math.min(rawRows.length, 8); r++) {
-        const row = rawRows[r] || [];
-        const joined = row.map((c) => String(c ?? "").trim());
-        const pIdx = joined.findIndex((c) => /أولياء الأمور|ولي الأمر/i.test(c));
-        const tIdx = joined.findIndex((c) => /المعلمين|معلم/i.test(c));
-        const sIdx = joined.findIndex((c) => /الطلاب|طالب/i.test(c));
-        if (pIdx !== -1 || tIdx !== -1 || sIdx !== -1) {
-          if (pIdx !== -1) colMap.parents = pIdx;
-          if (tIdx !== -1) colMap.teachers = tIdx;
-          if (sIdx !== -1) colMap.students = sIdx;
-          dataStartRow = r + 1;
-          break;
-        }
-      }
-
-      for (let r = dataStartRow; r < rawRows.length; r++) {
-        const row = rawRows[r] || [];
-        const pPhone = formatPhone966(row[colMap.parents]);
-        const tPhone = formatPhone966(row[colMap.teachers]);
-        const sPhone = formatPhone966(row[colMap.students]);
-
-        if (pPhone) parents.push({ "رقم الجوال": pPhone });
-        if (tPhone) teachers.push({ "رقم الجوال": tPhone });
-        if (sPhone) students.push({ "رقم الجوال": sPhone });
-      }
-
-      return { parents, teachers, students };
-    }
-
     function handleSurveyExcel(file) {
       if (!file) return;
       const reader = new FileReader();
@@ -1848,1078 +1508,833 @@
           const workbook = XLSX.read(data, { type: "array" });
           const sheet = workbook.Sheets[workbook.SheetNames[0]];
           const rawRows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+          const parents = [], teachers = [], students = [];
+          let colMap = { parents: 0, teachers: 1, students: 2 }, startRow = 4;
 
-          const parsed = parseSurveyWorkbook(rawRows);
-          const totalAdded =
-            parsed.parents.length + parsed.teachers.length + parsed.students.length;
-
-          if (totalAdded === 0) {
-            showToast("لم يتم العثور على أرقام في ملف الإكسل");
-            return;
+          for (let r = 0; r < Math.min(rawRows.length, 8); r++) {
+            const joined = (rawRows[r] || []).map((c) => String(c ?? "").trim());
+            const pIdx = joined.findIndex((c) => /أولياء الأمور|ولي الأمر/i.test(c));
+            const tIdx = joined.findIndex((c) => /المعلمين|معلم/i.test(c));
+            const sIdx = joined.findIndex((c) => /الطلاب|طالب/i.test(c));
+            if (pIdx !== -1 || tIdx !== -1 || sIdx !== -1) {
+              if (pIdx !== -1) colMap.parents = pIdx;
+              if (tIdx !== -1) colMap.teachers = tIdx;
+              if (sIdx !== -1) colMap.students = sIdx;
+              startRow = r + 1;
+              break;
+            }
           }
 
-          state.lists.parents = parsed.parents;
-          state.lists.teachers = parsed.teachers;
-          state.lists.students = parsed.students;
+          for (let r = startRow; r < rawRows.length; r++) {
+            const row = rawRows[r] || [];
+            const p = formatPhone966(row[colMap.parents]);
+            const t = formatPhone966(row[colMap.teachers]);
+            const s = formatPhone966(row[colMap.students]);
+            if (p) parents.push({ "رقم الجوال": p });
+            if (t) teachers.push({ "رقم الجوال": t });
+            if (s) students.push({ "رقم الجوال": s });
+          }
 
+          const total = parents.length + teachers.length + students.length;
+          if (!total) {
+            showToast("لم يتم العثور على أرقام في الملف");
+            return;
+          }
+          state.lists = { parents, teachers, students };
           saveState();
-          state.view = "directories";
-          syncActiveDrawerItem();
-          render();
-          showToast(
-            `تم استيراد ${totalAdded} رقم (أولياء: ${parsed.parents.length}، معلمون: ${parsed.teachers.length}، طلاب: ${parsed.students.length})`
-          );
+          showToast(`تم استيراد ${total} رقم جوال`);
         } catch (err) {
-          showToast("تعذر قراءة ملف الإكسل");
+          showToast("تعذر قراءة الملف");
         }
       };
       reader.readAsArrayBuffer(file);
     }
 
-    function clearSchoolInfo() {
-      state.school = {
-        name: "",
-        ministryId: "",
-        teachersCount: "",
-        studentsCount: ""
-      };
-      saveState();
-      render();
-      showToast("تم تفريغ معلومات المدرسة");
+    function promptForLink(currentUrl, label) {
+      const input = window.prompt(`أدخل رابط (${label}):`, currentUrl || "https://");
+      if (input === null) return null;
+      const trimmed = input.trim();
+      return trimmed ? normalizeUrl(trimmed) : "";
     }
 
-    function buildShareSummaryText() {
-      const lines = [
-        `ملف التهيئة والتقويم الذاتي — ${state.school.name || REPORT_META.schoolName}`,
-        `الرقم الوزاري: ${state.school.ministryId || REPORT_META.ministryCode}`,
-        `مدير المدرسة خلف فريح العنزي | تصميم واعداد ولي الامر مدير مدرسة متوسطة اسبطر عياش الاسمر العنزي`,
-        `التقويم الذاتي (الدورة الثانية): الأداء العام 86% (التقدم) | عدد الطلبة: 204 | 45 مؤشراً (43 قوة، 1 فرصة، 1 حرج)`,
-        "التحصيلي - علمي: متوسط 54 | المختبرون 177 | الإدارة 57.75 | المملكة 62.39 | التغير -0.07%",
-        "القدرات العامة - علمي: متوسط 56.3 | المختبرون 180 | الإدارة 61.61 | المملكة 65.72 | التغير +0.52%"
-      ];
-      return lines.join("\n");
-    }
-
-    async function shareSchoolInfo() {
-      const text = buildShareSummaryText();
-      try {
-        if (navigator.share) {
-          await navigator.share({
-            title: state.school.name || REPORT_META.schoolName,
-            text
-          });
-          showToast("تمت المشاركة");
-          return;
-        }
-      } catch (e) {}
-
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-          showToast("تم نسخ ملخص التقرير للمشاركة");
-          return;
-        }
-      } catch (e) {}
-
-      showToast("تعذر فتح المشاركة تلقائياً");
-    }
-
-    function exportListToCSV(type, label) {
-      const rows = state.lists[type] || [];
-      if (rows.length === 0) {
-        showToast("لا توجد بيانات للتصدير");
-        return;
-      }
-      const ws = XLSX.utils.json_to_sheet(rows);
-      const csv = XLSX.utils.sheet_to_csv(ws);
-      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${label}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("تم تصدير القائمة");
-    }
-
-    function clearList(type) {
-      state.lists[type] = [];
-      saveState();
-      render();
-      showToast("تم مسح القائمة");
-    }
-
-    function matchesQuery(text) {
-      const q = state.query.trim().toLowerCase();
-      if (!q) return true;
-      return String(text || "").toLowerCase().includes(q);
-    }
-
-    function setCheckStatus(id, status) {
-      if (state.checks[id] === status) {
-        delete state.checks[id];
-      } else {
-        state.checks[id] = status;
-      }
-      saveState();
-      render();
-    }
-
-    function escapeAttr(val) {
-      return String(val ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
-
-    function buildSelfEvalCard() {
-      const filteredDomains = SELF_EVAL_SUMMARY.domains.filter((d) =>
-        matchesQuery(`${d.name} ${d.score} ${d.mean}`)
-      );
-      const filteredStandards = SELF_EVAL_SUMMARY.standards.filter((s) =>
-        matchesQuery(`${s.code} ${s.name} ${s.score} ${s.mean}`)
-      );
-      const filteredPriorities = SELF_EVAL_SUMMARY.priorities.filter((p) =>
-        matchesQuery(`${p.code} ${p.indicator} ${p.score} ${p.category} ${p.goal}`)
-      );
-      const filteredNotes = SELF_EVAL_SUMMARY.keyNotes.filter((n) => matchesQuery(n));
-
+    /* 3- المقدمة والترحيب والخطوات الخمس */
+    function buildIntroStepsCard() {
+      const filteredSteps = FIVE_STEPS.filter((s) => matchesQuery(`${s.step} ${s.title} ${s.owner} ${s.desc}`));
       const card = document.createElement("section");
       card.className = "section-card";
-
       card.innerHTML = `
-        <div class="section-head">
-          <h2 class="section-title">تقرير التقويم المدرسي الذاتي والتحليل — ${escapeAttr(state.school.name || REPORT_META.schoolName)}</h2>
-          <span class="tag">${SELF_EVAL_SUMMARY.cycle} • ${SELF_EVAL_SUMMARY.analysisDate}</span>
+        <div class="welcome-banner" style="margin-bottom:8px;">
+          <div class="welcome-banner-head">
+            <h2 class="welcome-banner-title">٣. المقدمة والترحيب والخطوات الخمس — ثانوية أسبطر (مسارات)</h2>
+            <div class="mini-actions">
+              <a href="https://drive.google.com/drive/folders/1i5ncK1-dQY8LNfXCbJWdXwhl_mM7opCA" target="_blank" rel="noopener" class="mini-btn open-link" title="سحابة المعلومات الشاملة">☁️ سحابة المعلومات الشاملة</a>
+              <button type="button" class="mini-btn" id="btnShowCoverFromIntro">الغلاف</button>
+            </div>
+          </div>
+          <p class="welcome-banner-body">
+            مرحباً بكم في ملف التهيئة التفاعلي لـ <strong>${escapeAttr(state.school.name)}</strong> (${escapeAttr(state.school.ministryId)}) بإشراف مدير المدرسة <strong>${escapeAttr(state.school.principal)}</strong>. صُمم هذا الملف لتنظيم العمل المؤسسي وتوثيق الشواهد والروابط وتيسير الاطلاع عليها وفق الخطوات الخمس المعتمدة.
+          </p>
         </div>
 
-        <div class="alert-strip">
-          <span><strong>الرقم الوزاري:</strong> ${escapeAttr(state.school.ministryId || REPORT_META.ministryCode)} | <strong>السلطة:</strong> ${SELF_EVAL_SUMMARY.authority} | <strong>الجنس:</strong> ${SELF_EVAL_SUMMARY.gender} | <strong>الطلبة:</strong> ${SELF_EVAL_SUMMARY.totalStudents}</span>
-          <span>${REPORT_META.educationDept}</span>
-        </div>
-
-        <div class="kpi-grid-4">
-          <div class="metric-cell">
-            <div class="metric-val pos">${SELF_EVAL_SUMMARY.overallPerf}</div>
-            <div class="metric-lbl">الأداء العام (${SELF_EVAL_SUMMARY.overallLevel})</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val">${SELF_EVAL_SUMMARY.measuredIndicators}</div>
-            <div class="metric-lbl">المؤشرات المقروعة</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val pos">${SELF_EVAL_SUMMARY.strengthsCount}</div>
-            <div class="metric-lbl">نقاط قوة</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val neg">${SELF_EVAL_SUMMARY.criticalCount} حرج / ${SELF_EVAL_SUMMARY.opportunitiesCount} فرصة</div>
-            <div class="metric-lbl">جوانب التحسين</div>
-          </div>
-        </div>
-
-        <div class="sub-group-title">أداء المجالات الرئيسية</div>
+        <div class="sub-group-title">الخطوات الخمس للتهيئة والاستعداد</div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>المجال</th>
-                <th>نسبة التقرير</th>
-                <th>متوسط المؤشرات</th>
-                <th>المؤشرات</th>
-                <th>قوة</th>
-                <th>فرص</th>
-                <th>حرجة</th>
+                <th>الخطوة</th>
+                <th>المحور</th>
+                <th>المسؤول</th>
+                <th>الوصف الإجرائي</th>
               </tr>
             </thead>
             <tbody>
               ${
-                filteredDomains.length
-                  ? filteredDomains
-                      .map(
-                        (d) => `
-                        <tr>
-                          <td><strong>${d.name}</strong></td>
-                          <td><span class="tag ${parseFloat(d.score) < 75 ? "opp" : "ok"}">${d.score}</span></td>
-                          <td>${d.mean}</td>
-                          <td>${d.indCount}</td>
-                          <td>${d.strength}</td>
-                          <td>${d.opp}</td>
-                          <td>${d.crit}</td>
-                        </tr>
-                      `
-                      )
-                      .join("")
-                  : `<tr><td colspan="7" class="empty-note">لا توجد مجالات مطابقة للبحث</td></tr>`
-              }
-            </tbody>
-          </table>
-        </div>
-
-        <div class="sub-group-title">أولويات وخطة التحسين (المؤشرات ذات الأولوية)</div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الترتيب</th>
-                <th>الرمز</th>
-                <th>المؤشر</th>
-                <th>النسبة</th>
-                <th>الفجوة</th>
-                <th>الفئة</th>
-                <th>الهدف والحالة</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${
-                filteredPriorities.length
-                  ? filteredPriorities
-                      .map(
-                        (p) => `
-                        <tr>
-                          <td><strong>${p.rank}</strong></td>
-                          <td><span class="tag">${p.code}</span></td>
-                          <td>${p.indicator}</td>
-                          <td><strong>${p.score}</strong></td>
-                          <td>${p.gap}</td>
-                          <td><span class="tag ${p.category === "عاجلة" ? "crit" : "opp"}">${p.category}</span></td>
-                          <td>${p.goal} <span class="tag">${p.status}</span></td>
-                        </tr>
-                      `
-                      )
-                      .join("")
-                  : `<tr><td colspan="7" class="empty-note">لا توجد أولويات مطابقة للبحث</td></tr>`
-              }
-            </tbody>
-          </table>
-        </div>
-
-        <div class="sub-group-title">أداء المعايير المعتمدة</div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الرمز</th>
-                <th>المعيار</th>
-                <th>نسبة التقرير</th>
-                <th>متوسط المؤشرات</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${
-                filteredStandards.length
-                  ? filteredStandards
+                filteredSteps.length
+                  ? filteredSteps
                       .map(
                         (s) => `
                         <tr>
-                          <td><span class="tag">${s.code}</span></td>
-                          <td>${s.name}</td>
-                          <td><strong>${s.score}</strong></td>
-                          <td>${s.mean}</td>
+                          <td><span class="tag">${s.step}</span></td>
+                          <td><strong>${s.title}</strong></td>
+                          <td>${s.owner}</td>
+                          <td>${s.desc}</td>
                         </tr>
                       `
                       )
                       .join("")
-                  : `<tr><td colspan="4" class="empty-note">لا توجد معايير مطابقة للبحث</td></tr>`
+                  : `<tr><td colspan="4" class="empty-note">لا توجد خطوات مطابقة للبحث</td></tr>`
               }
             </tbody>
           </table>
         </div>
-
-        <div class="sub-group-title">أبرز خلاصات التقرير</div>
-        <ul class="notes-list">
-          ${
-            filteredNotes.length
-              ? filteredNotes.map((n) => `<li>${n}</li>`).join("")
-              : `<li class="empty-note">لا توجد خلاصات مطابقة للبحث</li>`
-          }
-        </ul>
       `;
-
-      return card;
-    }
-
-    function buildTahseeliReportCard() {
-      const filteredCards = EXAM_CARDS.filter((c) =>
-        matchesQuery(
-          `${c.title} ${c.avgScore} ${c.adminScore} ${c.kingdomScore} ${c.testedCount} ${c.nationalIndex} ${c.percentileAdmin}`
-        )
-      );
-      const filteredNotes = EXECUTIVE_AND_FINDINGS.filter((n) => matchesQuery(n));
-
-      const card = document.createElement("section");
-      card.className = "section-card";
-
-      card.innerHTML = `
-        <div class="section-head">
-          <h2 class="section-title">تقرير تحليل بطاقات القدرات والتحصيلي — ${escapeAttr(state.school.name || REPORT_META.schoolName)}</h2>
-          <span class="tag">الرقم الوزاري: ${escapeAttr(state.school.ministryId || REPORT_META.ministryCode)}</span>
-        </div>
-
-        <div class="alert-strip">
-          <span><strong>جوانب حرجة تستدعي تدخلاً عاجلاً:</strong> ${REPORT_META.criticalAspectsCount} جوانب</span>
-          <span>${REPORT_META.educationDept}</span>
-        </div>
-
-        <div class="kpi-grid-2">
-          ${
-            filteredCards.length
-              ? filteredCards
-                  .map(
-                    (c) => `
-                    <div class="exam-box">
-                      <div class="exam-box-head">
-                        <span class="exam-box-title">${c.title}</span>
-                        <span class="tag">المختبرون: ${c.testedCount}</span>
-                      </div>
-                      <div class="exam-metrics-row">
-                        <div class="metric-cell">
-                          <div class="metric-val">${c.avgScore}</div>
-                          <div class="metric-lbl">متوسط الدرجة</div>
-                        </div>
-                        <div class="metric-cell">
-                          <div class="metric-val ${c.changePositive ? "pos" : "neg"}">${c.changeText}</div>
-                          <div class="metric-lbl">التغير</div>
-                        </div>
-                        <div class="metric-cell">
-                          <div class="metric-val">${c.aboveKingdomCaption}</div>
-                          <div class="metric-lbl">مقارنة بالمدارس</div>
-                        </div>
-                        <div class="metric-cell">
-                          <div class="metric-val">${c.adminScore}</div>
-                          <div class="metric-lbl">الإدارة</div>
-                        </div>
-                        <div class="metric-cell">
-                          <div class="metric-val">${c.kingdomScore}</div>
-                          <div class="metric-lbl">المملكة</div>
-                        </div>
-                        <div class="metric-cell">
-                          <div class="metric-val">${c.aboveAvgStudentsShare}</div>
-                          <div class="metric-lbl">متوسط فأعلى</div>
-                        </div>
-                      </div>
-                    </div>
-                  `
-                  )
-                  .join("")
-              : `<div class="empty-note">لا توجد بطاقات مطابقة للبحث</div>`
-          }
-        </div>
-
-        <div class="sub-group-title">جدول بيانات الاختبارات والمقارنات</div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الاختبار</th>
-                <th>المختبرون</th>
-                <th>متوسط المدرسة</th>
-                <th>الإدارة</th>
-                <th>المملكة</th>
-                <th>التغير عن المملكة</th>
-                <th>المؤشر الوطني</th>
-                <th>المئيني بالإدارة</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${
-                filteredCards.length
-                  ? filteredCards
-                      .map(
-                        (c) => `
-                        <tr>
-                          <td><strong>${c.title}</strong></td>
-                          <td>${c.testedCount}</td>
-                          <td><strong>${c.avgScore}</strong></td>
-                          <td>${c.adminScore}</td>
-                          <td>${c.kingdomScore}</td>
-                          <td><span class="tag">${c.diffFromKingdom} (${c.changeText})</span></td>
-                          <td>${c.nationalIndex}</td>
-                          <td>${c.percentileAdmin}</td>
-                        </tr>
-                      `
-                      )
-                      .join("")
-                  : `<tr><td colspan="8" class="empty-note">لا توجد بيانات مطابقة</td></tr>`
-              }
-            </tbody>
-          </table>
-        </div>
-
-        <div class="sub-group-title">الملخص التنفيذي وأهم الاستنتاجات</div>
-        <ul class="notes-list">
-          ${
-            filteredNotes.length
-              ? filteredNotes.map((n) => `<li>${n}</li>`).join("")
-              : `<li class="empty-note">لا توجد استنتاجات مطابقة للبحث</li>`
-          }
-        </ul>
-      `;
-
-      return card;
-    }
-
-    function buildWelcomeBannerCard() {
-      const card = document.createElement("section");
-      card.className = "welcome-banner";
-      card.innerHTML = `
-        <div class="welcome-banner-head">
-          <h2 class="welcome-banner-title">مرحباً بكم في ملف التهيئة التفاعلي</h2>
-          <button type="button" class="mini-btn" id="btnCardShowCover">عرض الغلاف</button>
-        </div>
-        <p class="welcome-banner-body">
-          نرحب بفريق التقويم المدرسي الخارجي ومنسوبي المدرسة وأولياء الأمور؛ يتيح هذا الملف استعراض ملفات وبيانات وشواهد المدرسة للتقويم الذاتي (الدورة الثانية) والتقويم الخارجي وبطاقات القدرات والتحصيلي، إلى جانب بيانات المدرسة ومتطلبات الفريق والوثائق الأساسية.
-        </p>
-      `;
-      card.querySelector("#btnCardShowCover").addEventListener("click", () => {
+      card.querySelector("#btnShowCoverFromIntro").addEventListener("click", () => {
         document.getElementById("coverScreen").classList.remove("hidden");
       });
       return card;
     }
 
-    function buildSchoolInfoCard() {
+    /* 4- صفحة الأسماء وأرقام التواصل مع أيقونة فتح رابط الملف */
+    function buildContactsCard() {
+      const filtered = state.contacts.filter((c) => matchesQuery(`${c.name} ${c.role} ${c.phone} ${c.link}`));
       const card = document.createElement("section");
       card.className = "section-card";
-
       card.innerHTML = `
         <div class="section-head">
-          <h2 class="section-title">بيانات المدرسة (تعديل / حفظ / تفريغ / مشاركة)</h2>
-          <div class="mini-actions">
-            <button type="button" class="mini-btn primary" id="btnSaveSchool">حفظ</button>
-            <button type="button" class="mini-btn" id="btnShareSchool">مشاركة</button>
-            <button type="button" class="mini-btn danger" id="btnClearSchool">تفريغ</button>
-          </div>
+          <h2 class="section-title">٤. الأسماء وأرقام التواصل وروابط الملفات</h2>
+          <span class="tag">${filtered.length}</span>
         </div>
-        <div class="school-form-grid">
+
+        <div class="school-form-grid" style="margin-bottom:8px;">
           <div class="field-box">
-            <label class="field-label" for="inpSchoolName">اسم المدرسة</label>
-            <input id="inpSchoolName" class="field-input" type="text" placeholder="أدخل اسم المدرسة" value="${escapeAttr(state.school.name)}" />
+            <label class="field-label" for="inpContactName">الاسم</label>
+            <input id="inpContactName" class="field-input" type="text" placeholder="مثال: أ. فلان الفلاني" />
           </div>
           <div class="field-box">
-            <label class="field-label" for="inpMinistryId">الرقم الوزاري</label>
-            <input id="inpMinistryId" class="field-input" type="text" placeholder="أدخل الرقم الوزاري" value="${escapeAttr(state.school.ministryId)}" />
+            <label class="field-label" for="inpContactRole">الصفة / الدور</label>
+            <input id="inpContactRole" class="field-input" type="text" placeholder="مثال: وكيل الشؤون المدرسية" />
           </div>
           <div class="field-box">
-            <label class="field-label" for="inpTeachersCount">عدد المعلمين</label>
-            <input id="inpTeachersCount" class="field-input" type="number" min="0" placeholder="0" value="${escapeAttr(state.school.teachersCount)}" />
+            <label class="field-label" for="inpContactPhone">رقم الجوال (966)</label>
+            <input id="inpContactPhone" class="field-input" type="text" placeholder="9665xxxxxxxx" />
           </div>
           <div class="field-box">
-            <label class="field-label" for="inpStudentsCount">عدد الطلاب</label>
-            <input id="inpStudentsCount" class="field-input" type="number" min="0" placeholder="204" value="${escapeAttr(state.school.studentsCount)}" />
+            <label class="field-label" for="inpContactLink">رابط الملف (اختياري)</label>
+            <input id="inpContactLink" class="field-input" type="url" placeholder="https://..." />
           </div>
         </div>
-      `;
-
-      const readInputs = () => {
-        state.school = {
-          name: card.querySelector("#inpSchoolName").value.trim(),
-          ministryId: card.querySelector("#inpMinistryId").value.trim(),
-          teachersCount: card.querySelector("#inpTeachersCount").value.trim(),
-          studentsCount: card.querySelector("#inpStudentsCount").value.trim()
-        };
-      };
-
-      card.querySelector("#btnSaveSchool").addEventListener("click", () => {
-        readInputs();
-        saveState();
-        showToast("تم حفظ معلومات المدرسة");
-      });
-
-      card.querySelector("#btnClearSchool").addEventListener("click", () => {
-        clearSchoolInfo();
-      });
-
-      card.querySelector("#btnShareSchool").addEventListener("click", () => {
-        readInputs();
-        saveState();
-        shareSchoolInfo();
-      });
-
-      return card;
-    }
-
-    function buildRequirementsScreen() {
-      const wrap = document.createElement("section");
-      wrap.className = "section-card";
-
-      const allItems = [
-        ...TEAM_REQUIREMENTS.map((text, idx) => ({ id: `req_${idx}`, text, group: "team" })),
-        ...REQUIRED_DOCUMENTS.map((text, idx) => ({ id: `doc_${idx}`, text, group: "docs" }))
-      ];
-
-      const doneCount = allItems.filter((item) => state.checks[item.id] === "done").length;
-
-      const filteredTeam = TEAM_REQUIREMENTS
-        .map((text, idx) => ({ id: `req_${idx}`, text }))
-        .filter((it) => matchesQuery(it.text));
-
-      const filteredDocs = REQUIRED_DOCUMENTS
-        .map((text, idx) => ({ id: `doc_${idx}`, text }))
-        .filter((it) => matchesQuery(it.text));
-
-      const renderRowsHtml = (list) =>
-        list.length
-          ? list
-              .map((item) => {
-                const st = state.checks[item.id] || "";
-                const rowClass = st === "done" ? "is-done" : st === "not-done" ? "is-not-done" : "";
-                return `
-                  <div class="req-row ${rowClass}">
-                    <div class="req-text">${item.text}</div>
-                    <div class="circle-actions">
-                      <button type="button" class="circle-btn done ${st === "done" ? "active" : ""}" data-check-id="${item.id}" data-val="done" title="تم">تم</button>
-                      <button type="button" class="circle-btn not-done ${st === "not-done" ? "active" : ""}" data-check-id="${item.id}" data-val="not-done" title="لم يتم">لم يتم</button>
-                    </div>
-                  </div>
-                `;
-              })
-              .join("")
-          : `<div class="empty-note">لا توجد بنود مطابقة للبحث</div>`;
-
-      wrap.innerHTML = `
-        <div class="section-head">
-          <h2 class="section-title">متطلبات الفريق وأهم الوثائق والشواهد المرفقة</h2>
-          <span class="tag">تم: ${doneCount} / ${allItems.length}</span>
+        <div class="mini-actions" style="margin-bottom:8px;">
+          <button type="button" class="mini-btn primary" id="btnAddContact">+ إضافة اسم ورابط ملف</button>
         </div>
 
-        <div class="sub-group-title">ملفات التقويم الذاتي المضافة كشواهد</div>
-        ${ATTACHED_PDF_FILES.map(
-          (f) => `
-          <div class="pdf-box">
-            <div>
-              <strong>${f.title}</strong> (${f.pages} صفحات) — <span>${f.summary}</span>
-            </div>
-            <button type="button" class="mini-btn" data-jump-self-eval="1">عرض التقرير</button>
-          </div>
-        `
-        ).join("")}
-
-        <div class="pdf-box">
-          <div>
-            <strong>ملف PDF إضافي / جدول:</strong>
-            ${
-              state.pdfMeta
-                ? `<span>${state.pdfMeta.name} (${state.pdfMeta.sizeKb} KB)</span>`
-                : `<span>يمكنك إرفاق ملف PDF إضافي للمعاينة</span>`
-            }
-          </div>
-          <div class="mini-actions">
-            <button type="button" class="mini-btn" id="inlinePdfUpload">اختيار PDF</button>
-            ${
-              state.pdfUrl
-                ? `<a class="mini-btn" href="${state.pdfUrl}" target="_blank" rel="noopener">فتح</a>
-                   <button type="button" class="mini-btn danger" id="inlinePdfClear">حذف</button>`
-                : ""
-            }
-          </div>
-        </div>
-
-        ${
-          state.pdfUrl
-            ? `<iframe class="pdf-preview-frame" src="${state.pdfUrl}" title="معاينة ملف PDF"></iframe>`
-            : ""
-        }
-
-        <div class="sub-group-title">متطلبات الفريق (${filteredTeam.length})</div>
-        <div class="req-grid">${renderRowsHtml(filteredTeam)}</div>
-
-        <div class="sub-group-title">أهم الوثائق المطلوبة (${filteredDocs.length})</div>
-        <div class="req-grid">${renderRowsHtml(filteredDocs)}</div>
-      `;
-
-      wrap.querySelectorAll("[data-check-id]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          setCheckStatus(btn.dataset.checkId, btn.dataset.val);
-        });
-      });
-
-      wrap.querySelectorAll("[data-jump-self-eval]").forEach((btn) => {
-        btn.addEventListener("click", () => selectView("self_eval"));
-      });
-
-      const upBtn = wrap.querySelector("#inlinePdfUpload");
-      if (upBtn) {
-        upBtn.addEventListener("click", () => document.getElementById("fileSchedulePdf").click());
-      }
-
-      const clrBtn = wrap.querySelector("#inlinePdfClear");
-      if (clrBtn) {
-        clrBtn.addEventListener("click", () => clearPdfFromDb());
-      }
-
-      return wrap;
-    }
-
-    function buildSectionCard(key, sec) {
-      const filteredRows = sec.rows.filter((r) => matchesQuery(r.join(" ")));
-      const card = document.createElement("section");
-      card.className = "section-card";
-
-      card.innerHTML = `
-        <div class="section-head">
-          <h2 class="section-title">${sec.title}</h2>
-          <span class="tag">${filteredRows.length}</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>${sec.headers.map((h) => `<th>${h}</th>`).join("")}</tr>
-            </thead>
-            <tbody>
-              ${
-                filteredRows.length
-                  ? filteredRows
-                      .map(
-                        (r) =>
-                          `<tr>${r
-                            .map((cell, cIdx) =>
-                              cIdx === r.length - 1 && (key === "records" || key === "evidence")
-                                ? `<td><span class="tag ok">${cell}</span></td>`
-                                : `<td>${cell}</td>`
-                            )
-                            .join("")}</tr>`
-                      )
-                      .join("")
-                  : `<tr><td colspan="${sec.headers.length}" class="empty-note">لا توجد نتائج مطابقة</td></tr>`
-              }
-            </tbody>
-          </table>
-        </div>
-      `;
-      return card;
-    }
-
-    function buildDirectoryCard(type, title, fileName) {
-      const allItems = state.lists[type] || [];
-      const filtered = allItems.filter((item) =>
-        matchesQuery(Object.values(item).join(" "))
-      );
-
-      const card = document.createElement("section");
-      card.className = "section-card";
-
-      const cols = filtered.length
-        ? Object.keys(filtered[0])
-        : allItems.length
-        ? Object.keys(allItems[0])
-        : ["رقم الجوال"];
-
-      card.innerHTML = `
-        <div class="section-head">
-          <h2 class="section-title">${title} (${filtered.length}/${allItems.length})</h2>
-          <div class="mini-actions">
-            <button type="button" class="mini-btn" data-export="${type}" data-file="${fileName}">تصدير CSV</button>
-            <button type="button" class="mini-btn danger" data-clear="${type}">مسح</button>
-          </div>
-        </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>م</th>
-                ${cols.map((c) => `<th>${c}</th>`).join("")}
+                <th>الاسم</th>
+                <th>الصفة / الدور</th>
+                <th>رقم التواصل</th>
+                <th>رابط الملف</th>
               </tr>
             </thead>
             <tbody>
               ${
                 filtered.length
                   ? filtered
-                      .map(
-                        (row, i) => `
-                        <tr>
-                          <td>${i + 1}</td>
-                          ${cols.map((c) => `<td>${row[c] ?? ""}</td>`).join("")}
-                        </tr>
-                      `
-                      )
+                      .map((c, i) => {
+                        const safeUrl = normalizeUrl(c.link);
+                        return `
+                          <tr>
+                            <td>${i + 1}</td>
+                            <td><strong>${escapeAttr(c.name)}</strong></td>
+                            <td>${escapeAttr(c.role)}</td>
+                            <td>${escapeAttr(c.phone || "—")}</td>
+                            <td>
+                              <div class="mini-actions">
+                                ${
+                                  safeUrl
+                                    ? `<a class="mini-btn open-link" href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener">🔗 فتح رابط الملف</a>`
+                                    : `<span class="tag">لا يوجد رابط</span>`
+                                }
+                                <button type="button" class="mini-btn" data-edit-contact-link="${c.id}">تعديل الرابط</button>
+                              </div>
+                            </td>
+                          </tr>
+                        `;
+                      })
                       .join("")
-                  : `<tr><td colspan="${cols.length + 1}" class="empty-note">لا توجد أرقام مسجلة أو لا توجد نتائج مطابقة</td></tr>`
+                  : `<tr><td colspan="5" class="empty-note">لا توجد أسماء مطابقة للبحث</td></tr>`
               }
             </tbody>
           </table>
         </div>
       `;
 
-      card.querySelectorAll("[data-export]").forEach((btn) => {
-        btn.addEventListener("click", () => exportListToCSV(btn.dataset.export, btn.dataset.file));
+      card.querySelector("#btnAddContact").addEventListener("click", () => {
+        const name = card.querySelector("#inpContactName").value.trim();
+        const role = card.querySelector("#inpContactRole").value.trim();
+        const phone = formatPhone966(card.querySelector("#inpContactPhone").value.trim()) || card.querySelector("#inpContactPhone").value.trim();
+        const link = normalizeUrl(card.querySelector("#inpContactLink").value.trim());
+        if (!name) {
+          showToast("يرجى إدخال الاسم");
+          return;
+        }
+        state.contacts.push({
+          id: "c_" + Date.now(),
+          name,
+          role: role || "عضو فريق التهيئة",
+          phone,
+          link
+        });
+        saveState();
+        render();
+        showToast("تمت إضافة الاسم بنجاح");
       });
-      card.querySelectorAll("[data-clear]").forEach((btn) => {
-        btn.addEventListener("click", () => clearList(btn.dataset.clear));
-      });
 
-      return card;
-    }
-
-
-    function buildExtEvalCard() {
-      const filteredDomains = EXTERNAL_EVAL_SUMMARY.domains.filter((d) =>
-        matchesQuery(`${d.name} ${d.score} ${d.mean}`)
-      );
-      const filteredStandards = EXTERNAL_EVAL_SUMMARY.standards.filter((s) =>
-        matchesQuery(`${s.code} ${s.name} ${s.score} ${s.mean}`)
-      );
-      const filteredPriorities = EXTERNAL_EVAL_SUMMARY.topPriorities.filter((p) =>
-        matchesQuery(`${p.code} ${p.indicator} ${p.score} ${p.category}`)
-      );
-      const filteredNotes = EXTERNAL_EVAL_SUMMARY.keyNotes.filter((n) => matchesQuery(n));
-
-      const card = document.createElement("section");
-      card.className = "section-card";
-
-      card.innerHTML = `
-        <div class="section-head">
-          <h2 class="section-title">تقرير التقويم المدرسي الخارجي والتحليل — ${escapeAttr(state.school.name || REPORT_META.schoolName)}</h2>
-          <span class="tag">${EXTERNAL_EVAL_SUMMARY.cycle} • ${EXTERNAL_EVAL_SUMMARY.analysisDate}</span>
-        </div>
-
-        <div class="alert-strip">
-          <span><strong>الرقم الوزاري:</strong> ${escapeAttr(state.school.ministryId || REPORT_META.ministryCode)} | <strong>السلطة:</strong> ${EXTERNAL_EVAL_SUMMARY.authority} | <strong>الجنس:</strong> ${EXTERNAL_EVAL_SUMMARY.gender} | <strong>الطلبة:</strong> ${EXTERNAL_EVAL_SUMMARY.totalStudents}</span>
-          <span>${REPORT_META.educationDept}</span>
-        </div>
-
-        <div class="kpi-grid-4">
-          <div class="metric-cell">
-            <div class="metric-val warn">${EXTERNAL_EVAL_SUMMARY.overallPerf}</div>
-            <div class="metric-lbl">الأداء العام (${EXTERNAL_EVAL_SUMMARY.overallLevel})</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val">${EXTERNAL_EVAL_SUMMARY.measuredIndicators}</div>
-            <div class="metric-lbl">المؤشرات المقروعة</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val pos">${EXTERNAL_EVAL_SUMMARY.strengthsCount}</div>
-            <div class="metric-lbl">نقاط قوة</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val neg">${EXTERNAL_EVAL_SUMMARY.criticalCount} حرج / ${EXTERNAL_EVAL_SUMMARY.opportunitiesCount} فرصة</div>
-            <div class="metric-lbl">جوانب التحسين</div>
-          </div>
-        </div>
-
-        <div class="sub-group-title">أداء المجالات الرئيسية (التقويم الخارجي)</div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>المجال</th>
-                <th>نسبة التقرير</th>
-                <th>متوسط المؤشرات</th>
-                <th>المؤشرات</th>
-                <th>قوة</th>
-                <th>فرص</th>
-                <th>حرجة</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${
-                filteredDomains.length
-                  ? filteredDomains
-                      .map(
-                        (d) => `
-                        <tr>
-                          <td><strong>${d.name}</strong></td>
-                          <td><span class="tag ${parseFloat(d.score) < 75 ? "opp" : "ok"}">${d.score}</span></td>
-                          <td>${d.mean}</td>
-                          <td>${d.indCount}</td>
-                          <td>${d.strength}</td>
-                          <td>${d.opp}</td>
-                          <td>${d.crit}</td>
-                        </tr>
-                      `
-                      )
-                      .join("")
-                  : `<tr><td colspan="7" class="empty-note">لا توجد مجالات مطابقة للبحث</td></tr>`
-              }
-            </tbody>
-          </table>
-        </div>
-
-        <div class="sub-group-title">أبرز أولويات التحسين (التقويم الخارجي)</div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الترتيب</th>
-                <th>الرمز</th>
-                <th>المؤشر</th>
-                <th>النسبة</th>
-                <th>الفجوة</th>
-                <th>الفئة</th>
-                <th>الحالة</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${
-                filteredPriorities.length
-                  ? filteredPriorities
-                      .map(
-                        (p) => `
-                        <tr>
-                          <td><strong>${p.rank}</strong></td>
-                          <td><span class="tag">${p.code}</span></td>
-                          <td>${p.indicator}</td>
-                          <td><strong>${p.score}</strong></td>
-                          <td>${p.gap}</td>
-                          <td><span class="tag ${p.category === "عاجلة" ? "crit" : "opp"}">${p.category}</span></td>
-                          <td><span class="tag">${p.status}</span></td>
-                        </tr>
-                      `
-                      )
-                      .join("")
-                  : `<tr><td colspan="7" class="empty-note">لا توجد أولويات مطابقة للبحث</td></tr>`
-              }
-            </tbody>
-          </table>
-        </div>
-
-        <div class="sub-group-title">أداء المعايير المعتمدة (التقويم الخارجي)</div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الرمز</th>
-                <th>المعيار</th>
-                <th>نسبة التقرير</th>
-                <th>متوسط المؤشرات</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${
-                filteredStandards.length
-                  ? filteredStandards
-                      .map(
-                        (s) => `
-                        <tr>
-                          <td><span class="tag">${s.code}</span></td>
-                          <td>${s.name}</td>
-                          <td><strong>${s.score}</strong></td>
-                          <td>${s.mean}</td>
-                        </tr>
-                      `
-                      )
-                      .join("")
-                  : `<tr><td colspan="4" class="empty-note">لا توجد معايير مطابقة للبحث</td></tr>`
-              }
-            </tbody>
-          </table>
-        </div>
-
-        <div class="sub-group-title">أبرز خلاصات التقرير الخارجي</div>
-        <ul class="notes-list">
-          ${
-            filteredNotes.length
-              ? filteredNotes.map((n) => `<li>${n}</li>`).join("")
-              : `<li class="empty-note">لا توجد خلاصات مطابقة للبحث</li>`
+      card.querySelectorAll("[data-edit-contact-link]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = state.contacts.find((x) => x.id === btn.dataset.editContactLink);
+          if (!item) return;
+          const updated = promptForLink(item.link, `ملف ${item.name}`);
+          if (updated !== null) {
+            item.link = updated;
+            saveState();
+            render();
+            showToast("تم تحديث رابط الملف");
           }
-        </ul>
-      `;
+        });
+      });
 
       return card;
     }
 
-    function buildActivityPlanCard() {
-      const filteredWeeks = WEEKLY_ACTIVITY_PLAN.filter((w) =>
-        matchesQuery(`${w.label} ${w.date} ${w.activities} ${w.values} ${w.field}`)
-      );
+    /* 5- متطلبات الفريق المطلوبة اختيار أزرار تم / لم يتم */
+    function buildRequirementsCard() {
+      const teamFiltered = TEAM_REQUIREMENTS.map((t, idx) => ({ id: "req_" + idx, text: t })).filter((x) => matchesQuery(x.text));
+      const docsFiltered = REQUIRED_DOCUMENTS.map((t, idx) => ({ id: "doc_" + idx, text: t })).filter((x) => matchesQuery(x.text));
+      const totalAll = TEAM_REQUIREMENTS.length + REQUIRED_DOCUMENTS.length;
+      const doneAll = [...TEAM_REQUIREMENTS.map((_, i) => "req_" + i), ...REQUIRED_DOCUMENTS.map((_, i) => "doc_" + i)].filter(
+        (id) => state.checks[id] === "done"
+      ).length;
+
+      const renderRows = (arr) =>
+        arr.length
+          ? arr
+              .map((item) => {
+                const st = state.checks[item.id] || "";
+                const cls = st === "done" ? "is-done" : st === "not-done" ? "is-not-done" : "";
+                return `
+                  <div class="req-row ${cls}">
+                    <div class="req-text">${escapeAttr(item.text)}</div>
+                    <div class="circle-actions">
+                      <button type="button" class="circle-btn done ${st === "done" ? "active" : ""}" data-req-id="${item.id}" data-val="done">تم</button>
+                      <button type="button" class="circle-btn not-done ${st === "not-done" ? "active" : ""}" data-req-id="${item.id}" data-val="not-done">لم يتم</button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")
+          : `<div class="empty-note">لا توجد بنود مطابقة</div>`;
 
       const card = document.createElement("section");
       card.className = "section-card";
-
       card.innerHTML = `
         <div class="section-head">
-          <h2 class="section-title">${ACTIVITY_PLAN_META.title} — ${ACTIVITY_PLAN_META.school}</h2>
-          <span class="tag">الفصل الدراسي الأول 1448 هـ • 18 أسبوعاً</span>
+          <h2 class="section-title">٥. متطلبات الفريق والوثائق المطلوبة (تم / لم يتم)</h2>
+          <span class="tag">تم: ${doneAll} / ${totalAll}</span>
         </div>
 
-        <div class="alert-strip">
-          <span><strong>الهدف:</strong> ${ACTIVITY_PLAN_META.goal}</span>
-          <span>${ACTIVITY_PLAN_META.dept}</span>
+        <div class="sub-group-title">متطلبات الفريق</div>
+        <div class="req-grid">${renderRows(teamFiltered)}</div>
+
+        <div class="sub-group-title">الوثائق الأساسية المطلوبة</div>
+        <div class="req-grid">${renderRows(docsFiltered)}</div>
+      `;
+
+      card.querySelectorAll("[data-req-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.reqId;
+          const val = btn.dataset.val;
+          if (state.checks[id] === val) delete state.checks[id];
+          else state.checks[id] = val;
+          saveState();
+          render();
+        });
+      });
+
+      return card;
+    }
+
+    /* 6- السجلات الأساسية وعند كل سجل أيقونة فتح رابط وإضافة */
+    function buildRecordsCard() {
+      const filtered = state.records.filter((r) => matchesQuery(`${r.code} ${r.title} ${r.owner} ${r.link}`));
+      const card = document.createElement("section");
+      card.className = "section-card";
+      card.innerHTML = `
+        <div class="section-head">
+          <h2 class="section-title">٦. السجلات الأساسية (فتح رابط وإضافة)</h2>
+          <span class="tag">${filtered.length} سجل</span>
+        </div>
+
+        <div class="school-form-grid" style="margin-bottom:8px;">
+          <div class="field-box">
+            <label class="field-label" for="inpNewRecTitle">إضافة سجل جديد</label>
+            <input id="inpNewRecTitle" class="field-input" type="text" placeholder="مسمى السجل الجديد..." />
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="inpNewRecOwner">الجهة المسؤولة</label>
+            <input id="inpNewRecOwner" class="field-input" type="text" placeholder="مثال: وكيل الشؤون التعليمية" />
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="inpNewRecLink">رابط السجل (اختياري)</label>
+            <input id="inpNewRecLink" class="field-input" type="url" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="mini-actions" style="margin-bottom:8px;">
+          <button type="button" class="mini-btn primary" id="btnAddRecord">+ إضافة سجل</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الرمز</th>
+                <th>مسمى السجل</th>
+                <th>الجهة المسؤولة</th>
+                <th>إجراءات الرابط</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${
+                filtered.length
+                  ? filtered
+                      .map((r) => {
+                        const safeUrl = normalizeUrl(r.link);
+                        return `
+                          <tr>
+                            <td><span class="tag">${escapeAttr(r.code)}</span></td>
+                            <td><strong>${escapeAttr(r.title)}</strong></td>
+                            <td>${escapeAttr(r.owner)}</td>
+                            <td>
+                              <div class="mini-actions">
+                                ${
+                                  safeUrl
+                                    ? `<a class="mini-btn open-link" href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener">🔗 فتح رابط</a>`
+                                    : `<span class="tag">بدون رابط</span>`
+                                }
+                                <button type="button" class="mini-btn" data-rec-link="${r.id}">${safeUrl ? "تعديل الرابط" : "+ إضافة رابط"}</button>
+                              </div>
+                            </td>
+                          </tr>
+                        `;
+                      })
+                      .join("")
+                  : `<tr><td colspan="4" class="empty-note">لا توجد سجلات مطابقة</td></tr>`
+              }
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      card.querySelector("#btnAddRecord").addEventListener("click", () => {
+        const title = card.querySelector("#inpNewRecTitle").value.trim();
+        const owner = card.querySelector("#inpNewRecOwner").value.trim() || "إدارة المدرسة";
+        const link = normalizeUrl(card.querySelector("#inpNewRecLink").value.trim());
+        if (!title) {
+          showToast("أدخل مسمى السجل أولاً");
+          return;
+        }
+        state.records.push({
+          id: "rec_" + Date.now(),
+          code: "سجل-" + (state.records.length + 1),
+          title,
+          owner,
+          link
+        });
+        saveState();
+        render();
+        showToast("تمت إضافة السجل");
+      });
+
+      card.querySelectorAll("[data-rec-link]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = state.records.find((x) => x.id === btn.dataset.recLink);
+          if (!item) return;
+          const res = promptForLink(item.link, item.title);
+          if (res !== null) {
+            item.link = res;
+            saveState();
+            render();
+            showToast(res ? "تم حفظ رابط السجل" : "تمت إزالة الرابط");
+          }
+        });
+      });
+
+      return card;
+    }
+
+    /* 7- مصفوفة الشواهد مع أيقونة إضافة رابط وفتح مشاهدته */
+    function buildEvidenceMatrixCard() {
+      const filtered = state.evidence.filter((e) => matchesQuery(`${e.code} ${e.title} ${e.domain} ${e.status} ${e.link}`));
+      const card = document.createElement("section");
+      card.className = "section-card";
+      card.innerHTML = `
+        <div class="section-head">
+          <h2 class="section-title">٧. مصفوفة الشواهد (إضافة رابط وفتح مشاهدته)</h2>
+          <div class="mini-actions">
+            <a href="https://drive.google.com/drive/folders/1i5ncK1-dQY8LNfXCbJWdXwhl_mM7opCA" target="_blank" rel="noopener" class="mini-btn open-link" title="سحابة المعلومات الشاملة">☁️ سحابة المعلومات الشاملة</a>
+            <span class="tag">${filtered.length} شاهد</span>
+          </div>
+        </div>
+
+        <div class="school-form-grid" style="margin-bottom:8px;">
+          <div class="field-box">
+            <label class="field-label" for="inpEvTitle">إضافة شاهد جديد</label>
+            <input id="inpEvTitle" class="field-input" type="text" placeholder="مسمى الشاهد أو الدليل..." />
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="inpEvDomain">المجال / الملف</label>
+            <input id="inpEvDomain" class="field-input" type="text" placeholder="مثال: التعليم والتعلم" />
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="inpEvLink">رابط الشاهد</label>
+            <input id="inpEvLink" class="field-input" type="url" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="mini-actions" style="margin-bottom:8px;">
+          <button type="button" class="mini-btn primary" id="btnAddEvidence">+ إضافة شاهد للمصفوفة</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الرمز</th>
+                <th>الشاهد</th>
+                <th>المجال</th>
+                <th>الحالة</th>
+                <th>إضافة رابط وفتح مشاهدته</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${
+                filtered.length
+                  ? filtered
+                      .map((ev) => {
+                        const safeUrl = normalizeUrl(ev.link);
+                        return `
+                          <tr>
+                            <td><span class="tag">${escapeAttr(ev.code)}</span></td>
+                            <td><strong>${escapeAttr(ev.title)}</strong></td>
+                            <td>${escapeAttr(ev.domain)}</td>
+                            <td><span class="tag ok">${escapeAttr(ev.status)}</span></td>
+                            <td>
+                              <div class="mini-actions">
+                                <button type="button" class="mini-btn" data-ev-addlink="${ev.id}">+ إضافة / تعديل رابط</button>
+                                ${
+                                  safeUrl
+                                    ? `<a class="mini-btn open-link" href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener">👁️ فتح مشاهدة الشاهد</a>`
+                                    : `<span class="tag">لم يُضف رابط</span>`
+                                }
+                              </div>
+                            </td>
+                          </tr>
+                        `;
+                      })
+                      .join("")
+                  : `<tr><td colspan="5" class="empty-note">لا توجد شواهد مطابقة</td></tr>`
+              }
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      card.querySelector("#btnAddEvidence").addEventListener("click", () => {
+        const title = card.querySelector("#inpEvTitle").value.trim();
+        const domain = card.querySelector("#inpEvDomain").value.trim() || "عام";
+        const link = normalizeUrl(card.querySelector("#inpEvLink").value.trim());
+        if (!title) {
+          showToast("أدخل مسمى الشاهد أولاً");
+          return;
+        }
+        state.evidence.push({
+          id: "ev_" + Date.now(),
+          code: "شاهد-" + (state.evidence.length + 1),
+          title,
+          domain,
+          status: link ? "مرتبط برابط" : "مضاف",
+          link
+        });
+        saveState();
+        render();
+        showToast("تمت إضافة الشاهد إلى المصفوفة");
+      });
+
+      card.querySelectorAll("[data-ev-addlink]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = state.evidence.find((x) => x.id === btn.dataset.evAddlink);
+          if (!item) return;
+          const res = promptForLink(item.link, item.title);
+          if (res !== null) {
+            item.link = res;
+            if (res) item.status = "مرتبط برابط";
+            saveState();
+            render();
+            showToast(res ? "تم حفظ رابط الشاهد" : "تم مسح رابط الشاهد");
+          }
+        });
+      });
+
+      return card;
+    }
+
+    /* 8- حقول لمشاهدة التقويم الذاتي - تحليل التقويم الذاتي - التقويم الخارجي - تحليل التقويم الخارجي - خطة التحسين - بطاقة القدرات والتحصيلي */
+    function buildEvalCardsSection() {
+      const s = EVAL_SUMMARY_DATA.selfEval;
+      const e = EVAL_SUMMARY_DATA.extEval;
+
+      const card = document.createElement("section");
+      card.className = "section-card";
+      card.innerHTML = `
+        <div class="section-head">
+          <h2 class="section-title">٨. التقويم الذاتي وتحليله — التقويم الخارجي وتحليله — خطة التحسين — القدرات والتحصيلي</h2>
+          <span class="tag">${escapeAttr(state.school.ministryId)}</span>
         </div>
 
         <div class="kpi-grid-2">
-          <div class="exam-box">
-            <div class="exam-box-head">
-              <span class="exam-box-title">الإجازات والفترات الزمنية</span>
-              <span class="tag">1448 هـ</span>
+          <div class="domain-entry-box">
+            <div class="section-head">
+              <strong>التقويم الذاتي (${s.cycle})</strong>
+              <span class="tag ok">${s.perf} — ${s.level}</span>
             </div>
-            <ul class="notes-list">
-              ${ACTIVITY_PLAN_META.holidays
-                .map((h) => `<li><strong>${h.name}:</strong> ${h.period}</li>`)
-                .join("")}
-            </ul>
+            <p class="welcome-banner-body"><strong>عدد الطلبة:</strong> ${s.students} | <strong>المؤشرات:</strong> ${s.indicators}</p>
+            <div class="sub-group-title">تحليل التقويم الذاتي</div>
+            <p class="welcome-banner-body">${s.analysis}</p>
           </div>
 
-          <div class="exam-box">
-            <div class="exam-box-head">
-              <span class="exam-box-title">معايير التقويم والبرامج المستمرة</span>
-              <span class="tag">متابعة مستمرة</span>
+          <div class="domain-entry-box">
+            <div class="section-head">
+              <strong>التقويم الخارجي (${e.cycle})</strong>
+              <span class="tag">${e.perf} — ${e.level}</span>
             </div>
-            <ul class="notes-list">
-              <li><strong>معايير التقويم:</strong> ${ACTIVITY_PLAN_META.evaluationCriteria.join(" • ")}</li>
-              <li><strong>البرامج المستمرة:</strong> ${ACTIVITY_PLAN_META.continuousPrograms.join(" • ")}</li>
-            </ul>
+            <p class="welcome-banner-body"><strong>عدد الطلبة:</strong> ${e.students} | <strong>المؤشرات:</strong> ${e.indicators}</p>
+            <div class="sub-group-title">تحليل التقويم الخارجي</div>
+            <p class="welcome-banner-body">${e.analysis}</p>
           </div>
         </div>
 
-        <div class="sub-group-title">توزيع الأنشطة والفعاليات على الأسابيع (1 - 18)</div>
+        <div class="domain-entry-box">
+          <div class="section-head">
+            <strong>خطة التحسين والأولويات</strong>
+            <span class="tag crit">6 جوانب حرجة</span>
+          </div>
+          <ul class="notes-list">
+            <li><strong>التقويم الذاتي:</strong> ${s.improvement}</li>
+            <li><strong>التقويم الخارجي:</strong> ${e.improvement}</li>
+            <li><strong>بطاقة القدرات والتحصيلي:</strong> التركيز على رفع متوسط التحصيلي العلمي (54) والقدرات العامة (56.3) والمؤشر الوطني والترتيب المئيني.</li>
+          </ul>
+        </div>
+
+        <div class="sub-group-title">بطاقة القدرات العامة والتحصيلي العلمي</div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>الأسبوع</th>
-                <th>التاريخ</th>
-                <th>الفعاليات</th>
-                <th>القيم</th>
-                <th>مجال النشاط</th>
+                <th>الاختبار</th>
+                <th>المتوسط</th>
+                <th>المختبرون</th>
+                <th>الإدارة</th>
+                <th>المملكة</th>
+                <th>التغير</th>
+                <th>المؤشر الوطني</th>
+                <th>المئيني بالإدارة</th>
+                <th>متوسط فأعلى</th>
               </tr>
             </thead>
             <tbody>
-              ${
-                filteredWeeks.length
-                  ? filteredWeeks
-                      .map(
-                        (w) => `
-                        <tr>
-                          <td><strong>${w.label}</strong></td>
-                          <td>${w.date}</td>
-                          <td>${w.activities}</td>
-                          <td>${w.values}</td>
-                          <td><span class="tag">${w.field}</span></td>
-                        </tr>
-                      `
-                      )
-                      .join("")
-                  : `<tr><td colspan="5" class="empty-note">لا توجد أسابيع مطابقة للبحث</td></tr>`
-              }
+              ${EVAL_SUMMARY_DATA.aptitudeTahseeli
+                .map(
+                  (row) => `
+                  <tr>
+                    <td><strong>${row.exam}</strong></td>
+                    <td><strong>${row.avg}</strong></td>
+                    <td>${row.tested}</td>
+                    <td>${row.admin}</td>
+                    <td>${row.kingdom}</td>
+                    <td><span class="tag">${row.change}</span></td>
+                    <td>${row.national}</td>
+                    <td>${row.percentile}</td>
+                    <td>${row.aboveAvg}</td>
+                  </tr>
+                `
+                )
+                .join("")}
             </tbody>
           </table>
         </div>
-
-        <div class="alert-strip" style="margin-top: 8px; margin-bottom: 0;">
-          <span><strong>الموجه الطلابي:</strong> ${ACTIVITY_PLAN_META.counselor} | <strong>رائد النشاط:</strong> ${ACTIVITY_PLAN_META.activityLeader} | <strong>مدير المدرسة:</strong> ${ACTIVITY_PLAN_META.principal}</span>
-          <span>${ACTIVITY_PLAN_META.slogan}</span>
-        </div>
       `;
-
       return card;
     }
 
-    function buildSchoolScheduleCard() {
-      const filteredRows = SECTIONS_DATA.schedule.rows.filter((r) => matchesQuery(r.join(" ")));
+    /* 9 إلى 16 — حقول المجالات والملفات المساندة (مشاهدة وإضافة) */
+    function buildDomainCard(key) {
+      const cfg = DOMAIN_CONFIGS[key];
+      const existing = state.domainEntries[key] || { note: "", link: "", items: [] };
+      const filteredItems = (existing.items || []).filter((it) => matchesQuery(`${it.title} ${it.detail} ${it.link}`));
+
       const card = document.createElement("section");
       card.className = "section-card";
-
       card.innerHTML = `
         <div class="section-head">
-          <h2 class="section-title">الجدول المدرسي وجدول الزيارة — ${escapeAttr(state.school.name || REPORT_META.schoolName)}</h2>
+          <h2 class="section-title">${cfg.title} — مشاهدة وإضافة</h2>
+          <span class="tag">${escapeAttr(cfg.defaultScore)}</span>
+        </div>
+        <p class="welcome-banner-body" style="margin-bottom:8px;">${cfg.desc}</p>
+
+        <div class="domain-entry-box">
+          <div class="field-box" style="margin-bottom:6px;">
+            <label class="field-label" for="domNote_${key}">ملخص / ملاحظات المشاهدة</label>
+            <textarea id="domNote_${key}" class="field-textarea" placeholder="اكتب ملخص المشاهدة أو الشواهد المعتمدة لهذا القسم...">${escapeAttr(existing.note)}</textarea>
+          </div>
+          <div class="field-box" style="margin-bottom:6px;">
+            <label class="field-label" for="domMainLink_${key}">رابط الملف الرئيسي للقسم</label>
+            <input id="domMainLink_${key}" class="field-input" type="url" placeholder="https://..." value="${escapeAttr(existing.link)}" />
+          </div>
           <div class="mini-actions">
-            <button type="button" class="mini-btn primary" id="btnScheduleUploadPdf">إرفاق ملف الجدول (PDF)</button>
+            <button type="button" class="mini-btn primary" id="btnSaveDomSummary_${key}">حفظ المشاهدة والرابط</button>
             ${
-              state.pdfUrl
-                ? `<a class="mini-btn" href="${state.pdfUrl}" target="_blank" rel="noopener">فتح PDF</a>`
+              normalizeUrl(existing.link)
+                ? `<a class="mini-btn open-link" href="${escapeAttr(normalizeUrl(existing.link))}" target="_blank" rel="noopener">🔗 فتح رابط القسم</a>`
                 : ""
             }
           </div>
         </div>
 
-        <div class="pdf-box">
-          <div>
-            <strong>ملف الجدول المدرسي المرفق:</strong>
-            ${
-              state.pdfMeta
-                ? `<span>${escapeAttr(state.pdfMeta.name)} (${state.pdfMeta.sizeKb} KB)</span>`
-                : `<span>لم يتم إرفاق ملف PDF للجدول بعد — اضغط «إرفاق ملف الجدول (PDF)» لإرفاقه وعرضه مباشرة.</span>`
-            }
+        <div class="sub-group-title">إضافة عنصر / شاهد جديد في (${cfg.title})</div>
+        <div class="school-form-grid" style="margin-bottom:6px;">
+          <div class="field-box">
+            <label class="field-label" for="domItemTitle_${key}">عنوان العنصر / الشاهد</label>
+            <input id="domItemTitle_${key}" class="field-input" type="text" placeholder="مثال: برنامج إثرائي / مبادرة..." />
           </div>
-          <span class="tag">متطلب أساسي لفريق التقويم</span>
+          <div class="field-box">
+            <label class="field-label" for="domItemDetail_${key}">تفاصيل مختصرة</label>
+            <input id="domItemDetail_${key}" class="field-input" type="text" placeholder="الوصف أو الأثر أو الفئة المستهدفة..." />
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="domItemLink_${key}">رابط العنصر (اختياري)</label>
+            <input id="domItemLink_${key}" class="field-input" type="url" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="mini-actions" style="margin-bottom:8px;">
+          <button type="button" class="mini-btn primary" id="btnAddDomItem_${key}">+ إضافة للقسم</button>
         </div>
 
-        ${
-          state.pdfUrl
-            ? `<iframe class="pdf-preview-frame" src="${state.pdfUrl}" title="معاينة الجدول المدرسي PDF"></iframe>`
-            : ""
-        }
-
-        <div class="sub-group-title">مواعيد ومحاور الجدول الزمني</div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>${SECTIONS_DATA.schedule.headers.map((h) => `<th>${h}</th>`).join("")}</tr>
+              <tr>
+                <th>م</th>
+                <th>العنصر / الشاهد</th>
+                <th>التفاصيل</th>
+                <th>الرابط</th>
+              </tr>
             </thead>
             <tbody>
               ${
-                filteredRows.length
-                  ? filteredRows.map((r) => `<tr>${r.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")
-                  : `<tr><td colspan="3" class="empty-note">لا توجد نتائج مطابقة</td></tr>`
+                filteredItems.length
+                  ? filteredItems
+                      .map((it, idx) => {
+                        const safeU = normalizeUrl(it.link);
+                        return `
+                          <tr>
+                            <td>${idx + 1}</td>
+                            <td><strong>${escapeAttr(it.title)}</strong></td>
+                            <td>${escapeAttr(it.detail || "—")}</td>
+                            <td>
+                              ${
+                                safeU
+                                  ? `<a class="mini-btn open-link" href="${escapeAttr(safeU)}" target="_blank" rel="noopener">🔗 فتح</a>`
+                                  : `<span class="tag">—</span>`
+                              }
+                            </td>
+                          </tr>
+                        `;
+                      })
+                      .join("")
+                  : `<tr><td colspan="4" class="empty-note">لا توجد عناصر مضافة بعد في هذا القسم</td></tr>`
               }
             </tbody>
           </table>
         </div>
       `;
 
-      card.querySelector("#btnScheduleUploadPdf").addEventListener("click", () => {
-        document.getElementById("fileSchedulePdf").click();
+      card.querySelector(`#btnSaveDomSummary_${key}`).addEventListener("click", () => {
+        state.domainEntries[key] = {
+          note: card.querySelector(`#domNote_${key}`).value.trim(),
+          link: normalizeUrl(card.querySelector(`#domMainLink_${key}`).value.trim()),
+          items: existing.items || []
+        };
+        saveState();
+        render();
+        showToast("تم حفظ بيانات القسم");
+      });
+
+      card.querySelector(`#btnAddDomItem_${key}`).addEventListener("click", () => {
+        const title = card.querySelector(`#domItemTitle_${key}`).value.trim();
+        const detail = card.querySelector(`#domItemDetail_${key}`).value.trim();
+        const link = normalizeUrl(card.querySelector(`#domItemLink_${key}`).value.trim());
+        if (!title) {
+          showToast("أدخل عنوان العنصر أولاً");
+          return;
+        }
+        const curr = state.domainEntries[key] || { note: "", link: "", items: [] };
+        curr.items = [...(curr.items || []), { title, detail, link }];
+        state.domainEntries[key] = curr;
+        saveState();
+        render();
+        showToast("تمت إضافة العنصر");
+      });
+
+      return card;
+    }
+
+    /* تكملة وإضافة ما يناسب لثانوية أسبطر */
+    function buildAsbtarExtrasCard() {
+      const filtered = ASBTAR_EXTRAS.filter((x) => matchesQuery(x));
+      const card = document.createElement("section");
+      card.className = "section-card";
+      card.innerHTML = `
+        <div class="section-head">
+          <h2 class="section-title">١٧. إضافات ومبادرات مناسبة لثانوية أسبطر (نظام المسارات)</h2>
+          <span class="tag">${escapeAttr(state.school.name)}</span>
+        </div>
+        <ul class="notes-list">
+          ${
+            filtered.length
+              ? filtered.map((line) => `<li>${escapeAttr(line)}</li>`).join("")
+              : `<li class="empty-note">لا توجد عناصر مطابقة</li>`
+          }
+        </ul>
+      `;
+      return card;
+    }
+
+    /* الخاتمة + بطاقة بيانات المدرسة (تظهر مرة واحدة في الخاتمة أو عند فتحها، دون تكرار مزعج في كل صفحة) */
+    function buildConclusionCard() {
+      const card = document.createElement("section");
+      card.className = "section-card";
+      card.innerHTML = `
+        <div class="section-head">
+          <h2 class="section-title">١٨. الخاتمة وبيانات المدرسة</h2>
+          <div class="mini-actions">
+            <button type="button" class="mini-btn primary" id="btnSaveSchoolFinal">حفظ بيانات المدرسة</button>
+          </div>
+        </div>
+
+        <p class="welcome-banner-body" style="margin-bottom:8px;">
+          ختاماً، يمثّل هذا الملف ثمرة عمل تعاوني وجهد منسق لخدمة طلاب <strong>${escapeAttr(state.school.name)}</strong> وتعزيز جودة المخرجات التعليمية والتقويم المدرسي، سائلين الله التوفيق والسداد للجميع.
+        </p>
+
+        <div class="school-form-grid">
+          <div class="field-box">
+            <label class="field-label" for="inpSchoolName">اسم المدرسة</label>
+            <input id="inpSchoolName" class="field-input" type="text" value="${escapeAttr(state.school.name)}" />
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="inpMinistryId">الرقم الوزاري</label>
+            <input id="inpMinistryId" class="field-input" type="text" value="${escapeAttr(state.school.ministryId)}" />
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="inpPrincipalName">مدير المدرسة</label>
+            <input id="inpPrincipalName" class="field-input" type="text" value="${escapeAttr(state.school.principal)}" />
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="inpStudentsCount">عدد الطلاب</label>
+            <input id="inpStudentsCount" class="field-input" type="text" value="${escapeAttr(state.school.studentsCount)}" />
+          </div>
+        </div>
+
+        ${
+          state.pdfMeta
+            ? `<div class="alert-strip" style="margin-top:8px; margin-bottom:0;">
+                 <span><strong>ملف PDF المرفق:</strong> ${escapeAttr(state.pdfMeta.name)} (${state.pdfMeta.sizeKb} KB)</span>
+                 ${state.pdfUrl ? `<a class="mini-btn open-link" href="${state.pdfUrl}" target="_blank" rel="noopener">فتح PDF</a>` : ""}
+               </div>`
+            : ""
+        }
+      `;
+
+      card.querySelector("#btnSaveSchoolFinal").addEventListener("click", () => {
+        state.school.name = card.querySelector("#inpSchoolName").value.trim() || SCHOOL_DEFAULTS.name;
+        state.school.ministryId = card.querySelector("#inpMinistryId").value.trim() || SCHOOL_DEFAULTS.ministryId;
+        state.school.principal = card.querySelector("#inpPrincipalName").value.trim() || SCHOOL_DEFAULTS.principal;
+        state.school.studentsCount = card.querySelector("#inpStudentsCount").value.trim();
+        saveState();
+        render();
+        showToast("تم حفظ بيانات المدرسة");
       });
 
       return card;
     }
 
     function render() {
-      const viewport = document.getElementById("contentViewport");
-      viewport.innerHTML = "";
+      const vp = document.getElementById("contentViewport");
+      vp.innerHTML = "";
 
-      if (state.view === "self_eval") {
-        viewport.appendChild(buildWelcomeBannerCard());
-        viewport.appendChild(buildSelfEvalCard());
-        viewport.appendChild(buildSectionCard("evidence", SECTIONS_DATA.evidence));
-        viewport.appendChild(buildSchoolInfoCard());
-      } else if (state.view === "ext_eval") {
-        viewport.appendChild(buildWelcomeBannerCard());
-        viewport.appendChild(buildExtEvalCard());
-        viewport.appendChild(buildSectionCard("evidence", SECTIONS_DATA.evidence));
-        viewport.appendChild(buildSchoolInfoCard());
-      } else if (state.view === "activity_plan") {
-        viewport.appendChild(buildWelcomeBannerCard());
-        viewport.appendChild(buildActivityPlanCard());
-        viewport.appendChild(buildSectionCard("evidence", SECTIONS_DATA.evidence));
-        viewport.appendChild(buildSchoolInfoCard());
-      } else if (state.view === "school_schedule") {
-        viewport.appendChild(buildWelcomeBannerCard());
-        viewport.appendChild(buildSchoolScheduleCard());
-        viewport.appendChild(buildSchoolInfoCard());
-      } else if (state.view === "tahseeli") {
-        viewport.appendChild(buildWelcomeBannerCard());
-        viewport.appendChild(buildTahseeliReportCard());
-        viewport.appendChild(buildSchoolInfoCard());
-      } else if (state.view === "requirements") {
-        viewport.appendChild(buildWelcomeBannerCard());
-        viewport.appendChild(buildSchoolInfoCard());
-        viewport.appendChild(buildRequirementsScreen());
-      } else if (state.view === "all") {
-        viewport.appendChild(buildWelcomeBannerCard());
-        viewport.appendChild(buildSelfEvalCard());
-        viewport.appendChild(buildExtEvalCard());
-        viewport.appendChild(buildActivityPlanCard());
-        viewport.appendChild(buildTahseeliReportCard());
-        viewport.appendChild(buildSchoolInfoCard());
-        viewport.appendChild(buildRequirementsScreen());
-        Object.entries(SECTIONS_DATA).forEach(([k, sec]) => {
-          viewport.appendChild(buildSectionCard(k, sec));
-        });
-        viewport.appendChild(buildDirectoryCard("parents", "أرقام أولياء الأمور (966)", "اولياء_امور_966"));
-        viewport.appendChild(buildDirectoryCard("teachers", "أرقام المعلمين (966)", "معلمون_966"));
-        viewport.appendChild(buildDirectoryCard("students", "أرقام الطلاب (966)", "طلاب_966"));
-      } else if (state.view === "directories") {
-        viewport.appendChild(buildSchoolInfoCard());
-        viewport.appendChild(buildDirectoryCard("parents", "أرقام أولياء الأمور (966)", "اولياء_امور_966"));
-        viewport.appendChild(buildDirectoryCard("teachers", "أرقام المعلمين (966)", "معلمون_966"));
-        viewport.appendChild(buildDirectoryCard("students", "أرقام الطلاب (966)", "طلاب_966"));
-      } else if (SECTIONS_DATA[state.view]) {
-        viewport.appendChild(buildSectionCard(state.view, SECTIONS_DATA[state.view]));
+      const v = state.view;
+      if (v === "intro_steps") {
+        vp.appendChild(buildIntroStepsCard());
+      } else if (v === "contacts") {
+        vp.appendChild(buildContactsCard());
+      } else if (v === "requirements") {
+        vp.appendChild(buildRequirementsCard());
+      } else if (v === "records") {
+        vp.appendChild(buildRecordsCard());
+      } else if (v === "evidence") {
+        vp.appendChild(buildEvidenceMatrixCard());
+      } else if (v === "eval_cards") {
+        vp.appendChild(buildEvalCardsSection());
+      } else if (DOMAIN_CONFIGS[v]) {
+        vp.appendChild(buildDomainCard(v));
+      } else if (v === "asbtar_extras") {
+        vp.appendChild(buildAsbtarExtrasCard());
+      } else if (v === "conclusion") {
+        vp.appendChild(buildConclusionCard());
+      } else if (v === "all") {
+        vp.appendChild(buildIntroStepsCard());
+        vp.appendChild(buildContactsCard());
+        vp.appendChild(buildRequirementsCard());
+        vp.appendChild(buildRecordsCard());
+        vp.appendChild(buildEvidenceMatrixCard());
+        vp.appendChild(buildEvalCardsSection());
+        Object.keys(DOMAIN_CONFIGS).forEach((k) => vp.appendChild(buildDomainCard(k)));
+        vp.appendChild(buildAsbtarExtrasCard());
+        vp.appendChild(buildConclusionCard());
       }
     }
 
-    function syncActiveDrawerItem() {
+    function syncActiveDrawer() {
       document.querySelectorAll(".drawer-item[data-view]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.view === state.view);
       });
@@ -2927,7 +2342,7 @@
 
     function selectView(viewName) {
       state.view = viewName;
-      syncActiveDrawerItem();
+      syncActiveDrawer();
       render();
       document.getElementById("contentViewport").scrollTop = 0;
       closeDrawer();
@@ -2962,16 +2377,12 @@
       render();
     });
 
-    const surveyInput = document.getElementById("fileSurveyExcel");
+    const excelInput = document.getElementById("fileSurveyExcel");
     document.getElementById("drawerBtnSurveyExcel").addEventListener("click", () => {
       closeDrawer();
-      surveyInput.click();
+      excelInput.click();
     });
-    document.getElementById("coverBtnExcel").addEventListener("click", () => {
-      document.getElementById("coverScreen").classList.add("hidden");
-      surveyInput.click();
-    });
-    surveyInput.addEventListener("change", (e) => {
+    excelInput.addEventListener("change", (e) => {
       if (e.target.files && e.target.files[0]) {
         handleSurveyExcel(e.target.files[0]);
         e.target.value = "";
@@ -2996,11 +2407,9 @@
       });
     }
 
-    loadSavedState();
+    loadState();
     render();
-    if (state.pdfMeta) {
-      loadPdfFromDb();
-    }
+    if (state.pdfMeta) loadPdfFromDb();
   </script>
 </body>
 </html>

@@ -1,10 +1,13 @@
 {
-  "name": "تهيئة اسبطر — ثانوية أسبطر مسارات",
-  "short_name": "تهيئة اسبطر",
+  "name": "تهيئة أسبطر — ثانوية أسبطر مسارات",
+  "short_name": "تهيئة أسبطر",
+  "description": "ملف التهيئة الرقمي التفاعلي للتقويم المدرسي الخارجي لثانوية أسبطر — نظام المسارات",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#004731",
-  "theme_color": "#006847",
+  "orientation": "any",
+  "background_color": "#4a0810",
+  "theme_color": "#6b0f1a",
   "dir": "rtl",
   "lang": "ar",
   "icons": [
@@ -19,18 +22,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    },
-    {
-      "src": "moe-logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "etec-logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ]
 }
