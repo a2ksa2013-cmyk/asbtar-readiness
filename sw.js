@@ -1,8 +1,10 @@
-const CACHE_NAME = 'asbtar-readiness-v5';
+const CACHE_NAME = 'asbtar-readiness-v7';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
   './moe-logo.svg',
   './etec-logo.svg'
 ];
