@@ -1,0 +1,27 @@
+{
+  "name": "ملف التهيئة التفاعلي للتقويم المدرسي — ثانوية اسبطر",
+  "short_name": "تهيئة اسبطر",
+  "description": "تطبيق التهيئة التفاعلي للتقويم المدرسي الخارجي لمدرسة ثانوية اسبطر (نظام المسارات — بنين)",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FDF9F3",
+  "theme_color": "#720E1E",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
