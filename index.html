@@ -952,15 +952,15 @@
       <div>
         <div class="cover-emblems-bar" aria-label="الشعارات الرسمية والمدرسية">
           <div class="emblem-chip">
-            <img src="icon-192.png" alt="شعار ثانوية أسبطر" onerror="this.style.display='none'" />
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234a0810'/><rect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23c89d3c' stroke-width='2.5'/><path d='M32 13L10 24l22 11 22-11-22-11z' fill='%23f4d68c'/><path d='M18 30v11c0 5 6.3 9 14 9s14-4 14-9V30l-14 7-14-7z' fill='%23fff8e7'/><circle cx='32' cy='24' r='3' fill='%234a0810'/></svg>" alt="شعار ثانوية أسبطر" onerror="this.onerror=null;this.src='icon-192.png';" />
             <span>ثانوية أسبطر</span>
           </div>
           <div class="emblem-chip">
-            <img src="moe-logo.svg" alt="شعار وزارة التعليم" onerror="this.style.display='none'" />
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23165b33'/><rect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23c89d3c' stroke-width='2.5'/><path d='M32 14c-8 0-14 5-14 12v10c0 6 6 11 14 14 8-3 14-8 14-14V26c0-7-6-12-14-12z' fill='%23ffffff'/><path d='M24 27h16M32 21v12' stroke='%23165b33' stroke-width='3' stroke-linecap='round'/></svg>" alt="شعار وزارة التعليم" onerror="this.onerror=null;this.src='moe-logo.svg';" />
             <span>وزارة التعليم</span>
           </div>
           <div class="emblem-chip">
-            <img src="etec-logo.svg" alt="شعار هيئة التقويم والتدريب" onerror="this.style.display='none'" />
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231b365d'/><rect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23c89d3c' stroke-width='2.5'/><circle cx='32' cy='31' r='14' fill='none' stroke='%23f4d68c' stroke-width='3'/><path d='M26 31l4 4 8-8' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>" alt="شعار هيئة التقويم والتدريب" onerror="this.onerror=null;this.src='etec-logo.svg';" />
             <span>هيئة التقويم والتدريب</span>
           </div>
         </div>
@@ -1024,7 +1024,7 @@
     </div>
     <div class="drawer-body">
       <div class="drawer-group-label">التهيئة والأساسيات</div>
-      <button type="button" class="drawer-item active" data-view="intro_steps">
+      <button type="button" class="drawer-item" data-view="intro_steps">
         <span class="drawer-item-left">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3v-10.5z"/></svg>
           <span>٣. المقدمة والخطوات الخمس</span>
@@ -1065,29 +1065,17 @@
       </button>
 
       <div class="drawer-group-label">المجالات والملفات المساندة</div>
-      <button type="button" class="drawer-item" data-view="domain_admin">
-        <span class="drawer-item-left"><span>٩. مجال الإدارة المدرسية</span></span>
+      <button type="button" class="drawer-item" data-view="domains_one_page">
+        <span class="drawer-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>٩-١٦. المجالات والملفات في صفحة واحدة</span>
+        </span>
       </button>
-      <button type="button" class="drawer-item" data-view="domain_teaching">
-        <span class="drawer-item-left"><span>١٠. مجال التعليم والتعلم</span></span>
-      </button>
-      <button type="button" class="drawer-item" data-view="domain_outcomes">
-        <span class="drawer-item-left"><span>١١. مجال نواتج التعلم</span></span>
-      </button>
-      <button type="button" class="drawer-item" data-view="domain_env">
-        <span class="drawer-item-left"><span>١٢. مجال البيئة المدرسية</span></span>
-      </button>
-      <button type="button" class="drawer-item" data-view="activity">
-        <span class="drawer-item-left"><span>١٣. النشاط الطلابي</span></span>
-      </button>
-      <button type="button" class="drawer-item" data-view="volunteering">
-        <span class="drawer-item-left"><span>١٤. ملف التطوع</span></span>
-      </button>
-      <button type="button" class="drawer-item" data-view="gifted">
-        <span class="drawer-item-left"><span>١٥. ملف الموهوبين</span></span>
-      </button>
-      <button type="button" class="drawer-item" data-view="health_counselor">
-        <span class="drawer-item-left"><span>١٦. الموجه الصحي</span></span>
+      <button type="button" class="drawer-item" data-view="supporting_records">
+        <span class="drawer-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>سجلات الأداء والتقويم الخارجي</span>
+        </span>
       </button>
       <button type="button" class="drawer-item" data-view="asbtar_extras">
         <span class="drawer-item-left"><span>١٧. إضافات ثانوية أسبطر (مسارات)</span></span>
@@ -1095,7 +1083,7 @@
       <button type="button" class="drawer-item" data-view="conclusion">
         <span class="drawer-item-left"><span>١٨. الخاتمة وبيانات المدرسة</span></span>
       </button>
-      <button type="button" class="drawer-item" data-view="all">
+      <button type="button" class="drawer-item active" data-view="all">
         <span class="drawer-item-left"><span>عرض الملف كاملاً</span></span>
       </button>
 
@@ -1104,6 +1092,13 @@
         <span class="drawer-item-left"><span>استيراد جوالات (Excel)</span></span>
         <span class="drawer-badge" id="drawerExcelCount">0</span>
       </button>
+            <button type="button" class="drawer-item" id="drawerBtnExportJson">
+        <span class="drawer-item-left"><span>حفظ نسخة احتياطية (JSON)</span></span>
+      </button>
+      <button type="button" class="drawer-item" id="drawerBtnImportJson">
+        <span class="drawer-item-left"><span>استعادة نسخة (JSON)</span></span>
+      </button>
+      <input type="file" id="fileImportJson" accept=".json,application/json" hidden />
       <button type="button" class="drawer-item" id="drawerBtnSchedulePdf">
         <span class="drawer-item-left"><span>إرفاق ملف PDF</span></span>
         <span class="drawer-badge" id="drawerPdfBadge">لا</span>
@@ -1132,7 +1127,7 @@
           </svg>
         </button>
         <div class="brand-box">
-          <img class="brand-icon" src="icon-192.png" alt="شعار ثانوية أسبطر" onerror="this.style.display='none'" />
+          <img class="brand-icon" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234a0810'/><rect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23c89d3c' stroke-width='2.5'/><path d='M32 13L10 24l22 11 22-11-22-11z' fill='%23f4d68c'/><path d='M18 30v11c0 5 6.3 9 14 9s14-4 14-9V30l-14 7-14-7z' fill='%23fff8e7'/><circle cx='32' cy='24' r='3' fill='%234a0810'/></svg>" alt="شعار ثانوية أسبطر" onerror="this.onerror=null;this.src='icon-192.png';" />
           <div class="brand-titles">
             <div class="brand-title" id="headerSchoolName">ثانوية أسبطر — مسارات</div>
             <div class="brand-sub">ملف التهيئة التفاعلي</div>
@@ -1312,7 +1307,7 @@
     ];
 
     const state = {
-      view: "intro_steps",
+      view: "all",
       query: "",
       school: { ...SCHOOL_DEFAULTS },
       checks: {},
@@ -1369,6 +1364,9 @@
             records: state.records,
             evidence: state.evidence,
             domainEntries: state.domainEntries,
+            supportingLinks: state.supportingLinks || {},
+            supportingData: state.supportingData || { customNames: {}, extraItems: {}, attachments: {} },
+            customSlots: state.customSlots || Array.from({ length: 10 }, () => ({ title: '', fileName: '', fileDataUrl: '' })),
             lists: state.lists,
             pdfMeta: state.pdfMeta
           })
@@ -1389,6 +1387,9 @@
           state.records = Array.isArray(p.records) && p.records.length ? p.records : INITIAL_RECORDS.map((r) => ({ ...r }));
           state.evidence = Array.isArray(p.evidence) && p.evidence.length ? p.evidence : INITIAL_EVIDENCE.map((e) => ({ ...e }));
           state.domainEntries = p.domainEntries && typeof p.domainEntries === "object" ? p.domainEntries : {};
+          state.supportingLinks = p.supportingLinks && typeof p.supportingLinks === "object" ? p.supportingLinks : {};
+          state.supportingData = p.supportingData && typeof p.supportingData === "object" ? p.supportingData : { customNames: {}, extraItems: {}, attachments: {} };
+          state.customSlots = Array.isArray(p.customSlots) && p.customSlots.length === 10 ? p.customSlots : Array.from({ length: 10 }, () => ({ title: '', fileName: '', fileDataUrl: '' }));
           state.lists = {
             parents: Array.isArray(p.lists?.parents) ? p.lists.parents : [],
             teachers: Array.isArray(p.lists?.teachers) ? p.lists.teachers : [],
@@ -1902,6 +1903,14 @@
       card.innerHTML = `
         <div class="section-head">
           <h2 class="section-title">٧. مصفوفة الشواهد (إضافة رابط وفتح مشاهدته)</h2>
+          <div clas    /* 7- مصفوفة الشواهد مع أيقونة إضافة رابط وإرفاق شاهد (PDF / صورة / رابط Drive) وفتح مشاهدته */
+    function buildEvidenceMatrixCard() {
+      const filtered = state.evidence.filter((e) => matchesQuery(`${e.code} ${e.title} ${e.domain} ${e.status} ${e.link} ${e.fileName || ""}`));
+      const card = document.createElement("section");
+      card.className = "section-card";
+      card.innerHTML = `
+        <div class="section-head">
+          <h2 class="section-title">٧. مصفوفة الشواهد (رابط Drive أو ملف PDF أو صورة وفتح مشاهدته)</h2>
           <div class="mini-actions">
             <a href="https://drive.google.com/drive/folders/1i5ncK1-dQY8LNfXCbJWdXwhl_mM7opCA" target="_blank" rel="noopener" class="mini-btn open-link" title="سحابة المعلومات الشاملة">☁️ سحابة المعلومات الشاملة</a>
             <span class="tag">${filtered.length} شاهد</span>
@@ -1918,8 +1927,8 @@
             <input id="inpEvDomain" class="field-input" type="text" placeholder="مثال: التعليم والتعلم" />
           </div>
           <div class="field-box">
-            <label class="field-label" for="inpEvLink">رابط الشاهد</label>
-            <input id="inpEvLink" class="field-input" type="url" placeholder="https://..." />
+            <label class="field-label" for="inpEvLink">رابط Google Drive أو رابط مباشر</label>
+            <input id="inpEvLink" class="field-input" type="url" placeholder="https://drive.google.com/..." />
           </div>
         </div>
         <div class="mini-actions" style="margin-bottom:8px;">
@@ -1933,8 +1942,8 @@
                 <th>الرمز</th>
                 <th>الشاهد</th>
                 <th>المجال</th>
-                <th>الحالة</th>
-                <th>إضافة رابط وفتح مشاهدته</th>
+                <th>الحالة / المرفق</th>
+                <th>إضافة رابط / إرفاق شاهد وفتح مشاهدته</th>
               </tr>
             </thead>
             <tbody>
@@ -1943,20 +1952,34 @@
                   ? filtered
                       .map((ev) => {
                         const safeUrl = normalizeUrl(ev.link);
+                        const hasFile = !!(ev.fileDataUrl && ev.fileName);
+                        const isImg = hasFile && /^data:image\//i.test(ev.fileDataUrl);
                         return `
                           <tr>
                             <td><span class="tag">${escapeAttr(ev.code)}</span></td>
-                            <td><strong>${escapeAttr(ev.title)}</strong></td>
+                            <td>
+                              <strong>${escapeAttr(ev.title)}</strong>
+                              ${hasFile ? `<div style="font-size:9.8px; color:var(--muted);">مرفق: ${escapeAttr(ev.fileName)}</div>` : ""}
+                            </td>
                             <td>${escapeAttr(ev.domain)}</td>
                             <td><span class="tag ok">${escapeAttr(ev.status)}</span></td>
                             <td>
                               <div class="mini-actions">
-                                <button type="button" class="mini-btn" data-ev-addlink="${ev.id}">+ إضافة / تعديل رابط</button>
+                                <button type="button" class="mini-btn" data-ev-addlink="${ev.id}" title="إضافة أو تعديل رابط Drive">🔗 إضافة رابط</button>
+                                <button type="button" class="mini-btn" data-ev-attach="${ev.id}" title="إرفاق ملف PDF أو صورة">📎 إرفاق PDF / صورة</button>
                                 ${
                                   safeUrl
-                                    ? `<a class="mini-btn open-link" href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener">👁️ فتح مشاهدة الشاهد</a>`
-                                    : `<span class="tag">لم يُضف رابط</span>`
+                                    ? `<a class="mini-btn open-link" href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener">☁️ فتح الرابط</a>`
+                                    : ""
                                 }
+                                ${
+                                  hasFile
+                                    ? isImg
+                                      ? `<button type="button" class="mini-btn open-link" data-ev-viewimg="${ev.id}">🖼️ مشاهدة الصورة</button>`
+                                      : `<a class="mini-btn open-link" href="${escapeAttr(ev.fileDataUrl)}" target="_blank" rel="noopener">📄 فتح PDF</a>`
+                                    : ""
+                                }
+                                ${!safeUrl && !hasFile ? `<span class="tag">لم يُرفق شاهد</span>` : ""}
                               </div>
                             </td>
                           </tr>
@@ -1984,7 +2007,9 @@
           title,
           domain,
           status: link ? "مرتبط برابط" : "مضاف",
-          link
+          link,
+          fileName: "",
+          fileDataUrl: ""
         });
         saveState();
         render();
@@ -2006,14 +2031,48 @@
         });
       });
 
+      card.querySelectorAll("[data-ev-attach]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = state.evidence.find((x) => x.id === btn.dataset.evAttach);
+          if (!item) return;
+          const picker = document.createElement("input");
+          picker.type = "file";
+          picker.accept = "application/pdf,image/*";
+          picker.onchange = (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (evReader) => {
+              item.fileName = file.name;
+              item.fileDataUrl = String(evReader.target.result || "");
+              item.status = file.type === "application/pdf" ? "مرفق PDF" : "مرفق صورة";
+              saveState();
+              render();
+              showToast(`تم إرفاق: ${file.name}`);
+            };
+            reader.readAsDataURL(file);
+          };
+          picker.click();
+        });
+      });
+
+      card.querySelectorAll("[data-ev-viewimg]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = state.evidence.find((x) => x.id === btn.dataset.evViewimg);
+          if (!item || !item.fileDataUrl) return;
+          const w = window.open("", "_blank");
+          if (w) {
+            w.document.write(`<html dir="rtl"><head><title>${escapeAttr(item.title)}</title></head><body style="margin:0;background:#1a0609;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${item.fileDataUrl}" style="max-width:100%;max-height:100vh;border:2px solid #c89d3c;border-radius:8px;" /></body></html>`);
+          }
+        });
+      });
+
       return card;
     }
 
-    /* 8- حقول لمشاهدة التقويم الذاتي - تحليل التقويم الذاتي - التقويم الخارجي - تحليل التقويم الخارجي - خطة التحسين - بطاقة القدرات والتحصيلي */
-    function buildEvalCardsSection() {
+function buildEvalCardsSection() {
       const s = EVAL_SUMMARY_DATA.selfEval;
       const e = EVAL_SUMMARY_DATA.extEval;
-
       const card = document.createElement("section");
       card.className = "section-card";
       card.innerHTML = `
@@ -2097,57 +2156,103 @@
       return card;
     }
 
-    /* 9 إلى 16 — حقول المجالات والملفات المساندة (مشاهدة وإضافة) */
-    function buildDomainCard(key) {
-      const cfg = DOMAIN_CONFIGS[key];
-      const existing = state.domainEntries[key] || { note: "", link: "", items: [] };
-      const filteredItems = (existing.items || []).filter((it) => matchesQuery(`${it.title} ${it.detail} ${it.link}`));
+    /* 9 إلى 16 — عرض أقسام المجالات في صفحة واحدة بأيقونات تفاعلية مع رابط أو ملفات أي صيغة أو صور */
+    function buildDomainsOnePageCard() {
+      const domainKeys = Object.keys(DOMAIN_CONFIGS);
+      const activeKey = state.activeDomainTab || domainKeys[0];
+      const existing = state.domainEntries[activeKey] || { note: "", link: "", fileName: "", fileDataUrl: "", items: [] };
+      const filteredItems = (existing.items || []).filter((it) => matchesQuery(`${it.title} ${it.detail} ${it.link} ${it.fileName || ""}`));
+
+      const iconSvgs = {
+        domain_admin: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>',
+        domain_teaching: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+        domain_outcomes: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-6"/></svg>',
+        domain_env: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3v-10.5z"/></svg>',
+        activity: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
+        volunteering: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+        gifted: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+        health_counselor: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M8 12h8"/></svg>'
+      };
 
       const card = document.createElement("section");
       card.className = "section-card";
       card.innerHTML = `
         <div class="section-head">
-          <h2 class="section-title">${cfg.title} — مشاهدة وإضافة</h2>
-          <span class="tag">${escapeAttr(cfg.defaultScore)}</span>
+          <h2 class="section-title">٩-١٦. المجالات والملفات المساندة في صفحة واحدة (أيقونات تفاعلية + روابط + ملفات وصور)</h2>
+          <a href="https://drive.google.com/drive/folders/1i5ncK1-dQY8LNfXCbJWdXwhl_mM7opCA" target="_blank" rel="noopener" class="mini-btn open-link">☁️ سحابة المعلومات الشاملة</a>
         </div>
-        <p class="welcome-banner-body" style="margin-bottom:8px;">${cfg.desc}</p>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap:6px; margin-bottom:10px;">
+          ${domainKeys
+            .map((k) => {
+              const isSel = k === activeKey;
+              return `
+                <button type="button" data-dom-select="${k}" style="
+                  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+                  padding:8px 6px; border-radius:9px; cursor:pointer; text-align:center;
+                  border:1.5px solid ${isSel ? "var(--gold)" : "var(--border)"};
+                  background:${isSel ? "linear-gradient(135deg, var(--maroon-dark), var(--maroon))" : "#fcfaf5"};
+                  color:${isSel ? "#fff" : "var(--maroon-dark)"};
+                  font-size:10.2px; font-weight:800; line-height:1.25;
+                ">
+                  <span style="color:${isSel ? "#f9e2a4" : "var(--maroon)"};">${iconSvgs[k] || ""}</span>
+                  <span>${DOMAIN_CONFIGS[k].title}</span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
 
         <div class="domain-entry-box">
+          <div class="section-head">
+            <strong>${DOMAIN_CONFIGS[activeKey].title}</strong>
+            <span class="tag">${escapeAttr(DOMAIN_CONFIGS[activeKey].defaultScore)}</span>
+          </div>
+          <p class="welcome-banner-body" style="margin-bottom:8px;">${DOMAIN_CONFIGS[activeKey].desc}</p>
+
           <div class="field-box" style="margin-bottom:6px;">
-            <label class="field-label" for="domNote_${key}">ملخص / ملاحظات المشاهدة</label>
-            <textarea id="domNote_${key}" class="field-textarea" placeholder="اكتب ملخص المشاهدة أو الشواهد المعتمدة لهذا القسم...">${escapeAttr(existing.note)}</textarea>
+            <label class="field-label" for="domOneNote">ملخص / ملاحظات القسم</label>
+            <textarea id="domOneNote" class="field-textarea" placeholder="اكتب ملخص القسم أو الشواهد المعتمدة...">${escapeAttr(existing.note)}</textarea>
           </div>
           <div class="field-box" style="margin-bottom:6px;">
-            <label class="field-label" for="domMainLink_${key}">رابط الملف الرئيسي للقسم</label>
-            <input id="domMainLink_${key}" class="field-input" type="url" placeholder="https://..." value="${escapeAttr(existing.link)}" />
+            <label class="field-label" for="domOneLink">رابط مباشر للقسم (Drive / ملف / صفحة)</label>
+            <input id="domOneLink" class="field-input" type="url" placeholder="https://..." value="${escapeAttr(existing.link)}" />
           </div>
-          <div class="mini-actions">
-            <button type="button" class="mini-btn primary" id="btnSaveDomSummary_${key}">حفظ المشاهدة والرابط</button>
+
+          <div class="mini-actions" style="margin-bottom:6px;">
+            <button type="button" class="mini-btn primary" id="btnSaveDomOne">💾 حفظ البيانات والرابط</button>
+            <button type="button" class="mini-btn" id="btnAttachDomFile">📁 إرفاق ملف (أي صيغة أو صورة)</button>
             ${
               normalizeUrl(existing.link)
-                ? `<a class="mini-btn open-link" href="${escapeAttr(normalizeUrl(existing.link))}" target="_blank" rel="noopener">🔗 فتح رابط القسم</a>`
+                ? `<a class="mini-btn open-link" href="${escapeAttr(normalizeUrl(existing.link))}" target="_blank" rel="noopener">🔗 فتح الرابط</a>`
+                : ""
+            }
+            ${
+              existing.fileDataUrl && existing.fileName
+                ? `<a class="mini-btn open-link" href="${escapeAttr(existing.fileDataUrl)}" download="${escapeAttr(existing.fileName)}">⬇️ فتح / تنزيل (${escapeAttr(existing.fileName)})</a>`
                 : ""
             }
           </div>
         </div>
 
-        <div class="sub-group-title">إضافة عنصر / شاهد جديد في (${cfg.title})</div>
+        <div class="sub-group-title">إضافة عنصر / ملف / صورة ضمن (${DOMAIN_CONFIGS[activeKey].title})</div>
         <div class="school-form-grid" style="margin-bottom:6px;">
           <div class="field-box">
-            <label class="field-label" for="domItemTitle_${key}">عنوان العنصر / الشاهد</label>
-            <input id="domItemTitle_${key}" class="field-input" type="text" placeholder="مثال: برنامج إثرائي / مبادرة..." />
+            <label class="field-label" for="domOneItemTitle">عنوان العنصر / الشاهد</label>
+            <input id="domOneItemTitle" class="field-input" type="text" placeholder="مثال: شاهد / خطة / صورة..." />
           </div>
           <div class="field-box">
-            <label class="field-label" for="domItemDetail_${key}">تفاصيل مختصرة</label>
-            <input id="domItemDetail_${key}" class="field-input" type="text" placeholder="الوصف أو الأثر أو الفئة المستهدفة..." />
+            <label class="field-label" for="domOneItemDetail">وصف أو ملاحظة</label>
+            <input id="domOneItemDetail" class="field-input" type="text" placeholder="تفاصيل مختصرة..." />
           </div>
           <div class="field-box">
-            <label class="field-label" for="domItemLink_${key}">رابط العنصر (اختياري)</label>
-            <input id="domItemLink_${key}" class="field-input" type="url" placeholder="https://..." />
+            <label class="field-label" for="domOneItemLink">رابط (اختياري)</label>
+            <input id="domOneItemLink" class="field-input" type="url" placeholder="https://..." />
           </div>
         </div>
         <div class="mini-actions" style="margin-bottom:8px;">
-          <button type="button" class="mini-btn primary" id="btnAddDomItem_${key}">+ إضافة للقسم</button>
+          <button type="button" class="mini-btn primary" id="btnAddDomOneItem">+ إضافة للقسم</button>
+          <button type="button" class="mini-btn" id="btnAddDomOneItemWithFile">+ إضافة مع ملف / صورة</button>
         </div>
 
         <div class="table-wrap">
@@ -2155,9 +2260,9 @@
             <thead>
               <tr>
                 <th>م</th>
-                <th>العنصر / الشاهد</th>
+                <th>العنصر</th>
                 <th>التفاصيل</th>
-                <th>الرابط</th>
+                <th>الرابط / الملف</th>
               </tr>
             </thead>
             <tbody>
@@ -2166,54 +2271,111 @@
                   ? filteredItems
                       .map((it, idx) => {
                         const safeU = normalizeUrl(it.link);
+                        const hasF = !!(it.fileDataUrl && it.fileName);
                         return `
                           <tr>
                             <td>${idx + 1}</td>
                             <td><strong>${escapeAttr(it.title)}</strong></td>
                             <td>${escapeAttr(it.detail || "—")}</td>
                             <td>
-                              ${
-                                safeU
-                                  ? `<a class="mini-btn open-link" href="${escapeAttr(safeU)}" target="_blank" rel="noopener">🔗 فتح</a>`
-                                  : `<span class="tag">—</span>`
-                              }
+                              <div class="mini-actions">
+                                ${safeU ? `<a class="mini-btn open-link" href="${escapeAttr(safeU)}" target="_blank" rel="noopener">🔗 فتح رابط</a>` : ""}
+                                ${hasF ? `<a class="mini-btn open-link" href="${escapeAttr(it.fileDataUrl)}" download="${escapeAttr(it.fileName)}">📎 ${escapeAttr(it.fileName)}</a>` : ""}
+                                ${!safeU && !hasF ? `<span class="tag">—</span>` : ""}
+                              </div>
                             </td>
                           </tr>
                         `;
                       })
                       .join("")
-                  : `<tr><td colspan="4" class="empty-note">لا توجد عناصر مضافة بعد في هذا القسم</td></tr>`
+                  : `<tr><td colspan="4" class="empty-note">لا توجد عناصر مضافة في هذا المجال بعد</td></tr>`
               }
             </tbody>
           </table>
         </div>
       `;
 
-      card.querySelector(`#btnSaveDomSummary_${key}`).addEventListener("click", () => {
-        state.domainEntries[key] = {
-          note: card.querySelector(`#domNote_${key}`).value.trim(),
-          link: normalizeUrl(card.querySelector(`#domMainLink_${key}`).value.trim()),
-          items: existing.items || []
+      card.querySelectorAll("[data-dom-select]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeDomainTab = btn.dataset.domSelect;
+          render();
+        });
+      });
+
+      card.querySelector("#btnSaveDomOne").addEventListener("click", () => {
+        const curr = state.domainEntries[activeKey] || { note: "", link: "", fileName: "", fileDataUrl: "", items: [] };
+        state.domainEntries[activeKey] = {
+          ...curr,
+          note: card.querySelector("#domOneNote").value.trim(),
+          link: normalizeUrl(card.querySelector("#domOneLink").value.trim())
         };
         saveState();
         render();
-        showToast("تم حفظ بيانات القسم");
+        showToast("تم حفظ بيانات المجال");
       });
 
-      card.querySelector(`#btnAddDomItem_${key}`).addEventListener("click", () => {
-        const title = card.querySelector(`#domItemTitle_${key}`).value.trim();
-        const detail = card.querySelector(`#domItemDetail_${key}`).value.trim();
-        const link = normalizeUrl(card.querySelector(`#domItemLink_${key}`).value.trim());
+      card.querySelector("#btnAttachDomFile").addEventListener("click", () => {
+        const inp = document.createElement("input");
+        inp.type = "file";
+        inp.accept = "*/*";
+        inp.onchange = (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = (evR) => {
+            const curr = state.domainEntries[activeKey] || { note: "", link: "", fileName: "", fileDataUrl: "", items: [] };
+            state.domainEntries[activeKey] = {
+              ...curr,
+              note: card.querySelector("#domOneNote").value.trim(),
+              link: normalizeUrl(card.querySelector("#domOneLink").value.trim()),
+              fileName: f.name,
+              fileDataUrl: String(evR.target.result || "")
+            };
+            saveState();
+            render();
+            showToast(`تم إرفاق الملف: ${f.name}`);
+          };
+          r.readAsDataURL(f);
+        };
+        inp.click();
+      });
+
+      function pushDomainItem(fileObj) {
+        const title = card.querySelector("#domOneItemTitle").value.trim();
+        const detail = card.querySelector("#domOneItemDetail").value.trim();
+        const link = normalizeUrl(card.querySelector("#domOneItemLink").value.trim());
         if (!title) {
           showToast("أدخل عنوان العنصر أولاً");
           return;
         }
-        const curr = state.domainEntries[key] || { note: "", link: "", items: [] };
-        curr.items = [...(curr.items || []), { title, detail, link }];
-        state.domainEntries[key] = curr;
+        const curr = state.domainEntries[activeKey] || { note: "", link: "", fileName: "", fileDataUrl: "", items: [] };
+        const newEntry = {
+          title,
+          detail,
+          link,
+          fileName: fileObj ? fileObj.fileName : "",
+          fileDataUrl: fileObj ? fileObj.fileDataUrl : ""
+        };
+        curr.items = [...(curr.items || []), newEntry];
+        state.domainEntries[activeKey] = curr;
         saveState();
         render();
-        showToast("تمت إضافة العنصر");
+        showToast("تمت إضافة العنصر إلى المجال");
+      }
+
+      card.querySelector("#btnAddDomOneItem").addEventListener("click", () => pushDomainItem(null));
+      card.querySelector("#btnAddDomOneItemWithFile").addEventListener("click", () => {
+        const inp = document.createElement("input");
+        inp.type = "file";
+        inp.accept = "*/*";
+        inp.onchange = (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = (evR) => pushDomainItem({ fileName: f.name, fileDataUrl: String(evR.target.result || "") });
+          r.readAsDataURL(f);
+        };
+        inp.click();
       });
 
       return card;
@@ -2237,6 +2399,304 @@
           }
         </ul>
       `;
+      return card;
+    }
+
+    /* الوثائق التي تدعم أداء المدرسة وتُقدّم لفريق التقويم الخارجي (حسب الترتيب المحدد) */
+    const SUPPORTING_RECORD_GROUPS = [
+      {
+        groupTitle: "📌 سجلات الإدارة المدرسية مجتمعة (مدير ووكلاء)",
+        items: [
+          "سجل التقويم الذاتي - عمليات ما قبل التقويم الخارجي",
+          "سجل الخطة التنفيذية للمدير - للوكلاء حسب الدليل التنظيمي",
+          "سجل التكليفات",
+          "سجل اللجان المدرسية ومحاضر الاجتماعات",
+          "سجل الخطة التشغيلية ومؤشر متابعة تنفيذ برامج",
+          "سجل التحفيز والتكريم لمنسوبي المدرسة",
+          "سجل النمو المهني للمعلمين والإداريين",
+          "سجل خطة وبرامج التطوير المهني في المدرسة",
+          "سجل ملفات إنجاز المعلمين (عينات)",
+          "سجل خطط توزيع المنهج",
+          "سجل لجنة التحصيل الدراسي "مشترك مع الموجه والمعلم"",
+          "سجل الانضباط المدرسي "مشترك مع الموجه الطلابي"",
+          "سجل استطلاع الرأي والاستبانات",
+          "سجل الزيارات الصفية - الجدول المدرسي",
+          "سجل نتائج الاختبارات الوطنية والخطة الإجرائية وخطة التحسين",
+          "سجل المخالفات السلوكية",
+          "سجل الأنشطة الصفية للمتعلمين (عينات)",
+          "سجل التواصل مع أولياء الأمور",
+          "سجل الوصف الوظيفي",
+          "سجل مجتمعات التعلم المهنية "مشترك مع المعلم"",
+          "ملف لجنة الأمن والسلامة - الإخلاء - الصيانة",
+          "سجل الموجه الصحي - حسب المُكلّف به",
+          "مبادرات وابتكارات "تقدم عند توفرها""
+        ]
+      },
+      {
+        groupTitle: "📌 سجلات الموجه الطلابي",
+        items: [
+          "سجل التوجيه الطلابي - لجان، برامج، خطط ...",
+          "سجل التحفيز والتكريم الطلابي",
+          "سجل التوقيع على قواعد السلوك والمواظبة",
+          "سجل تعزيز السلوك الإيجابي",
+          "سجل مجالس أولياء الأمور - توثيق العلاقة بين المدرسة والأسرة",
+          "سجل البرامج والأنشطة - تقارير الأعمال والإنجاز",
+          "نسبة الملتزمين بقواعد السلوك",
+          "سجل استطلاع وقياس رضا المستفيد "مشترك مع الإدارة المدرسية"",
+          "سجل المجلس الطلابي",
+          "صورة الخطة الفصلية برامج أنشطة فعاليات "مشترك مع رائد النشاط"",
+          "مبادرات وابتكارات "تقدم عند توفرها""
+        ]
+      },
+      {
+        groupTitle: "سجلات رائد النشاط",
+        items: [
+          "سجل خطة النشاط الطلابي",
+          "سجل الأنشطة والبرامج والمسابقات - شواهد أعمال",
+          "سجل النشاط الصفي "حصة النشاط للمعلم"",
+          "سجل مجالس الحوار الطلابي "مشترك مع الموجه الطلابي"",
+          "سجل استطلاع وقياس رضا المستفيد "مشترك مع الإدارة المدرسية"",
+          "سجل العمل التطوعي",
+          "سجل الشراكة المجتمعية "مشترك مع الإدارة المدرسية"",
+          "صورة الخطة الفصلية برامج أنشطة فعاليات "مشترك مع الموجه"",
+          "مبادرات وابتكارات "تقدم عند توفرها""
+        ]
+      },
+      {
+        groupTitle: "سجلات المعلم",
+        items: [
+          "سجل تحليل النتائج والخطط العلاجية "مشترك"",
+          "تحضير الدروس "نماذج متنوعة" وخطة التعلّم الأسبوعية",
+          "تطبيق متنوّع لأدوات التقويم التكويني",
+          "سجل متابعة الواجبات والمهام "نماذج من أوارق الطلاب"",
+          "نماذج من أوراق عمل وأنشطة صفية",
+          "ملف إنجاز المعلم",
+          "شواهد توظيف استراتيجيات التدريس",
+          "شواهد توظيف التقنية في التعليم",
+          "نماذج من أعمال الطلاب "عينات متنوعة"",
+          "خطط الدعم للمتعثرين دراسياً يشمل قياس قبلي وبعدي",
+          "برامج إثرائية للطلاب المتفوقين",
+          "نتائج قياس رضا الطلاب عن المادة "مشترك"",
+          "خطة إدارة الصف",
+          "سجل التطوير المهني للمعلم "مشترك"",
+          "المشاركة في اللجان المدرسية "مشترك"",
+          "التواصل الأسري "مشترك"",
+          "مبادرات وابتكارات "تقدم عند توفرها""
+        ]
+      }
+    ];
+
+    function ensureSupportingState() {
+      if (!state.supportingData || typeof state.supportingData !== "object") {
+        state.supportingData = { customNames: {}, extraItems: {}, attachments: {} };
+      }
+      state.supportingData.customNames = state.supportingData.customNames || {};
+      state.supportingData.extraItems = state.supportingData.extraItems || {};
+      state.supportingData.attachments = state.supportingData.attachments || {};
+    }
+
+    function buildSupportingRecordsCard() {
+      ensureSupportingState();
+      const card = document.createElement("section");
+      card.className = "section-card";
+
+      const groupsHtml = SUPPORTING_RECORD_GROUPS.map((grp, gIdx) => {
+        const baseRows = grp.items.map((defaultLabel, rIdx) => {
+          const key = `sup_${gIdx}_${rIdx}`;
+          const label = state.supportingData.customNames[key] || defaultLabel;
+          return { key, label, defaultLabel, num: rIdx + 1, isExtra: false };
+        });
+
+        const extras = (state.supportingData.extraItems[gIdx] || []).map((ex, eIdx) => ({
+          key: `sup_ex_${gIdx}_${eIdx}`,
+          label: ex.label,
+          defaultLabel: ex.label,
+          num: baseRows.length + eIdx + 1,
+          isExtra: true,
+          eIdx
+        }));
+
+        const allRows = [...baseRows, ...extras].filter((item) =>
+          matchesQuery(`${grp.groupTitle} ${item.label} ${item.defaultLabel}`)
+        );
+
+        return `
+          <div class="sub-group-title">${escapeAttr(grp.groupTitle)}</div>
+          <div class="school-form-grid" style="margin-bottom:6px;">
+            <div class="field-box" style="grid-column: 1 / -1;">
+              <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                <input type="text" class="field-input" style="flex:1; min-width:180px;" data-sup-add-input="${gIdx}" placeholder="إضافة وثيقة جديدة ضمن (${escapeAttr(grp.groupTitle)})..." />
+                <button type="button" class="mini-btn primary" data-sup-add-btn="${gIdx}">+ إضافة وثيقة</button>
+              </div>
+            </div>
+          </div>
+          <div class="table-wrap" style="margin-bottom:10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:42px;">م</th>
+                  <th>اسم الوثيقة / السجل</th>
+                  <th style="width:270px;">تعديل الاسم والرابط والمرفق</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${
+                  allRows.length
+                    ? allRows
+                        .map((item) => {
+                          const entry = state.supportingData.attachments[item.key] || { link: "", fileName: "", fileDataUrl: "" };
+                          const safeUrl = normalizeUrl(entry.link);
+                          const hasF = !!(entry.fileDataUrl && entry.fileName);
+                          return `
+                            <tr>
+                              <td>${item.num}</td>
+                              <td>
+                                <strong>${escapeAttr(item.label)}</strong>
+                                ${
+                                  state.supportingData.customNames[item.key] && state.supportingData.customNames[item.key] !== item.defaultLabel
+                                    ? `<div style="font-size:9.5px; color:var(--muted);">الاسم الأصلي: ${escapeAttr(item.defaultLabel)}</div>`
+                                    : ""
+                                }
+                              </td>
+                              <td>
+                                <div class="mini-actions">
+                                  <button type="button" class="mini-btn" data-sup-rename="${item.key}" data-sup-gidx="${gIdx}" data-sup-eidx="${item.isExtra ? item.eIdx : ""}" data-sup-default="${escapeAttr(item.label)}">✏️ تعديل الاسم</button>
+                                  <button type="button" class="mini-btn" data-sup-link="${item.key}">🔗 رابط</button>
+                                  <button type="button" class="mini-btn" data-sup-file="${item.key}">📎 ملف / صورة</button>
+                                  ${safeUrl ? `<a class="mini-btn open-link" href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener">فتح</a>` : ""}
+                                  ${hasF ? `<a class="mini-btn open-link" href="${escapeAttr(entry.fileDataUrl)}" download="${escapeAttr(entry.fileName)}">ملف</a>` : ""}
+                                  ${
+                                    item.isExtra
+                                      ? `<button type="button" class="mini-btn danger" data-sup-del-extra="${gIdx}" data-sup-del-eidx="${item.eIdx}">حذف</button>`
+                                      : ""
+                                  }
+                                </div>
+                              </td>
+                            </tr>
+                          `;
+                        })
+                        .join("")
+                    : `<tr><td colspan="3" class="empty-note">لا توجد وثائق مطابقة للبحث</td></tr>`
+                }
+              </tbody>
+            </table>
+          </div>
+        `;
+      }).join("");
+
+      card.innerHTML = `
+        <div class="section-head">
+          <h2 class="section-title">الوثائق التي تدعم أداء المدرسة، وتُقدّم لفريق التقويم الخارجي</h2>
+          <div class="mini-actions">
+            <button type="button" class="mini-btn" id="btnResetSupportingNames">استعادة الأسماء الأصلية</button>
+            <a href="https://drive.google.com/drive/folders/1i5ncK1-dQY8LNfXCbJWdXwhl_mM7opCA" target="_blank" rel="noopener" class="mini-btn open-link">☁️ سحابة المعلومات الشاملة</a>
+          </div>
+        </div>
+        ${groupsHtml}
+      `;
+
+      card.querySelectorAll("[data-sup-add-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const gIdx = Number(btn.dataset.supAddBtn);
+          const inp = card.querySelector(`[data-sup-add-input="${gIdx}"]`);
+          const val = inp ? inp.value.trim() : "";
+          if (!val) {
+            showToast("أدخل اسم الوثيقة أولاً");
+            return;
+          }
+          state.supportingData.extraItems[gIdx] = state.supportingData.extraItems[gIdx] || [];
+          state.supportingData.extraItems[gIdx].push({ label: val });
+          saveState();
+          render();
+          showToast("تمت إضافة الوثيقة بنجاح");
+        });
+      });
+
+      card.querySelectorAll("[data-sup-rename]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.supRename;
+          const isExtra = btn.dataset.supEidx !== "";
+          const gIdx = Number(btn.dataset.supGidx);
+          const eIdx = Number(btn.dataset.supEidx);
+          const currentName = btn.dataset.supDefault || "";
+          const updated = window.prompt("أدخل الاسم الجديد للوثيقة:", currentName);
+          if (updated === null) return;
+          const trimmed = updated.trim();
+          if (!trimmed) {
+            showToast("لا يمكن أن يكون اسم الوثيقة فارغاً");
+            return;
+          }
+          if (isExtra && state.supportingData.extraItems[gIdx] && state.supportingData.extraItems[gIdx][eIdx]) {
+            state.supportingData.extraItems[gIdx][eIdx].label = trimmed;
+          } else {
+            state.supportingData.customNames[k] = trimmed;
+          }
+          saveState();
+          render();
+          showToast("تم تحديث اسم الوثيقة");
+        });
+      });
+
+      card.querySelectorAll("[data-sup-del-extra]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const gIdx = Number(btn.dataset.supDelExtra);
+          const eIdx = Number(btn.dataset.supDelEidx);
+          if (Array.isArray(state.supportingData.extraItems[gIdx])) {
+            state.supportingData.extraItems[gIdx].splice(eIdx, 1);
+            saveState();
+            render();
+            showToast("تم حذف الوثيقة المضافة");
+          }
+        });
+      });
+
+      card.querySelectorAll("[data-sup-link]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.supLink;
+          const curr = state.supportingData.attachments[k] || { link: "", fileName: "", fileDataUrl: "" };
+          const updated = promptForLink(curr.link, "رابط الوثيقة / الشاهد");
+          if (updated !== null) {
+            state.supportingData.attachments[k] = { ...curr, link: updated };
+            saveState();
+            render();
+            showToast(updated ? "تم حفظ الرابط" : "تم مسح الرابط");
+          }
+        });
+      });
+
+      card.querySelectorAll("[data-sup-file]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.supFile;
+          const curr = state.supportingData.attachments[k] || { link: "", fileName: "", fileDataUrl: "" };
+          const inp = document.createElement("input");
+          inp.type = "file";
+          inp.accept = "*/*";
+          inp.onchange = (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = (evR) => {
+              state.supportingData.attachments[k] = { ...curr, fileName: f.name, fileDataUrl: String(evR.target.result || "") };
+              saveState();
+              render();
+              showToast(`تم إرفاق: ${f.name}`);
+            };
+            r.readAsDataURL(f);
+          };
+          inp.click();
+        });
+      });
+
+      const resetBtn = card.querySelector("#btnResetSupportingNames");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          state.supportingData.customNames = {};
+          saveState();
+          render();
+          showToast("تمت استعادة الأسماء الأصلية للوثائق");
+        });
+      }
+
       return card;
     }
 
@@ -2298,6 +2758,102 @@
       return card;
     }
 
+    function ensureCustomTenSlots() {
+      if (!Array.isArray(state.customSlots) || state.customSlots.length !== 10) {
+        state.customSlots = Array.from({ length: 10 }, () => ({ title: "", fileName: "", fileDataUrl: "" }));
+      }
+    }
+
+    function buildCustomTenSlotsCard() {
+      ensureCustomTenSlots();
+      const card = document.createElement("section");
+      card.className = "section-card";
+      card.id = "customTenSlotsSection";
+
+      const rowsHtml = state.customSlots
+        .map((slot, idx) => {
+          const hasFile = !!(slot.fileDataUrl && slot.fileName);
+          return `
+            <div class="req-row" style="gap:6px; align-items:center;">
+              <span class="tag">${idx + 1}</span>
+              <input
+                type="text"
+                class="field-input"
+                style="flex:1; min-width:140px;"
+                data-slot-input="${idx}"
+                value="${escapeAttr(slot.title || "")}"
+                placeholder="خانة مفرغة (${idx + 1}) — اكتب العنوان أو الوصف..."
+              />
+              <div class="mini-actions">
+                <button type="button" class="mini-btn" data-slot-attach="${idx}" title="إرفاق ملف أو صورة">📎 إرفاق</button>
+                ${
+                  hasFile
+                    ? `<a class="mini-btn open-link" href="${escapeAttr(slot.fileDataUrl)}" download="${escapeAttr(slot.fileName)}">📄 ${escapeAttr(slot.fileName)}</a>`
+                    : ""
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      card.innerHTML = `
+        <div class="section-head">
+          <h2 class="section-title">١٩. خانات إضافية مفرغة ومرفقات داعمة (١٠ خانات)</h2>
+          <div class="mini-actions">
+            <button type="button" class="mini-btn primary" id="btnSaveCustomTenSlots">💾 حفظ الخانات العشر</button>
+          </div>
+        </div>
+        <div class="req-grid" style="grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));">
+          ${rowsHtml}
+        </div>
+      `;
+
+      card.querySelectorAll("[data-slot-attach]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.slotAttach);
+          const inp = card.querySelector(`[data-slot-input="${idx}"]`);
+          const currentTitle = inp ? inp.value.trim() : (state.customSlots[idx]?.title || "");
+          const picker = document.createElement("input");
+          picker.type = "file";
+          picker.accept = "*/*";
+          picker.onchange = (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = (evR) => {
+              state.customSlots[idx] = {
+                title: currentTitle,
+                fileName: f.name,
+                fileDataUrl: String(evR.target.result || "")
+              };
+              saveState();
+              render();
+              showToast(`تم إرفاق ملف في الخانة ${idx + 1}`);
+            };
+            r.readAsDataURL(f);
+          };
+          picker.click();
+        });
+      });
+
+      card.querySelector("#btnSaveCustomTenSlots").addEventListener("click", () => {
+        card.querySelectorAll("[data-slot-input]").forEach((inp) => {
+          const idx = Number(inp.dataset.slotInput);
+          const prev = state.customSlots[idx] || { title: "", fileName: "", fileDataUrl: "" };
+          state.customSlots[idx] = {
+            ...prev,
+            title: inp.value.trim()
+          };
+        });
+        saveState();
+        render();
+        showToast("تم حفظ الخانات العشر والمرفقات بنجاح");
+      });
+
+      return card;
+    }
+
     function render() {
       const vp = document.getElementById("contentViewport");
       vp.innerHTML = "";
@@ -2315,8 +2871,11 @@
         vp.appendChild(buildEvidenceMatrixCard());
       } else if (v === "eval_cards") {
         vp.appendChild(buildEvalCardsSection());
-      } else if (DOMAIN_CONFIGS[v]) {
-        vp.appendChild(buildDomainCard(v));
+      } else if (v === "domains_one_page" || DOMAIN_CONFIGS[v]) {
+        if (DOMAIN_CONFIGS[v]) state.activeDomainTab = v;
+        vp.appendChild(buildDomainsOnePageCard());
+      } else if (v === "supporting_records") {
+        vp.appendChild(buildSupportingRecordsCard());
       } else if (v === "asbtar_extras") {
         vp.appendChild(buildAsbtarExtrasCard());
       } else if (v === "conclusion") {
@@ -2328,9 +2887,15 @@
         vp.appendChild(buildRecordsCard());
         vp.appendChild(buildEvidenceMatrixCard());
         vp.appendChild(buildEvalCardsSection());
-        Object.keys(DOMAIN_CONFIGS).forEach((k) => vp.appendChild(buildDomainCard(k)));
+        vp.appendChild(buildDomainsOnePageCard());
+        vp.appendChild(buildSupportingRecordsCard());
         vp.appendChild(buildAsbtarExtrasCard());
         vp.appendChild(buildConclusionCard());
+      }
+      if (v !== "conclusion") {
+        vp.appendChild(buildCustomTenSlotsCard());
+      } else {
+        vp.appendChild(buildCustomTenSlotsCard());
       }
     }
 
@@ -2404,6 +2969,51 @@
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+
+    
+    const exportJsonBtn = document.getElementById("drawerBtnExportJson");
+    const importJsonBtn = document.getElementById("drawerBtnImportJson");
+    const importJsonInput = document.getElementById("fileImportJson");
+
+    if (exportJsonBtn) {
+      exportJsonBtn.addEventListener("click", () => {
+        closeDrawer();
+        const payload = localStorage.getItem(STORAGE_KEY) || "{}";
+        const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "asbtar-readiness-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("تم تنزيل النسخة الاحتياطية JSON");
+      });
+    }
+
+    if (importJsonBtn && importJsonInput) {
+      importJsonBtn.addEventListener("click", () => {
+        closeDrawer();
+        importJsonInput.click();
+      });
+      importJsonInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || "{}"));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            loadState();
+            render();
+            showToast("تمت استعادة النسخة الاحتياطية بنجاح");
+          } catch (err) {
+            showToast("ملف النسخة الاحتياطية غير صالح");
+          }
+        };
+        reader.readAsText(file, "utf-8");
+        e.target.value = "";
       });
     }
 
