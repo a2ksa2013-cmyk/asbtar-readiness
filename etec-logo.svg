@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
-  <rect width="120" height="120" rx="20" fill="#4a0810"/>
-  <rect x="6" y="6" width="108" height="108" rx="16" fill="none" stroke="#c89d3c" stroke-width="3"/>
-  <circle cx="60" cy="52" r="24" fill="none" stroke="#f7efe0" stroke-width="4"/>
-  <polyline points="48,53 56,61 73,43" fill="none" stroke="#c89d3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="60" y="102" text-anchor="middle" fill="#f9e6b8" font-family="Tahoma, Arial, sans-serif" font-size="11" font-weight="bold">التقويم والتدريب</text>
-</svg>
