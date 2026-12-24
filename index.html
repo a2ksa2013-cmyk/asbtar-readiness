@@ -4105,7 +4105,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
         "</div>" +
         (countdown ? '<p class="dash-countdown">' + countdown + "</p>" : "") +
         (st.missing.length
-          ? '<button type="button" class="digital-alert" id="btnMissingAlert" aria-label="عرض البنود الناقصة"><span class="digital-alert-count">' + st.missing.length + '</span><span><b>تنبيه رقمي — بنود ناقصة</b><span>اضغط لعرض النواقص ومتابعتها؛ ينقص العدد تلقائياً عند اكتمال كل بند.</span></span><span class="digital-alert-arrow">←</span></button>'
+          ? '<button type="button" class="digital-alert" id="btnMissingAlert" aria-label="عرض البنود الناقصة"><span class="digital-alert-count">' + st.missing.length + '</span><span><b>بنود ناقصة</b></span><span class="digital-alert-arrow">←</span></button>'
           : '<div class="digital-complete">اكتملت جميع البنود، لا نواقص متبقية.</div>') +
         '<div class="sub-group-title"><span>الجاهزية لكل محور</span></div>' + sectionRows +
         (state.settings.lastBackupAt ? "" : '<div class="alert-banner">لم تُصدَّر نسخة احتياطية بعد. يُنصح بتصدير نسخة وحفظها خارج الجهاز. <button type="button" class="mini-btn" data-jump-view="settings">الذهاب إلى الإعدادات</button></div>') +
