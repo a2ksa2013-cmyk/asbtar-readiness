@@ -52,7 +52,8 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100dvh;
+      height:100vh;
+      height:100dvh;
       overflow: hidden;
       overscroll-behavior: none;
       background: var(--bg);
@@ -63,7 +64,8 @@
     .app-shell {
       position: relative;
       width: 100%;
-      height: 100dvh;
+      height:100vh;
+      height:100dvh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -75,7 +77,8 @@
       position: fixed;
       inset: 0;
       width: 100%;
-      height: 100dvh;
+      height:100vh;
+      height:100dvh;
       overflow-y: auto;
       z-index: 120;
       background: radial-gradient(circle at top right, #7e1522 0%, #4a0810 65%, #32040a 100%);
@@ -754,7 +757,10 @@
     }
 
     .attach-icon-btn {
-      height: 25px;
+      min-height: 28px;
+      height: auto;
+      line-height: 1.35;
+      text-align: right;
       padding: 0 7px;
       border-radius: 999px;
       border: 1px solid var(--gold);
@@ -766,10 +772,9 @@
       align-items: center;
       gap: 3px;
       cursor: pointer;
-      white-space: nowrap;
-      max-width: 165px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      max-width: 230px;
+      overflow: visible;
     }
 
     .attach-icon-btn.has-file {
@@ -1324,6 +1329,12 @@
       display: none;
     }
   </style>
+<style id="compat-fixes">
+::placeholder{color:#5b6b7a!important;opacity:1}
+body{padding-bottom:84px;-webkit-text-size-adjust:100%}
+img,svg,video{max-width:100%}
+@media (max-width:640px){.attach-icon-btn{max-width:100%;font-size:11px}}
+</style>
 </head>
 <body>
   <div id="coverScreen" class="cover-screen" role="dialog" aria-label="غلاف ملف التهيئة التفاعلي">
@@ -1549,7 +1560,7 @@
     const DEFAULT_CLOUD_DRIVE_URL = "https://drive.google.com/drive/folders/1i5ncK1-dQY8LNfXCbJWdXwhl_mM7opCA";
 
     const TEAM_REQUIREMENTS = [
-      "إرسال أرقام جولات الطلاب والمعلمين وأولياء أمور الطلاب بعد إضافة مفتاح الدولة ٩٦٦ على رقم الجوال من خلال ملف الإكسل",
+      "إرسال أرقام جوالات الطلاب والمعلمين وأولياء أمور الطلاب بعد إضافة مفتاح الدولة ٩٦٦ على رقم الجوال من خلال ملف الإكسل",
       "إرسال الجدول الدراسي مشتملاً على أسماء المعلمين والحصص والمواد الدراسية",
       "تحديث بيانات المدرسة في برنامج نور",
       "إرسال أسماء المعلمين مشتملاً على رقم السجل المدني",
@@ -1633,7 +1644,7 @@
       "5. تتابع المدرسة تنفيذ البرامج والأنشطة وفق الخطة الزمنية (الإدارة المدرسية)",
       "6. تُقوّم المدرسة تنفيذ خطتها بما يضمن تحقيق أهدافها (الإدارة المدرسية)",
       "7. تطور المدرسة خطتها بما يضمن تحقيق أهدافها (الإدارة المدرسية)",
-      "8. تسهدف المدرسة تعزيز القيم الإسلامية والهوية الوطنية في خططها وبرامجها وأنشطتها (الإدارة المدرسية)",
+      "8. تستهدف المدرسة تعزيز القيم الإسلامية والهوية الوطنية في خططها وبرامجها وأنشطتها (الإدارة المدرسية)",
       "9. تنشر المدرسة الوعي بقيم مهنة التعليم وأخلاقياتها لدى منسوبيها (الإدارة المدرسية)",
       "10. تطبق المدرسة قيم مهنة التعليم وأخلاقياتها في التعامل مع منسوبيها (الإدارة المدرسية)",
       "11. توفر المدرسة برامج وأنشطة تضمن مناخاً آمناً للتعلم وتحد من حالات التنمر (الإدارة المدرسية)",
@@ -2340,11 +2351,11 @@
           </div>
           <div class="field-box">
             <label class="field-label" for="inpTeachersCount">عدد المعلمين</label>
-            <input id="inpTeachersCount" class="field-input" type="number" min="0" placeholder="0" value="${escapeAttr(state.school.teachersCount)}" />
+            <input id="inpTeachersCount" class="field-input" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="0" value="${escapeAttr(state.school.teachersCount)}" />
           </div>
           <div class="field-box">
             <label class="field-label" for="inpStudentsCount">عدد الطلاب</label>
-            <input id="inpStudentsCount" class="field-input" type="number" min="0" placeholder="0" value="${escapeAttr(state.school.studentsCount)}" />
+            <input id="inpStudentsCount" class="field-input" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="0" value="${escapeAttr(state.school.studentsCount)}" />
           </div>
           <div class="field-box">
             <label class="field-label" for="inpDriveUrl">رابط درايف (Google Drive)</label>
@@ -2377,6 +2388,13 @@
       `;
 
       const readInputs = () => {
+        const tCount = card.querySelector("#inpTeachersCount").value.trim();
+        const sCount = card.querySelector("#inpStudentsCount").value.trim();
+        const validCount = v => v === "" || (/^\d+$/.test(v) && Number(v) <= 100000);
+        if (!validCount(tCount) || !validCount(sCount)) {
+          showToast("أدخل أعداداً صحيحة موجبة لعدد المعلمين والطلاب");
+          return false;
+        }
         const pVal = card.querySelector("#inpPrincipalName").value.trim();
         state.school = {
           name: card.querySelector("#inpSchoolName").value.trim(),
@@ -2386,10 +2404,11 @@
           studentsCount: card.querySelector("#inpStudentsCount").value.trim(),
           driveUrl: card.querySelector("#inpDriveUrl").value.trim() || DEFAULT_CLOUD_DRIVE_URL
         };
+        return true;
       };
 
       card.querySelector("#btnSaveSchool").addEventListener("click", () => {
-        readInputs();
+        if (!readInputs()) return;
         saveState();
         render();
         showToast("تم حفظ معلومات المدرسة");
@@ -2400,7 +2419,7 @@
       });
 
       card.querySelector("#btnShareSchool").addEventListener("click", () => {
-        readInputs();
+        if (!readInputs()) return;
         saveState();
         shareSchoolInfo();
       });
