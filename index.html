@@ -11,9 +11,6 @@
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <title>ثانوية اسبطر</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
@@ -29,9 +26,9 @@
       --done: #1f7a46;
       --not-done: #9e2323;
       --partial: #b87314;
-      --font-body: "IBM Plex Sans Arabic", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
-      --font-heading: "Tajawal", "IBM Plex Sans Arabic", sans-serif;
-      --font-editorial: "Amiri", "IBM Plex Sans Arabic", serif;
+      --font-body: "Segoe UI", Tahoma, "Geeza Pro", Arial, sans-serif;
+      --font-heading: "Segoe UI", Tahoma, "Geeza Pro", Arial, sans-serif;
+      --font-editorial: "Segoe UI", Tahoma, "Geeza Pro", Arial, sans-serif;
     }
 
     * {
@@ -1535,6 +1532,94 @@ td .attach-icon-btn{width:100%}
 }
 @media print{.drawer-cover-btn{display:none!important}}
 </style>
+
+<style id="typography-v15">
+/* نظام خطوط موحد صارم + مصفوفة شواهد تفاعلية بقلب الأيقونة */
+:root{--font-body:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif;--font-heading:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif;--font-editorial:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif}
+html{font-size:16px}
+body,button,input,select,textarea,table,th,td,a{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif}
+body{font-size:16px;line-height:1.7;font-weight:400}
+p,li{font-size:15px;line-height:1.7}
+h1,h2,h3{line-height:1.4;font-weight:800}
+.section-title{font-size:20px;line-height:1.4;font-weight:800}
+.sub-group-title,.domain-banner-title,.welcome-banner-title,.closing-heading,.drawer-top-title,.cover-welcome-heading{font-size:17px;line-height:1.4;font-weight:800}
+.brand-title{font-size:16px;line-height:1.4;font-weight:800}
+.header-principal-tag{font-size:13px;font-weight:700}
+.drawer-item{font-size:15px;line-height:1.5;font-weight:700}
+.drawer-group-label{font-size:14px;font-weight:800}
+.drawer-badge{font-size:13px;font-weight:700}
+.drawer-cover-btn{font-size:16px}
+.mini-btn,.attach-icon-btn,.view-tab,.cover-reopen-btn,.status-select{font-size:14px;line-height:1.5;font-weight:700}
+.circle-btn{font-size:13px;font-weight:800;line-height:1.3}
+.field-label{font-size:14px;line-height:1.5;font-weight:700}
+.field-input,.search-box{font-size:15px;line-height:1.5}
+textarea.field-input{line-height:1.7}
+table,th,td{font-size:14px;line-height:1.6}
+th{font-weight:800}
+.tag{font-size:13px;font-weight:700;line-height:1.5}
+.dash-note,.dash-list.small,.empty-note,.dash-tile-label,.task-sec,.task-due,.task-field,.cloud-tile-label,.cloud-tag-file,.school-greeting-label,.closing-kicker,.closing-sig-label{font-size:13px;line-height:1.6}
+.dash-list,.dash-link,.req-text,.cloud-tag-name,.qbank-q,.welcome-banner-body,.closing-text,.school-greeting-quote,.school-attach-bar{font-size:15px;line-height:1.7}
+.qbank-q{font-weight:800}
+.dash-tile-val{font-size:26px;line-height:1.3;font-weight:800}
+.dash-tile.big .dash-tile-val{font-size:30px}
+.bottom-nav button{font-size:13px;font-weight:700;line-height:1.4}
+.task-details summary{font-size:15px;font-weight:800;line-height:1.5}
+/* الغلاف */
+.cover-title{font-size:24px;line-height:1.4;font-weight:800}
+.cover-subtitle{font-size:15px;line-height:1.5;font-weight:700}
+.cover-principal-name{font-size:17px;line-height:1.5;font-weight:800}
+.cover-principal-role{font-size:13px;font-weight:700}
+.cover-welcome-text{font-size:15px;line-height:1.7}
+.cover-top-badge,.cover-datetime-pill{font-size:13px;line-height:1.6;font-weight:700}
+.cover-icon-action{font-size:13px;line-height:1.5;font-weight:700}
+.cover-enter-btn{font-size:16px;font-weight:800}
+.cover-credit,.cover-visitors-line button{font-size:13px;line-height:1.6}
+.closing-sig-name{font-size:16px;font-weight:800}
+.closing-sig-stamp{font-size:14px;font-weight:700;line-height:1.6}
+/* مصفوفة الشواهد: بطاقات قابلة للضغط مع قلب الأيقونة */
+.ev-hint{font-size:13px;color:#57484b;margin:0 0 10px;line-height:1.6}
+.ev-list{display:flex;flex-direction:column;gap:8px}
+.ev-item{border:1.5px solid #e3d3b4;border-radius:12px;background:#fff;overflow:hidden}
+.ev-item.is-done{border-color:#9fd3ae;background:#f4fbf6}
+.ev-item.is-not-done{border-color:#e5b4b4;background:#fdf5f5}
+.ev-item.open{border-color:#b98a2f;box-shadow:0 2px 8px rgba(74,12,22,.12)}
+.ev-head{display:flex;align-items:stretch;gap:8px;padding:8px}
+.ev-toggle{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 8px;background:none;border:0;cursor:pointer;text-align:right;color:var(--text)}
+.ev-num{flex:0 0 auto;min-width:30px;height:30px;padding:0 6px;border-radius:999px;background:#f7efe0;border:1px solid #d9c49a;color:#6b0f1a;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ev-text{flex:1 1 auto;min-width:0;font-size:15px;line-height:1.65;font-weight:700}
+.ev-chevron{flex:0 0 auto;width:20px;height:20px;color:#8a6d1f;transition:transform .35s ease}
+.ev-item.open .ev-chevron{transform:rotate(180deg)}
+.ev-icon{flex:0 0 auto;width:48px;height:48px;perspective:420px;-webkit-perspective:420px}
+.ev-icon-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .55s cubic-bezier(.34,1.3,.5,1)}
+.ev-item.open .ev-icon-inner{transform:rotateY(180deg)}
+.ev-face{position:absolute;top:0;right:0;left:0;bottom:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ev-face svg{width:24px;height:24px}
+.ev-face-front{background:linear-gradient(145deg,#7e1522,#4a0810);color:#f9e2a4;border:1.5px solid #c89d3c}
+.ev-face-back{background:#fdf3dc;color:#6b0f1a;border:1.5px solid #b98a2f;transform:rotateY(180deg)}
+.ev-item.has-file .ev-face-back{background:#dff2e5;color:#14532d;border-color:#1d7a4c}
+.ev-head .row-controls{flex:0 0 auto;align-items:center}
+.ev-panel{max-height:0;opacity:0;visibility:hidden;overflow:hidden;transition:max-height .45s ease,opacity .35s ease,visibility .35s}
+.ev-item.open .ev-panel{max-height:440px;opacity:1;visibility:visible}
+.ev-panel-inner{margin:0 10px 10px;padding:12px;border-radius:10px;background:#fbf8f3;border:1px dashed #cbb99a;display:flex;flex-direction:column;gap:8px}
+.ev-panel-row{font-size:14px;line-height:1.65}
+.ev-panel-row strong{font-weight:800;color:#4a0810}
+.ev-file-name{overflow-wrap:anywhere;font-weight:700;color:#14532d}
+.ev-panel .attach-icon-btn{align-self:flex-start;min-height:44px}
+@media (max-width:640px){
+  .section-title{font-size:19px}
+  .cover-title{font-size:22px}
+  .ev-head{flex-wrap:wrap}
+  .ev-toggle{flex:1 1 100%}
+  .ev-head .row-controls{padding-right:66px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ev-icon-inner,.ev-panel,.ev-chevron{transition:none}
+}
+@media print{
+  .ev-panel{max-height:none!important;opacity:1!important;visibility:visible!important}
+  .ev-chevron{display:none!important}
+}
+</style>
 </head>
 <body>
   <div id="coverScreen" class="cover-screen" role="dialog" aria-label="غلاف ملف التهيئة التفاعلي">
@@ -2389,7 +2474,9 @@ td .attach-icon-btn{width:100%}
         ? `تم الإرفاق: ${att.name} — اضغط لاستبدال الملف`
         : (customDefaultLabel || "إرفاق شاهد");
       const label = att
-        ? `تم الإرفاق: ${att.name}`
+        ? (customDefaultLabel && customDefaultLabel !== "إرفاق شاهد"
+            ? `${customDefaultLabel}: ${att.name}`
+            : `تم الإرفاق: ${att.name}`)
         : (customDefaultLabel || "إرفاق شاهد");
       const icon = att
         ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`
@@ -2854,6 +2941,24 @@ td .attach-icon-btn{width:100%}
       return card;
     }
 
+    const openEvidenceIds = {};
+
+    function evidenceDomainIcon(text) {
+      const paths = {
+        admin: '<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>',
+        learn: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+        outcomes: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+        env: '<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+        interview: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'
+      };
+      let key = "admin";
+      if (text.indexOf("التعليم والتعلم") >= 0) key = "learn";
+      else if (text.indexOf("نواتج التعلم") >= 0) key = "outcomes";
+      else if (text.indexOf("البيئة المدرسية") >= 0) key = "env";
+      else if (text.indexOf("المقابلات") >= 0) key = "interview";
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[key] + '</svg>';
+    }
+
     function buildEvidenceMatrixCard() {
       const card = document.createElement("section");
       card.className = "section-card";
@@ -2861,6 +2966,48 @@ td .attach-icon-btn{width:100%}
       const filtered = EVIDENCE_MATRIX_ITEMS
         .map((text, idx) => ({ id: `ev_${idx}`, text, num: idx + 1 }))
         .filter((it) => matchesQuery(it.text));
+
+      const clipIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>';
+      const checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+      const chevronIcon = '<svg class="ev-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+      const itemsHtml = filtered.length
+        ? filtered.map((item) => {
+            const st = state.checks[item.id] || "";
+            const att = state.attachments[item.id];
+            const isOpen = Boolean(openEvidenceIds[item.id]);
+            const rowClass = (st === "done" ? "is-done" : st === "not-done" ? "is-not-done" : "") +
+              (att ? " has-file" : "") + (isOpen ? " open" : "");
+            const statusText = st === "done" ? "منجز (تم)" : st === "not-done" ? "لم يتم" : "غير محدد بعد";
+            const attachText = att
+              ? 'مرفق: <span class="ev-file-name">' + escapeAttr(att.name) + '</span>' +
+                (att.sizeKb ? ' (' + att.sizeKb + ' KB)' : '')
+              : "لا يوجد شاهد مرفق بعد";
+            return `
+              <article class="ev-item ${rowClass}" data-ev-item="${item.id}">
+                <div class="ev-head">
+                  <button type="button" class="ev-toggle" data-ev-toggle="${item.id}" aria-expanded="${isOpen ? "true" : "false"}" aria-label="عرض شاهد البند ${item.num}">
+                    <span class="ev-icon" aria-hidden="true"><span class="ev-icon-inner">
+                      <span class="ev-face ev-face-front">${evidenceDomainIcon(item.text)}</span>
+                      <span class="ev-face ev-face-back">${att ? checkIcon : clipIcon}</span>
+                    </span></span>
+                    <span class="ev-num">${item.num}</span>
+                    <span class="ev-text">${escapeAttr(item.text)}</span>
+                    ${chevronIcon}
+                  </button>
+                  <div class="row-controls">${renderTriStateHtml(item.id)}</div>
+                </div>
+                <div class="ev-panel" aria-hidden="${isOpen ? "false" : "true"}">
+                  <div class="ev-panel-inner">
+                    <div class="ev-panel-row"><strong>الشاهد:</strong> ${attachText}</div>
+                    <div class="ev-panel-row"><strong>حالة البند:</strong> ${statusText}</div>
+                    ${renderAttachButtonHtml(item.id, att ? "استبدال الشاهد" : "إرفاق شاهد")}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("")
+        : `<div class="empty-note">لا توجد شواهد مطابقة للبحث</div>`;
 
       card.innerHTML = `
         ${buildPrintHeaderHtml("٣. مصفوفة الشواهد والأدلة")}
@@ -2871,40 +3018,23 @@ td .attach-icon-btn{width:100%}
             <span class="tag">${filtered.length} / ${EVIDENCE_MATRIX_ITEMS.length}</span>
           </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>م</th>
-                <th>الشاهد / الفقرة</th>
-                <th>الحالة وإرفاق شاهد</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${
-                filtered.length
-                  ? filtered
-                      .map(
-                        (item) => `
-                        <tr>
-                          <td>${item.num}</td>
-                          <td>${item.text}</td>
-                          <td>
-                            <div class="row-controls">
-                              ${renderAttachButtonHtml(item.id)}
-                              ${renderTriStateHtml(item.id)}
-                            </div>
-                          </td>
-                        </tr>
-                      `
-                      )
-                      .join("")
-                  : `<tr><td colspan="3" class="empty-note">لا توجد شواهد مطابقة للبحث</td></tr>`
-              }
-            </tbody>
-          </table>
-        </div>
+        <p class="ev-hint">اضغط أي بند لقلب أيقونته وعرض شاهده وحالته، واضغطه مرة أخرى لطيّه.</p>
+        <div class="ev-list">${itemsHtml}</div>
       `;
+
+      card.querySelectorAll("[data-ev-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.evToggle;
+          const itemEl = btn.closest(".ev-item");
+          const nowOpen = !itemEl.classList.contains("open");
+          itemEl.classList.toggle("open", nowOpen);
+          btn.setAttribute("aria-expanded", nowOpen ? "true" : "false");
+          const panel = itemEl.querySelector(".ev-panel");
+          if (panel) panel.setAttribute("aria-hidden", nowOpen ? "false" : "true");
+          if (nowOpen) openEvidenceIds[id] = true;
+          else delete openEvidenceIds[id];
+        });
+      });
 
       card.querySelectorAll("[data-check-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
