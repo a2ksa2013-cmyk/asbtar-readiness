@@ -1577,6 +1577,8 @@ th{font-weight:800}
 .closing-sig-name{font-size:16px;font-weight:800}
 .closing-sig-stamp{font-size:14px;font-weight:700;line-height:1.6}
 /* مصفوفة الشواهد: بطاقات قابلة للضغط مع قلب الأيقونة */
+.ev-linked-badge{display:inline-block;background:#e3f2e7;color:#14532d;border:1px solid #9cccab;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:800;vertical-align:middle}
+.ev-goto-btn{min-height:44px;margin-top:8px}
 .ev-hint{font-size:13px;color:#57484b;margin:0 0 10px;line-height:1.6}
 .ev-list{display:flex;flex-direction:column;gap:8px}
 .ev-item{border:1.5px solid #e3d3b4;border-radius:12px;background:#fff;overflow:hidden}
@@ -1879,6 +1881,37 @@ th{font-weight:800}
       "52. تتوافر خطط لأعمال الصيانة الوقائية والعلاجية بانتظام (البيئة المدرسية)",
       "53. استمارات وملفات المقابلات والزيارات الصفية (مدير المدرسة، الوكيل، الموجه الطلابي، المعلمون، المتعلمون، الزيارة الصفية)"
     ];
+
+
+    // ربط كل بند في مصفوفة الشواهد (1-53) ببند السجل الأساسي الأنسب موضوعياً.
+    // الإرفاق يتم في السجلات فقط، والمصفوفة تعرض الشاهد المرتبط بسجلها.
+    const EVIDENCE_RECORD_MAP = [
+      "rec_0_0", "rec_0_0", "rec_0_0", "rec_0_0", "rec_0_0", "rec_0_0", "rec_0_0",
+      "rec_1_1", "rec_0_2", "rec_0_2", "rec_1_3", "rec_1_2", "rec_1_3", "rec_1_2",
+      "rec_1_4", "rec_1_4", "rec_1_4", "rec_1_4", "rec_0_1", "rec_0_5", "rec_0_5",
+      "rec_0_5", "rec_0_5", "rec_0_5", "rec_0_6", "rec_0_6", "rec_0_1", "rec_0_6",
+      "rec_0_0", "rec_0_0", "rec_0_0", "rec_0_0", "rec_2_2", "rec_2_2", "rec_2_2",
+      "rec_0_0", "rec_0_1", "rec_0_0", "rec_0_0", "rec_2_1", "rec_2_0", "rec_2_1",
+      "rec_2_1", "rec_2_3", "rec_1_0", "rec_2_3", "rec_1_4", "rec_1_2", "rec_1_3",
+      "rec_3_0", "rec_3_2", "rec_3_1", "rec_0_3"
+    ];
+
+    function recordItemById(recordId) {
+      const m = /^rec_(\d+)_(\d+)$/.exec(recordId || "");
+      if (!m) return null;
+      const dom = RECORDS_DOMAINS[Number(m[1])];
+      if (!dom || dom.items[Number(m[2])] === undefined) return null;
+      return { id: recordId, domainTitle: dom.title.replace("🔻 ", ""), text: dom.items[Number(m[2])] };
+    }
+
+    function evidenceRecordId(evIndex) {
+      return EVIDENCE_RECORD_MAP[evIndex] || null;
+    }
+
+    function evidenceLinkedAttachment(evIndex) {
+      const rid = evidenceRecordId(evIndex);
+      return rid ? state.attachments[rid] : null;
+    }
 
     const INTERVIEW_ITEMS = [
       {
@@ -2689,7 +2722,7 @@ th{font-weight:800}
                 const st = state.checks[item.id] || "";
                 const rowClass = st === "done" ? "is-done" : st === "not-done" ? "is-not-done" : "";
                 return `
-                  <div class="req-row ${rowClass}">
+                  <div class="req-row ${rowClass}" data-record-id="${item.id}">
                     <div class="req-text">${item.text}</div>
                     <div class="row-controls">${renderTriStateHtml(item.id)}</div>
                   </div>
@@ -2924,6 +2957,7 @@ th{font-weight:800}
             <span class="tag">${totalItems} سجل</span>
           </div>
         </div>
+        <p class="ev-hint">الإرفاق يتم هنا في السجلات الأساسية، ومصفوفة الشواهد تعرض الشاهد المرتبط بكل سجل تلقائياً.</p>
         ${domainsHtml}
       `;
 
@@ -2974,15 +3008,20 @@ th{font-weight:800}
       const itemsHtml = filtered.length
         ? filtered.map((item) => {
             const st = state.checks[item.id] || "";
-            const att = state.attachments[item.id];
+            const evIdx = item.num - 1;
+            const recId = evidenceRecordId(evIdx);
+            const rec = recordItemById(recId);
+            const att = evidenceLinkedAttachment(evIdx);
+            const legacyAtt = state.attachments[item.id];
             const isOpen = Boolean(openEvidenceIds[item.id]);
             const rowClass = (st === "done" ? "is-done" : st === "not-done" ? "is-not-done" : "") +
               (att ? " has-file" : "") + (isOpen ? " open" : "");
             const statusText = st === "done" ? "منجز (تم)" : st === "not-done" ? "لم يتم" : "غير محدد بعد";
             const attachText = att
-              ? 'مرفق: <span class="ev-file-name">' + escapeAttr(att.name) + '</span>' +
+              ? 'مرفق بالسجل: <span class="ev-file-name">' + escapeAttr(att.name) + '</span>' +
                 (att.sizeKb ? ' (' + att.sizeKb + ' KB)' : '')
-              : "لا يوجد شاهد مرفق بعد";
+              : "لا شاهد مرفق بالسجل المرتبط بعد" +
+                (legacyAtt ? ' (يوجد مرفق سابق على البند نفسه: ' + escapeAttr(legacyAtt.name) + ' — أعد إرفاقه من السجل ليُحتسب)' : "");
             return `
               <article class="ev-item ${rowClass}" data-ev-item="${item.id}">
                 <div class="ev-head">
@@ -2992,16 +3031,17 @@ th{font-weight:800}
                       <span class="ev-face ev-face-back">${att ? checkIcon : clipIcon}</span>
                     </span></span>
                     <span class="ev-num">${item.num}</span>
-                    <span class="ev-text">${escapeAttr(item.text)}</span>
+                    <span class="ev-text">${escapeAttr(item.text)}${att ? ' <span class="ev-linked-badge">شاهد مرتبط ✓</span>' : ""}</span>
                     ${chevronIcon}
                   </button>
                   <div class="row-controls">${renderTriStateHtml(item.id)}</div>
                 </div>
                 <div class="ev-panel" aria-hidden="${isOpen ? "false" : "true"}">
                   <div class="ev-panel-inner">
+                    <div class="ev-panel-row"><strong>السجل المرتبط:</strong> ${rec ? escapeAttr(rec.text) : "—"}</div>
                     <div class="ev-panel-row"><strong>الشاهد:</strong> ${attachText}</div>
                     <div class="ev-panel-row"><strong>حالة البند:</strong> ${statusText}</div>
-                    ${renderAttachButtonHtml(item.id, att ? "استبدال الشاهد" : "إرفاق شاهد")}
+                    <button type="button" class="mini-btn primary ev-goto-btn" data-goto-record="${recId || ""}">${att ? "فتح السجل المرتبط" : "الذهاب للسجل لإرفاق الشاهد"}</button>
                   </div>
                 </div>
               </article>
@@ -3018,7 +3058,7 @@ th{font-weight:800}
             <span class="tag">${filtered.length} / ${EVIDENCE_MATRIX_ITEMS.length}</span>
           </div>
         </div>
-        <p class="ev-hint">اضغط أي بند لقلب أيقونته وعرض شاهده وحالته، واضغطه مرة أخرى لطيّه.</p>
+        <p class="ev-hint">اضغط أي بند لقلب أيقونته وعرض السجل المرتبط به وشاهده. الإرفاق يتم من السجلات الأساسية فقط.</p>
         <div class="ev-list">${itemsHtml}</div>
       `;
 
@@ -3042,8 +3082,11 @@ th{font-weight:800}
         });
       });
 
-      card.querySelectorAll("[data-attach-id]").forEach((btn) => {
-        btn.addEventListener("click", () => triggerAttachFor(btn.dataset.attachId));
+      card.querySelectorAll("[data-goto-record]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const rec = recordItemById(btn.dataset.gotoRecord);
+          if (rec) jumpToItem("records", rec.text);
+        });
       });
 
       bindPrintButtons(card);
@@ -3492,6 +3535,9 @@ th{font-weight:800}
         items.push({ id: t.id, text: t.name, section: "سحابة المعلومات", view: "cloud", attachable: true, done: Boolean(state.attachments[t.id]) });
       });
       items.forEach(function (it) { it.hasAttach = Boolean(state.attachments[it.id]); });
+      items.forEach(function (it) {
+        if (it.id.indexOf("ev_") === 0) it.hasAttach = Boolean(evidenceLinkedAttachment(Number(it.id.slice(3))));
+      });
       return items;
     }
 
