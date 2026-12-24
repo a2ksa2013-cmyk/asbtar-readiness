@@ -2158,7 +2158,148 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
   img,svg,video{max-width:100%}
 }
 </style>
+<style id="compact-v32">
+/* تنسيق مدمج متوازن وشاشات أقرب للكاملة */
+*,*::before,*::after{box-sizing:border-box}
+.content-viewport{align-content:start!important;gap:10px!important;padding:10px 10px calc(76px + env(safe-area-inset-bottom))!important}
+.section-card,.content-card,.welcome-banner,.closing-card{padding:12px!important;min-height:0!important;height:auto!important}
+.section-head{gap:8px!important;margin-bottom:8px!important;align-items:center}
+.section-title{font-size:19px!important;line-height:1.35!important;margin:0!important}
+.sub-group-title{margin:10px 0 7px!important;padding:7px 10px!important;font-size:15.5px!important}
+.mini-actions{gap:6px!important;align-items:center}
+.mini-btn,.attach-icon-btn,.view-tab,.bag-filter{min-height:40px!important;padding:6px 11px!important;font-size:13.5px!important;line-height:1.35!important}
+.circle-btn{height:38px!important;min-height:38px!important;min-width:62px!important;padding:0 14px!important}
+.field-input,.bag-search,.task-field input,.task-field select,select.field-input{min-height:42px!important;height:42px!important;padding:6px 10px!important;width:100%;max-width:100%}
+textarea.field-input{height:auto!important;min-height:58px!important}
+.field-box,.task-field{min-width:0!important}
+.req-grid{align-items:start!important;gap:7px!important}
+.req-row,.bag-row,.cloud-tag-row,.task-row,.qbank-item{height:auto!important;min-height:0!important;justify-content:flex-start!important;padding:9px!important;gap:8px!important}
+.req-row .row-controls,.bag-row .row-controls,.cloud-tag-row .row-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bag-group{padding:8px!important;margin:8px 0!important}
+.bag-group summary{min-height:40px!important}
+.empty-note{padding:10px!important}
+.tag{padding:4px 9px!important;font-size:12.5px!important}
+/* العداد الرقمي */
+.cover-countdown{width:100%}
+.visit-countdown{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(120deg,#2b060e,#6d1220);color:#fdf6e9;border:1px solid rgba(232,207,143,.55);border-radius:14px;padding:8px 12px;margin:6px 0 10px}
+.visit-countdown-title{font-weight:800;font-size:14px;line-height:1.35;text-align:right}
+.visit-countdown-title span{display:block;color:#f3d98b;font-size:11.5px;font-weight:700;direction:ltr;text-align:right}
+.visit-countdown-units{display:flex;gap:6px;direction:ltr}
+.visit-countdown-units>span{min-width:54px;text-align:center;background:rgba(0,0,0,.38);border:1px solid rgba(255,217,119,.45);border-radius:10px;padding:3px 6px}
+.visit-countdown-units b{display:block;color:#ffd977;font-size:20px;line-height:1.15}
+.visit-countdown-units small{display:block;color:#fdf6e9;font-size:11px;line-height:1.3}
+.visit-countdown.empty{justify-content:center;text-align:center;font-size:13px}
+.cover-countdown .visit-countdown{margin:0;padding:5px 9px}
+.cover-countdown .visit-countdown-units>span{min-width:46px;padding:2px 5px}
+.cover-countdown .visit-countdown-units b{font-size:17px}
+.cover-welcome-card{padding:8px 12px!important}
+.cover-welcome-text{font-size:12px!important;line-height:1.55!important}
+/* لوحة مؤشرات شاشة واحدة */
+.dashboard-card{padding:10px!important}
+.dashboard-card .section-head{margin-bottom:4px!important}
+.dashboard-card .visit-countdown{margin:4px 0 7px;padding:6px 10px}
+.dashboard-card .alert-banner{padding:6px 9px!important;margin:6px 0!important;font-size:13px;line-height:1.45}
+.dashboard-card .dash-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:7px 0!important}
+.dashboard-card .dash-tile{min-height:58px!important;padding:7px 5px!important;gap:1px!important;border-radius:12px!important}
+.dashboard-card .dash-tile.big{grid-column:1/-1!important;flex-direction:row!important;justify-content:center!important;gap:14px!important;padding:7px 12px!important}
+.dashboard-card .dash-ring-wrap{width:92px!important;height:92px!important;margin:0!important;flex:0 0 auto}
+.dashboard-card .dash-ring{width:92px!important;height:92px!important}
+.dashboard-card .dash-ring-center .dash-tile-val{font-size:25px!important}
+.dashboard-card .dash-tile-val{font-size:22px!important;line-height:1.15!important}
+.dashboard-card .dash-tile-label{font-size:12px!important;line-height:1.35!important}
+.dashboard-card .digital-alert{margin:7px 0!important;padding:8px 12px!important;gap:10px!important;border-radius:13px!important}
+.dashboard-card .digital-alert-count{min-width:52px!important;font-size:24px!important;padding:2px 7px!important}
+.dashboard-card .digital-complete{padding:8px!important;margin:7px 0!important}
+.dashboard-card .sub-group-title{margin:7px 0 5px!important;padding:5px 9px!important}
+.dash-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.dashboard-card .dash-row{margin:0!important;padding:5px 7px!important;gap:6px!important;border-radius:10px!important;min-width:0}
+.dashboard-card .dash-sec{flex:1 1 auto!important;min-width:0;font-size:12px!important;line-height:1.3;padding:2px!important;white-space:normal}
+.dashboard-card .dash-bar{height:7px!important;margin:0!important;flex:0 0 34%!important}
+.dashboard-card .dash-num{font-size:11.5px!important;white-space:nowrap}
+.dashboard-card .compact-alert{display:flex;align-items:center;justify-content:space-between;gap:8px}
+/* بطاقة مدرسة رسمية */
+.official-school-card{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#fffaf0,#fff);border:1.5px solid #d9bd7d;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 6px 18px rgba(74,12,22,.08)}
+.official-school-card>img{width:72px;height:72px;object-fit:cover;border-radius:14px;border:2px solid #c39a3b;flex:0 0 auto}
+.official-school-main{flex:1;min-width:0}
+.official-school-main span{color:#8a5a00;font-weight:800;font-size:12.5px}
+.official-school-main h2{margin:1px 0;color:#4a0c16;font-size:24px;line-height:1.3}
+.official-school-main p{margin:0;font-size:14px;line-height:1.5}
+.official-school-card dl{display:grid;grid-template-columns:repeat(3,minmax(72px,1fr));gap:7px;margin:0}
+.official-school-card dl div{background:#fff;border:1px solid #ead9ae;border-radius:11px;padding:7px;text-align:center}
+.official-school-card dt{font-size:11.5px;color:#6b5636;font-weight:700}
+.official-school-card dd{margin:0;color:#4a0c16;font-weight:800;overflow-wrap:anywhere}
+.school-form-grid,.team-names-grid{gap:9px!important}
+.drive-url-field{margin-top:10px}
+.drive-url-field input{text-align:left;overflow:hidden;text-overflow:ellipsis}
+/* سجل التواصل */
+.contact-register-head .dash-note{margin:2px 0 0}
+.contact-register-actions{margin-top:4px}
+.school-attach-bar,.cloud-drive-banner{gap:9px!important;padding:10px!important}
+.cloud-drive-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cloud-drive-banner span{display:block;color:#5a4a3a;font-size:13px}
+/* مهام الفريق بلا تجاوز */
+.task-filters{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.task-filters .view-tab{flex:0 0 auto}
+.task-filters .task-source{flex:1 0 150px}
+.task-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start!important;overflow:hidden}
+.task-main{grid-column:1/-1;min-width:0}
+.task-field{display:flex!important;flex-direction:column;gap:3px;width:100%}
+.task-field>span{font-size:12.5px;font-weight:700;color:#5a4a3a}
+.task-field input{width:100%!important;min-width:0!important;font-size:14px!important}
+.task-field input[type="date"]{direction:ltr;text-align:right}
+/* بنك الأسئلة والتدريب */
+.qbank-role-tabs{margin:6px 0}
+.qbank-progress{height:8px;background:#efe4cd;border-radius:99px;overflow:hidden;margin:8px 0}
+.qbank-progress span{display:block;height:100%;background:linear-gradient(90deg,#c39a3b,#6d1220);transition:width .25s ease}
+.qbank-q{display:flex;gap:8px;align-items:flex-start}
+.qbank-num{flex:0 0 auto;min-width:27px;height:27px;border-radius:50%;background:#6d1220;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.qbank-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+.qbank-option{min-height:44px;text-align:right;background:#fffdf8;border:1.5px solid #d9c49a;border-radius:11px;padding:8px 10px;font:inherit;font-size:13.5px;line-height:1.55;color:#33241a;cursor:pointer}
+.qbank-option.selected{border-color:#6d1220;background:#fff1d6;font-weight:800}
+.qbank-option.is-correct{border-color:#1d7a4c;background:#e2f5e9;color:#14532d}
+.qbank-option.is-wrong{border-color:#c62828;background:#fdecec;color:#8f1d1d}
+.qbank-option.is-answer{border-color:#1d7a4c;background:#f0fbf3}
+.qbank-written{margin-top:6px}
+.qbank-written summary{cursor:pointer;font-weight:700;color:#6d1220;min-height:36px;display:flex;align-items:center}
+.qbank-result{margin-top:14px;border:1.5px solid #d9bd7d;background:#fffaf0;border-radius:14px;padding:12px}
+.qbank-result h3{margin:0 0 8px;color:#4a0c16}
+.qbank-result-list{display:grid;gap:6px;margin-bottom:10px}
+.qbank-result-list>div{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;background:#fff;border-radius:9px;padding:7px 9px;font-size:13.5px;line-height:1.55}
+.qbank-result-list .ok b{color:#1d7a4c}.qbank-result-list .bad b{color:#c62828}
+.qbank-result-list small{flex-basis:100%;color:#5a4a3a}
+@media(max-width:640px){
+  .content-viewport{padding:8px 8px calc(72px + env(safe-area-inset-bottom))!important}
+  .section-card,.content-card{padding:10px!important;border-radius:14px!important}
+  .mini-actions{max-width:100%}
+  .official-school-card{flex-wrap:wrap;gap:10px;padding:10px}
+  .official-school-card>img{width:58px;height:58px}
+  .official-school-main h2{font-size:21px}
+  .official-school-card dl{flex-basis:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .visit-countdown{padding:7px 9px}
+  .visit-countdown-units>span{min-width:48px}
+  .visit-countdown-units b{font-size:18px}
+  .dashboard-card .dash-tile.big{gap:10px!important}
+  .dashboard-card .dash-ring-wrap,.dashboard-card .dash-ring{width:82px!important;height:82px!important}
+  .dash-sections{grid-template-columns:1fr 1fr}
+  .qbank-options{grid-template-columns:1fr}
+  .req-row .row-controls .attach-icon-btn{flex:1 1 150px}
+  .bag-row .attach-icon-btn{width:100%}
+  .table-wrap th,.table-wrap td{padding:7px 5px!important}
+}
+@media(max-height:700px) and (max-width:640px){
+  .dashboard-card .dash-ring-wrap,.dashboard-card .dash-ring{width:70px!important;height:70px!important}
+  .dashboard-card .dash-tile{min-height:50px!important}
+  .dashboard-card .visit-countdown{padding:5px 8px}
+  .visit-countdown-units b{font-size:16px}
+}
+@media print{
+  .qbank-options,.qbank-progress,.qbank-result .mini-actions{display:none!important}
+  .visit-countdown{background:#fff!important;color:#111!important;border-color:#888!important}
+  .visit-countdown-units b,.visit-countdown-title span{color:#111!important}
+}
+</style>
 </head>
+
 <body>
   <div id="coverScreen" class="cover-screen" style="background-color:#3d0a14;background-image:linear-gradient(165deg,#20040b,#4a0c16 45%,#6d1220 80%,#7d1a2b)" role="dialog" aria-label="غلاف ملف التهيئة التفاعلي">
     <div class="cover-inner-frame">
@@ -2179,6 +2320,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
         </div>
       </div>
 
+      <div class="cover-countdown" id="coverCountdown" aria-live="polite">حدّد تاريخ الزيارة من الإعدادات لبدء العد التنازلي</div>
       <div class="cover-welcome-card">
         <h2 class="cover-welcome-heading">رسالة الترحيب</h2>
         <p class="cover-welcome-text">
@@ -2221,7 +2363,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
 <button type="button" class="drawer-item" data-view="welcome"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3v-10.5z"/></svg><span>الترحيب والخطوات</span></span></button>
 <button type="button" class="drawer-item" data-view="schedule"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>الخطة الزمنية</span></span></button>
 <button type="button" class="drawer-item" data-view="school"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg><span>بيانات المدرسة</span></span></button>
-<button type="button" class="drawer-item" data-view="interviews"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg><span>المقابلات وبنك الأسئلة</span></span></button>
+<button type="button" class="drawer-item" data-view="interviews"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg><span>بنك أسئلة المقابلات</span></span></button>
 <button type="button" class="drawer-item" data-view="evidence"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>مصفوفة الشواهد</span></span></button>
 <div class="drawer-group-label">الأدلة والملفات</div>
 <button type="button" class="drawer-item" data-view="bag"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>حقيبة ملفات التقويم</span></span><span class="drawer-badge" id="drawerBagCount">0/78</span></button>
@@ -2229,8 +2371,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
 <button type="button" class="drawer-item" data-view="requirements"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>متطلبات الفريق والوثائق</span></span></button>
 <button type="button" class="drawer-item" data-view="files"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H7a5 5 0 0 1-.6-9.96A7 7 0 0 1 19.9 7.6 4.5 4.5 0 0 1 17.5 19z"/></svg><span>الملفات والسحابة</span></span><span class="drawer-badge" id="drawerCloudCount">0</span></button>
 <button type="button" class="drawer-item" id="drawerBtnSchedulePdf"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>الجدول المدرسي PDF</span></span><span class="drawer-badge" id="drawerPdfBadge">لا</span></button>
-<button type="button" class="drawer-item" data-view="directories"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>قوائم الجوالات</span></span><span class="drawer-badge" id="drawerPhoneCount">0</span></button>
-<button type="button" class="drawer-item" id="drawerBtnSurveyExcel"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>نموذج الجوالات (Excel)</span></span><span class="drawer-badge" id="drawerExcelCount">0</span></button>
+<button type="button" class="drawer-item" data-view="directories"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>سجل أرقام التواصل</span></span><span class="drawer-badge" id="drawerPhoneCount">0</span></button>
 <div class="drawer-group-label">الإدارة والمتابعة</div>
 <button type="button" class="drawer-item" data-view="dashboard"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>لوحة مؤشر الجاهزية</span></span></button>
 <button type="button" class="drawer-item" data-view="tasks"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>مهام الفريق</span></span></button>
@@ -2507,29 +2648,6 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       return rid ? state.attachments[rid] : null;
     }
 
-    const INTERVIEW_ITEMS = [
-      {
-        id: "int_1",
-        num: "١",
-        topic: "مقابلة مدير المدرسة: الخطة التشغيلية، متابعة التحسين، استقطاب الكوادر، الميزانية، خطة التعلم الإلكتروني"
-      },
-      {
-        id: "int_2",
-        num: "٢",
-        topic: "مقابلة الموجه الطلابي: القيم والهوية، الوقاية من التنمر، السلوك والمواظبة، إشراك الأسرة، نواتج التعلم"
-      },
-      {
-        id: "int_3",
-        num: "٣",
-        topic: "مقابلة المعلمين: العلاقات الإيجابية، التطوير المهني، استراتيجيات التدريس، المهارات العاطفية والاجتماعية، توظيف التقويم"
-      },
-      {
-        id: "int_4",
-        num: "٤",
-        topic: "مقابلة المتعلمين وتقييم الزيارة الصفية: مصادر وأنشطة التعلم، تطبيق المعرفة، القراءة والكتابة والمهارات العددية، التفكير وحل المشكلات، التغذية الراجعة والثقة بالنفس"
-      }
-    ];
-
     const CLOUD_TAGS = [
       { id: "cld_0", name: "التقويم المدرسي الخارجي" },
       { id: "cld_1", name: "الإدارة المدرسية 25٪" },
@@ -2599,6 +2717,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       pdfMeta: null,
       tasks: {},
       interviewAnswers: {},
+      trainingAnswers: {},
       changelog: [],
       visitPlan: null,
       settings: { actorName: "", evalDate: "", templateMode: false },
@@ -2644,6 +2763,40 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       } catch (e) {}
     }
 
+    function visitCountdownParts() {
+      const raw = state.settings && state.settings.evalDate;
+      if (!raw) return null;
+      const target = new Date(raw + "T08:00:00");
+      if (isNaN(target.getTime())) return null;
+      let diff = target.getTime() - Date.now();
+      const past = diff < 0;
+      diff = Math.abs(diff);
+      return {
+        past: past,
+        days: Math.floor(diff / 86400000),
+        hours: Math.floor(diff / 3600000) % 24,
+        minutes: Math.floor(diff / 60000) % 60,
+        date: raw
+      };
+    }
+    function visitCountdownHtml(compact) {
+      const c = visitCountdownParts();
+      if (!c) return '<div class="visit-countdown empty"><strong>العد التنازلي للزيارة</strong><span>حدّد تاريخ الزيارة من الإعدادات</span></div>';
+      const title = c.past ? "مضى على موعد الزيارة" : "العد التنازلي لزيارة التقويم";
+      return '<div class="visit-countdown' + (compact ? " compact" : "") + '" aria-label="' + title + '">' +
+        '<div class="visit-countdown-title">' + title + '<span>' + escapeAttr(c.date) + '</span></div>' +
+        '<div class="visit-countdown-units">' +
+        '<span><b>' + c.days + '</b><small>يوم</small></span>' +
+        '<span><b>' + c.hours + '</b><small>ساعة</small></span>' +
+        '<span><b>' + c.minutes + '</b><small>دقيقة</small></span></div></div>';
+    }
+    function updateVisitCountdowns() {
+      const cover = document.getElementById("coverCountdown");
+      if (cover) cover.innerHTML = visitCountdownHtml(true);
+      document.querySelectorAll("[data-visit-countdown]").forEach(function (el) {
+        el.innerHTML = visitCountdownHtml(true);
+      });
+    }
     function updateCoverDateTime() {
       updateCoverStats();
       const el = document.getElementById("coverDateTime");
@@ -2751,6 +2904,8 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
           state.tasks = parsed.tasks && typeof parsed.tasks === "object" ? parsed.tasks : {};
           state.interviewAnswers =
             parsed.interviewAnswers && typeof parsed.interviewAnswers === "object" ? parsed.interviewAnswers : {};
+          state.trainingAnswers =
+            parsed.trainingAnswers && typeof parsed.trainingAnswers === "object" ? parsed.trainingAnswers : {};
           state.changelog = Array.isArray(parsed.changelog) ? parsed.changelog : [];
           state.visitPlan = parsed.visitPlan && typeof parsed.visitPlan === "object" ? parsed.visitPlan : null;
           state.settings = Object.assign(
@@ -2761,6 +2916,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       } catch (e) {}
       syncHeaderTitle();
       updateCounters();
+      updateVisitCountdowns();
     }
 
     function saveState() {
@@ -2779,6 +2935,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
             pdfMeta: state.pdfMeta,
             tasks: state.tasks,
             interviewAnswers: state.interviewAnswers,
+            trainingAnswers: state.trainingAnswers,
             changelog: state.changelog,
             visitPlan: state.visitPlan,
             settings: state.settings
@@ -2787,6 +2944,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       } catch (e) {}
       syncHeaderTitle();
       updateCounters();
+      updateVisitCountdowns();
     }
 
     function syncHeaderTitle() {
@@ -2811,9 +2969,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       const total =
         state.lists.parents.length + state.lists.teachers.length + state.lists.students.length;
       const dPhone = document.getElementById("drawerPhoneCount");
-      const dExcel = document.getElementById("drawerExcelCount");
       if (dPhone) dPhone.textContent = total;
-      if (dExcel) dExcel.textContent = total;
 
       const cloudBadge = document.getElementById("drawerCloudCount");
       if (cloudBadge) {
@@ -3022,7 +3178,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
         `عدد المعلمين: ${state.school.teachersCount || "غير محدد"}`,
         `عدد الطلاب: ${state.school.studentsCount || "غير محدد"}`,
         `فريق التقويم: ${filledTeam.length ? filledTeam.join("، ") : "غير محدد"}`,
-        `رابط الدرايف: ${state.school.driveUrl || DEFAULT_CLOUD_DRIVE_URL}`,
+        `ملف الشواهد السحابي: ${state.school.driveUrl || DEFAULT_CLOUD_DRIVE_URL}`,
         `الملف المرفق للمدرسة: ${state.schoolAttach ? state.schoolAttach.name : "لا يوجد"}`
       ];
       return lines.join("\n");
@@ -3052,35 +3208,30 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       showToast("تعذر فتح المشاركة تلقائياً");
     }
 
-    function exportListToCSV(type, label) {
-      const rows = state.lists[type] || [];
-      if (rows.length === 0) {
-        showToast("لا توجد بيانات للتصدير");
-        return;
-      }
-      if (typeof XLSX === "undefined") {
-        const csvLines = ["رقم الجوال", ...rows.map((r) => r["رقم الجوال"] || "")];
-        const blob = new Blob(["\ufeff" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${label}.csv`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("تم تصدير القائمة");
-        return;
-      }
-      const ws = XLSX.utils.json_to_sheet(rows);
-      const csv = XLSX.utils.to_csv(ws);
-      const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" });
+    function downloadContactsExcel(types, label) {
+      const names = { parents: "أولياء الأمور", teachers: "المعلمون", students: "الطلاب" };
+      const rows = [];
+      (Array.isArray(types) ? types : [types]).forEach(function (type) {
+        (state.lists[type] || []).forEach(function (r, i) {
+          rows.push([names[type] || type, i + 1, String(r["رقم الجوال"] || "")]);
+        });
+      });
+      if (!rows.length) { showToast("لا توجد أرقام لتحميلها"); return; }
+      const quote = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
+      const lines = ["sep=;", ["الفئة", "م", "رقم الجوال"].map(quote).join(";")];
+      rows.forEach(function (r) {
+        lines.push([quote(r[0]), r[1], '="' + r[2].replace(/"/g, "") + '"'].join(";"));
+      });
+      const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${label}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("تم تصدير القائمة");
+      a.download = (label || "سجل-أرقام-التواصل") + ".csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      showToast("تم تحميل ملف إكسل بأرقام التواصل");
     }
+    function exportListToCSV(type, label) { downloadContactsExcel(type, label); }
 
     function clearList(type) {
       state.lists[type] = [];
@@ -3175,7 +3326,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
           </div>
         </div>
         <p class="welcome-banner-body">
-          نرحب بفريق التقويم المدرسي الخارجي ومنسوبي المدرسة وأولياء الأمور؛ يجمع هذا الملف بيانات المدرسة، ومتطلبات الفريق، والوثائق الأساسية، وسجلات المجالات، ومصفوفة الشواهد، وهيكلة الدرايف في واجهة واحدة منظمة.
+          نرحب بفريق التقويم المدرسي الخارجي ومنسوبي المدرسة وأولياء الأمور؛ يجمع هذا الملف بيانات المدرسة، ومتطلبات الفريق، والوثائق الأساسية، وسجلات المجالات، ومصفوفة الشواهد، وملف الشواهد السحابي في واجهة واحدة منظمة.
         </p>
       `;
       card.querySelector("#btnCardShowCover").addEventListener("click", () => {
@@ -3189,10 +3340,24 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       const card = document.createElement("section");
       card.className = "section-card";
 
+      const stageName = /ثانوية|ثانوي/.test(state.school.name || "") ? "المرحلة الثانوية" : /متوسطة|متوسط/.test(state.school.name || "") ? "المرحلة المتوسطة" : /ابتدائية|ابتدائي/.test(state.school.name || "") ? "المرحلة الابتدائية" : "بيانات رسمية";
       card.innerHTML = `
         ${buildPrintHeaderHtml("بيانات المدرسة")}
+        <div class="official-school-card">
+          <img src="./icon-192.png" alt="شعار المدرسة" onerror="this.style.display='none'" />
+          <div class="official-school-main">
+            <span>${stageName}</span>
+            <h2>${escapeAttr(state.school.name || "ثانوية اسبطر")}</h2>
+            <p>مدير المدرسة: <strong>${escapeAttr(state.school.principalName || DEFAULT_PRINCIPAL_NAME)}</strong></p>
+          </div>
+          <dl>
+            <div><dt>الرقم الوزاري</dt><dd>${escapeAttr(state.school.ministryId || "—")}</dd></div>
+            <div><dt>المعلمون</dt><dd>${escapeAttr(state.school.teachersCount || "—")}</dd></div>
+            <div><dt>الطلاب</dt><dd>${escapeAttr(state.school.studentsCount || "—")}</dd></div>
+          </dl>
+        </div>
         <div class="section-head">
-          <h2 class="section-title">بيانات المدرسة (تعديل / حفظ / تفريغ / مشاركة)</h2>
+          <h2 class="section-title">بيانات المدرسة</h2>
           <div class="mini-actions">
             ${createPrintButtonHtml("بيانات المدرسة")}
             <button type="button" class="mini-btn primary" id="btnSaveSchool">حفظ</button>
@@ -3221,14 +3386,10 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
             <label class="field-label" for="inpStudentsCount">عدد الطلاب</label>
             <input id="inpStudentsCount" class="field-input" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="0" value="${escapeAttr(state.school.studentsCount)}" />
           </div>
-          <div class="field-box">
-            <label class="field-label" for="inpDriveUrl">رابط درايف (Google Drive)</label>
-            <input id="inpDriveUrl" class="field-input" type="url" placeholder="https://drive.google.com/..." value="${escapeAttr(state.school.driveUrl)}" />
-          </div>
         </div>
         <div class="school-attach-bar">
           <div>
-            <strong>إرفاق ملف / إكسل / PDF:</strong>
+            <strong>المرفق الرسمي:</strong>
             ${
               state.schoolAttach
                 ? `<span class="school-attach-name">تم الإرفاق: ${escapeAttr(state.schoolAttach.name)} (${state.schoolAttach.sizeKb} KB)</span>`
@@ -3239,7 +3400,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
             <button type="button" class="mini-btn attach-main-btn${state.schoolAttach ? " has-file" : ""}" id="btnSchoolAttachFile" aria-label="${state.schoolAttach ? "استبدال الملف المرفق" : "إرفاق ملف"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg><span>${state.schoolAttach ? "استبدال الملف المرفق" : "إرفاق ملف / إكسل / PDF"}</span></button>
             ${
               state.school.driveUrl
-                ? `<a class="mini-btn primary" href="${escapeAttr(state.school.driveUrl)}" target="_blank" rel="noopener">فتح رابط الدرايف</a>`
+                ? `<a class="mini-btn primary" href="${escapeAttr(state.school.driveUrl)}" target="_blank" rel="noopener">فتح ملف الشواهد السحابي</a>`
                 : ""
             }
             ${
@@ -3266,7 +3427,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
           ministryId: card.querySelector("#inpMinistryId").value.trim(),
           teachersCount: card.querySelector("#inpTeachersCount").value.trim(),
           studentsCount: card.querySelector("#inpStudentsCount").value.trim(),
-          driveUrl: card.querySelector("#inpDriveUrl").value.trim() || DEFAULT_CLOUD_DRIVE_URL
+          driveUrl: state.school.driveUrl || DEFAULT_CLOUD_DRIVE_URL
         };
         return true;
       };
@@ -3882,79 +4043,6 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       return card;
     }
 
-    function buildInterviewCard() {
-      const card = document.createElement("section");
-      card.className = "section-card";
-
-      const filtered = INTERVIEW_ITEMS.filter((item) =>
-        matchesQuery(`${item.num} ${item.topic} ${state.interviewStatus[item.id] || "جاهز"}`)
-      );
-
-      card.innerHTML = `
-        ${buildPrintHeaderHtml("٤. مقابلة مدير المدرسة والمنسوبين والمتعلمين")}
-        <div class="section-head">
-          <h2 class="section-title">٤. مقابلة مدير المدرسة والمنسوبين والمتعلمين</h2>
-          <div class="mini-actions">
-            ${createPrintButtonHtml("مقابلة المدير والمنسوبين")}
-            <span class="tag">${filtered.length} محاور</span>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>م</th>
-                <th>المحور</th>
-                <th>الحالة (جاهز / جزئي / ورقي)</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${
-                filtered.length
-                  ? filtered
-                      .map((item) => {
-                        const val = state.interviewStatus[item.id] || "جاهز";
-                        const stCls =
-                          val === "جاهز"
-                            ? "st-ready"
-                            : val === "جزئي"
-                            ? "st-partial"
-                            : "st-paper";
-                        return `
-                          <tr>
-                            <td>${item.num}</td>
-                            <td>${item.topic}</td>
-                            <td>
-                              <select class="status-select ${stCls}" data-interview-id="${item.id}">
-                                <option value="جاهز" ${val === "جاهز" ? "selected" : ""}>جاهز</option>
-                                <option value="جزئي" ${val === "جزئي" ? "selected" : ""}>جزئي</option>
-                                <option value="ورقي" ${val === "ورقي" ? "selected" : ""}>ورقي</option>
-                              </select>
-                            </td>
-                          </tr>
-                        `;
-                      })
-                      .join("")
-                  : `<tr><td colspan="3" class="empty-note">لا توجد محاور مطابقة للبحث</td></tr>`
-              }
-            </tbody>
-          </table>
-        </div>
-      `;
-
-      card.querySelectorAll("[data-interview-id]").forEach((sel) => {
-        sel.addEventListener("change", () => {
-          state.interviewStatus[sel.dataset.interviewId] = sel.value;
-          saveState();
-          render();
-          showToast(`تم تحديث حالة المقابلة إلى: ${sel.value}`);
-        });
-      });
-
-      bindPrintButtons(card);
-      return card;
-    }
-
     function buildDriveStructureCard() {
       const card = document.createElement("section");
       card.className = "section-card";
@@ -3969,7 +4057,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
           <h2 class="section-title">٦. هيكلة مجلدات Drive</h2>
           <div class="mini-actions">
             ${createPrintButtonHtml("هيكلة Drive")}
-            <a class="mini-btn primary" href="${escapeAttr(state.school.driveUrl || DEFAULT_CLOUD_DRIVE_URL)}" target="_blank" rel="noopener">فتح مجلد Drive</a>
+            <a class="mini-btn primary" href="${escapeAttr(state.school.driveUrl || DEFAULT_CLOUD_DRIVE_URL)}" target="_blank" rel="noopener">فتح ملف الشواهد السحابي</a>
             <span class="tag">${filtered.length} مجلدات</span>
           </div>
         </div>
@@ -4048,7 +4136,6 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
           <h2 class="section-title">٧. سحابة المعلومات والمؤشرات التفاعلية</h2>
           <div class="mini-actions">
             ${createPrintButtonHtml("سحابة المعلومات")}
-            <a class="mini-btn primary" href="${escapeAttr(driveLink)}" target="_blank" rel="noopener">فتح سحابة Drive</a>
             <span class="tag">المرفقات السحابية: ${cloudAttachedCount} / ${CLOUD_TAGS.length}</span>
           </div>
         </div>
@@ -4067,21 +4154,18 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
             <div class="cloud-tile-val">${doneChecks} بند</div>
           </div>
           <div class="cloud-tile">
-            <div class="cloud-tile-label">مجلدات الدرايف المكتملة</div>
+            <div class="cloud-tile-label">مجلدات الشواهد المكتملة</div>
             <div class="cloud-tile-val">${completedDrive} / ${DRIVE_FOLDERS.length}</div>
           </div>
         </div>
 
         <div class="cloud-drive-banner">
-          <div style="font-size:11px;">
-            <strong>مجلد سحابة المعلومات (Google Drive):</strong>
-            <span style="color:var(--muted); word-break:break-all;">${escapeAttr(driveLink)}</span>
-          </div>
-          <a class="mini-btn primary" href="${escapeAttr(driveLink)}" target="_blank" rel="noopener">فتح المجلد السحابي ↗</a>
+          <div><strong>ملف الشواهد السحابي</strong><span>الوصول الموحد إلى مجلدات الأدلة والشواهد.</span></div>
+          <a class="mini-btn primary" href="${escapeAttr(driveLink)}" target="_blank" rel="noopener">فتح ملف الشواهد السحابي</a>
         </div>
 
         <div class="sub-group-title">
-          <span>أيقونات إرفاق وسوم سحابة المعلومات</span>
+          <span>وسوم ملف الشواهد السحابي</span>
           <span class="tag">${cloudAttachedCount} / ${CLOUD_TAGS.length}</span>
         </div>
         <div class="cloud-tags-grid">
@@ -4122,7 +4206,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
           delete state.attachments[btn.dataset.removeAttach];
           saveState();
           render();
-          showToast("تم حذف المرفق من السحابة");
+          showToast("تم حذف المرفق من ملف الشواهد");
         });
       });
 
@@ -4183,14 +4267,15 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       card.innerHTML = `
         ${buildPrintHeaderHtml(title)}
         <div class="section-head">
-          <h2 class="section-title">${title} (${filtered.length}/${allItems.length})</h2>
+          <h2 class="section-title">${title}</h2>
+          <span class="tag">${filtered.length} من ${allItems.length} رقم</span>
           <div class="mini-actions">
             ${createPrintButtonHtml(title)}
             <button type="button" class="mini-btn excel-btn" data-attach-excel="${type}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15l3-3 3 3"/></svg>
-              <span>إرفاق ملف إكسل</span>
+              <span>استيراد إكسل</span>
             </button>
-            <button type="button" class="mini-btn" data-export="${type}" data-file="${fileName}">تصدير CSV</button>
+            <button type="button" class="mini-btn primary" data-export="${type}" data-file="${fileName}">تحميل ملف إكسل</button>
             <button type="button" class="mini-btn danger" data-clear="${type}">مسح</button>
           </div>
         </div>
@@ -4215,7 +4300,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
                       `
                       )
                       .join("")
-                  : `<tr><td colspan="${cols.length + 1}" class="empty-note">لا توجد أرقام مسجلة أو لا توجد نتائج مطابقة</td></tr>`
+                  : `<tr><td colspan="${cols.length + 1}" class="empty-note">لا أرقام مسجلة بعد</td></tr>`
               }
             </tbody>
           </table>
@@ -4295,6 +4380,52 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       { id: "q17", cat: "الأمن والسلامة", q: "ما حالة شهادة الأمن والسلامة وخطط الإخلاء والصيانة؟" },
       { id: "q18", cat: "التعلم الإلكتروني", q: "كيف يوظف التعلم الإلكتروني ومصادر التعلم في التدريس؟" }
     ];
+    const PRINCIPAL_ANSWERS = {
+      q1:"بُنيت من التقويم الذاتي وبيانات الأداء، بأهداف محددة ومؤشرات ومسؤوليات ومواعيد قابلة للقياس.",
+      q2:"بمتابعة دورية موثقة للمؤشرات والشواهد، واجتماعات مراجعة وتصحيح للانحرافات.",
+      q3:"قُيّمت النتائج مقابل المستهدفات، ثم عُدّلت البرامج والأولويات بناءً على الأدلة.",
+      q4:"حُللت حسب المهارات والفئات، ووُظفت في خطط علاجية وإثرائية ومتابعة أثرها.",
+      q5:"ببرامج تشخيص وعلاج وإثراء منتظمة، وقياس قبلي وبعدي لمهارات القراءة والحساب.",
+      q6:"بتغذية راجعة محددة وقابلة للتطبيق، ومتابعة تحسن أداء المتعلم بعدها.",
+      q7:"بتكليفات مكتوبة ولجان ومهام موزعة وفق الاختصاص، ومتابعة ومساءلة دورية.",
+      q8:"بحصر الاحتياج والتنسيق الرسمي، وإعادة توزيع داخلية مؤقتة دون إخلال بالتعلم.",
+      q9:"وفق أولويات الخطة والاحتياجات الموثقة، مع صرف منضبط ومتابعة للأثر والفواتير.",
+      q10:"من تقويم الأداء وتحليل الاحتياجات، ببرامج تطبيقية وقياس أثرها في الممارسة.",
+      q11:"بتوعية ومتابعة فردية وجدول زمني، وعرض النسب وخطط دعم غير الحاصلين عليها.",
+      q12:"بفريق ممثل وأدوات وشواهد متعددة، وتحليل النتائج وتحويلها إلى أولويات تحسين.",
+      q13:"اختيرت من فجوات التقويم الذاتي، وتتابع بمؤشرات ومسؤوليات ومواعيد وشواهد.",
+      q14:"ببرامج وقائية وتعزيزية ومشاركة الأسرة، وقياس أثرها في المناخ والسلوك.",
+      q15:"برصد يومي وتدخل مبكر وتواصل مع الأسرة، وتحليل الأنماط وخطط المعالجة.",
+      q16:"بقنوات تواصل ومجالس وشراكات موثقة، وقياس رضا الأسرة وأثر المشاركة.",
+      q17:"بشهادات وخطط إخلاء وتدريبات وصيانة دورية موثقة، ومعالجة فورية للملحوظات.",
+      q18:"بتوظيف مخطط للمنصات والمصادر الرقمية، ومتابعة الاستخدام وأثره في التعلم."
+    };
+    QUESTION_BANK.forEach(function (q) { q.role = "principal"; q.correct = PRINCIPAL_ANSWERS[q.id]; });
+    const COUNSELOR_QUESTION_BANK = [
+      {id:"c1",role:"counselor",cat:"القيم والهوية",q:"كيف تعزز المدرسة القيم والهوية والانتماء لدى الطلاب؟",correct:"ببرامج وأنشطة مخططة ومشاركة طلابية وأسرية، وقياس أثرها في السلوك والمناخ."},
+      {id:"c2",role:"counselor",cat:"الوقاية من التنمر",q:"ما إجراءات الوقاية من التنمر والتعامل مع حالاته؟",correct:"بتوعية ورصد آمن وتدخل فوري موثق، ودعم الأطراف ومتابعة عدم التكرار."},
+      {id:"c3",role:"counselor",cat:"السلوك والمواظبة",q:"كيف تتابع السلوك والغياب والتأخر وتعالج أسبابه؟",correct:"برصد يومي وتحليل أنماط وتدخل مبكر مع الأسرة، وخطط متابعة قابلة للقياس."},
+      {id:"c4",role:"counselor",cat:"الحالات الفردية",q:"كيف تدرس الحالات الفردية وتحافظ على سرية معلوماتها؟",correct:"بمقابلات وسجلات سرية وخطة دعم وإحالة عند الحاجة، ومتابعة موثقة للتقدم."},
+      {id:"c5",role:"counselor",cat:"إشراك الأسرة",q:"كيف تشرك الأسرة في دعم الطالب ومعالجة المشكلات؟",correct:"بتواصل منتظم واجتماعات وخطط مشتركة، وتوثيق الاتفاقات ومتابعة تنفيذها."},
+      {id:"c6",role:"counselor",cat:"التحصيل الدراسي",q:"ما دور التوجيه الطلابي في رفع التحصيل وعلاج التعثر؟",correct:"بتحديد المتعثرين وأسباب التعثر، وتنسيق خطط دعم ومتابعة أثرها مع المعلمين."},
+      {id:"c7",role:"counselor",cat:"التوجيه المهني",q:"كيف تقدم التوجيه المهني والجامعي للطلاب؟",correct:"ببرامج تعريف بالمسارات والمهن واكتشاف الميول، وربطها بخطط الطلاب وقدراتهم."},
+      {id:"c8",role:"counselor",cat:"المناخ المدرسي",q:"كيف تقيس رضا الطلاب والمناخ المدرسي وتوظف النتائج؟",correct:"باستبانات ومقابلات وتحليل نتائج، ثم إجراءات تحسين ومتابعة مؤشرات الرضا."},
+      {id:"c9",role:"counselor",cat:"ذوو الإعاقة وصعوبات التعلم",q:"كيف تدعم الطلاب ذوي الإعاقة وصعوبات التعلم؟",correct:"بحصر الاحتياجات وخطط فردية وتنسيق مع المعلمين والأسرة، ومتابعة التقدم."},
+      {id:"c10",role:"counselor",cat:"السلوك الإيجابي",q:"ما برامج تعزيز السلوك الإيجابي وتكريم المتميزين؟",correct:"بمعايير واضحة وتعزيز فوري وتكريم دوري، وقياس أثره في الانضباط والدافعية."},
+      {id:"c11",role:"counselor",cat:"الأزمات والطوارئ",q:"كيف تتعامل مع الأزمات النفسية أو السلوكية الطارئة؟",correct:"بتدخل فوري آمن وإبلاغ الجهات المختصة والأسرة وفق الإجراءات، ومتابعة لاحقة موثقة."},
+      {id:"c12",role:"counselor",cat:"نواتج التعلم",q:"كيف تربط خطط التوجيه بنواتج التعلم ومؤشرات المدرسة؟",correct:"بأهداف ومؤشرات مرتبطة بالتحصيل والانضباط والرضا، ومراجعة دورية للنتائج."}
+    ];
+    const ALL_QUESTIONS = QUESTION_BANK.concat(COUNSELOR_QUESTION_BANK);
+    function trainingOptions(q) {
+      const wrong = [
+        "الاكتفاء بوصف عام دون أرقام أو شواهد أو متابعة.",
+        "إرجاء المعالجة إلى ما بعد زيارة التقويم.",
+        "تحميل المسؤولية لجهة خارج المدرسة دون خطة داخلية."
+      ];
+      const opts = [q.correct].concat(wrong);
+      const shift = (q.id.charCodeAt(0) + Number(q.id.replace(/\D/g, "") || 0)) % 4;
+      return opts.slice(shift).concat(opts.slice(0, shift));
+    }
 
     function catalogItems() {
       const items = [];
@@ -4313,9 +4444,6 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       EVIDENCE_MATRIX_ITEMS.forEach(function (text, i) {
         const id = "ev_" + i;
         items.push({ id: id, text: text, section: "مصفوفة الشواهد", view: "evidence", attachable: true, done: state.checks[id] === "done" });
-      });
-      INTERVIEW_ITEMS.forEach(function (it) {
-        items.push({ id: it.id, text: it.topic, section: "المقابلات", view: "interview", attachable: false, done: state.interviewStatus[it.id] === "جاهز" });
       });
       DRIVE_FOLDERS.forEach(function (f) {
         items.push({ id: f.id, text: f.code + " — " + f.name, section: "هيكلة Drive", view: "drive", attachable: true, done: state.driveStatus[f.id] === "مكتمل" });
@@ -4423,7 +4551,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       const over = overdueTasks();
       const soon = soonTasks();
       const card = document.createElement("section");
-      card.className = "section-card";
+      card.className = "section-card dashboard-card";
       const evalDate = state.settings.evalDate || "";
       let countdown = "";
       if (evalDate) {
@@ -4442,7 +4570,8 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       card.innerHTML =
         buildPrintHeaderHtml("لوحة مؤشر الجاهزية") +
         '<div class="section-head"><h2 class="section-title">لوحة مؤشر الجاهزية</h2>' +
-        '<div class="mini-actions"><button type="button" class="mini-btn primary" id="btnPrintReport">تقرير جاهزية للطباعة / PDF</button></div></div>' +
+        '<div class="mini-actions"><button type="button" class="mini-btn primary" id="btnPrintReport">تقرير PDF</button></div></div>' +
+        '<div data-visit-countdown>' + visitCountdownHtml(true) + "</div>" +
         (over.length || soon.length
           ? '<div class="alert-banner">تنبيهات: ' + over.length + " مهمة متأخرة، و" + soon.length +
             ' مهمة تستحق خلال ٣ أيام. <button type="button" class="mini-btn" data-jump-view="tasks">عرض مهام الفريق</button></div>'
@@ -4459,12 +4588,11 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
         '<div class="dash-tile"><div class="dash-tile-label">بنود بلا شاهد مرفق</div><div class="dash-tile-val">' + st.missingEvidence.length + "</div></div>" +
         '<div class="dash-tile"><div class="dash-tile-label">مهام متأخرة</div><div class="dash-tile-val">' + over.length + "</div></div>" +
         "</div>" +
-        (countdown ? '<p class="dash-countdown">' + countdown + "</p>" : "") +
         (st.missing.length
           ? '<button type="button" class="digital-alert" id="btnMissingAlert" aria-label="عرض البنود الناقصة"><span class="digital-alert-count">' + st.missing.length + '</span><span><b>بنود ناقصة</b></span><span class="digital-alert-arrow">←</span></button>'
           : '<div class="digital-complete">اكتملت جميع البنود، لا نواقص متبقية.</div>') +
-        '<div class="sub-group-title"><span>الجاهزية لكل محور</span></div>' + sectionRows +
-        (state.settings.lastBackupAt ? "" : '<div class="alert-banner">لم تُصدَّر نسخة احتياطية بعد. يُنصح بتصدير نسخة وحفظها خارج الجهاز. <button type="button" class="mini-btn" data-jump-view="settings">الذهاب إلى الإعدادات</button></div>') +
+        '<div class="sub-group-title"><span>الجاهزية لكل محور</span></div><div class="dash-sections">' + sectionRows + "</div>" +
+        (state.settings.lastBackupAt ? "" : '<div class="alert-banner compact-alert">لم تُصدَّر نسخة احتياطية بعد. <button type="button" class="mini-btn" data-jump-view="settings">الإعدادات</button></div>') +
         '';
 
       card.querySelectorAll("[data-jump-view]").forEach(function (b) {
@@ -4482,11 +4610,21 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
 
     function buildSchoolSummaryCard() {
       const card = document.createElement("section");
-      card.className = "section-card";
-      card.innerHTML = '<div class="school-summary-line"><div><strong>' +
-        escapeAttr(state.school.name || "بيانات المدرسة") + '</strong> — مدير المدرسة: ' +
-        escapeAttr(state.school.principalName || "") + '</div>' +
-        '<button type="button" class="mini-btn" id="btnEditSchoolSummary">تعديل بيانات المدرسة</button></div>';
+      card.className = "section-card contact-register-head";
+      const total = state.lists.parents.length + state.lists.teachers.length + state.lists.students.length;
+      card.innerHTML = '<div class="section-head"><div><h2 class="section-title">سجل أرقام التواصل</h2>' +
+        '<p class="dash-note">أرقام أولياء الأمور والمعلمين والطلاب بصيغة دولية موحدة.</p></div>' +
+        '<span class="tag">' + total + ' رقم</span></div>' +
+        '<div class="mini-actions contact-register-actions">' +
+        '<button type="button" class="mini-btn primary" id="btnDownloadAllContacts">تحميل ملف إكسل</button>' +
+        '<button type="button" class="mini-btn" id="btnImportContacts">استيراد إكسل</button>' +
+        '<button type="button" class="mini-btn" id="btnEditSchoolSummary">بيانات المدرسة</button></div>';
+      card.querySelector("#btnDownloadAllContacts").addEventListener("click", function () {
+        downloadContactsExcel(["parents", "teachers", "students"], "سجل-أرقام-التواصل");
+      });
+      card.querySelector("#btnImportContacts").addEventListener("click", function () {
+        document.getElementById("fileSurveyExcel").click();
+      });
       card.querySelector("#btnEditSchoolSummary").addEventListener("click", function () { selectView("school"); });
       return card;
     }
@@ -4575,7 +4713,9 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
         '<select id="inpTemplateMode" class="field-input"><option value="off"' + (!state.settings.templateMode ? " selected" : "") + '>مغلق (ثانوية اسبطر)</option>' +
         '<option value="on"' + (state.settings.templateMode ? " selected" : "") + ">مفعّل (بيانات عامة)</option></select></div>" +
         "</div>" +
-        '<p class="dash-note">لاستخدامه قالباً لمدرسة أخرى: فعّل وضع القالب، ثم عدّل اسم المدرسة والمدير ورابط Drive من قسم «بيانات المدرسة». البيانات الحالية لا تُحذف.</p>' +
+        '<div class="field-box drive-url-field"><label class="field-label" for="inpSettingsDriveUrl">رابط ملف الشواهد السحابي</label>' +
+        '<input id="inpSettingsDriveUrl" class="field-input" type="url" dir="ltr" placeholder="https://drive.google.com/..." value="' + escapeAttr(state.school.driveUrl || "") + '" /></div>' +
+        '<p class="dash-note">لاستخدامه قالباً لمدرسة أخرى: فعّل وضع القالب، ثم عدّل اسم المدرسة والمدير من «بيانات المدرسة». البيانات الحالية لا تُحذف.</p>' +
         '<div class="mini-actions" style="margin:10px 0;flex-wrap:wrap">' +
         '<button type="button" class="mini-btn primary" id="btnSaveSettings">حفظ الإعدادات</button>' +
         '<button type="button" class="mini-btn" id="btnExportBackup">تصدير نسخة احتياطية JSON</button>' +
@@ -4596,6 +4736,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
         state.settings.actorName = card.querySelector("#inpActorName").value.trim();
         state.settings.evalDate = card.querySelector("#inpEvalDate").value;
         state.settings.templateMode = card.querySelector("#inpTemplateMode").value === "on";
+        state.school.driveUrl = card.querySelector("#inpSettingsDriveUrl").value.trim() || DEFAULT_CLOUD_DRIVE_URL;
         logChange("حفظ الإعدادات", state.settings.templateMode ? "وضع القالب مفعّل" : "");
         saveState(); render(); showToast("تم حفظ الإعدادات");
       });
@@ -4695,31 +4836,89 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
     }
 
     function buildQuestionBankCard() {
-      const card = document.createElement("section");
-      card.className = "section-card";
-      const answered = QUESTION_BANK.filter(function (q) {
+      if (!state.uiTabs) state.uiTabs = {};
+      const role = state.uiTabs.qRole === "counselor" ? "counselor" : "principal";
+      const questions = ALL_QUESTIONS.filter(function (q) { return q.role === role; });
+      const visible = questions.filter(function (q) {
+        const a = state.interviewAnswers[q.id] || {};
+        return matchesQuery(q.cat + " " + q.q + " " + (a.text || ""));
+      });
+      const answeredTraining = questions.filter(function (q) {
+        return state.trainingAnswers[q.id] !== undefined && state.trainingAnswers[q.id] !== "";
+      }).length;
+      const complete = answeredTraining === questions.length;
+      const score = questions.filter(function (q) {
+        return state.trainingAnswers[q.id] === q.correct;
+      }).length;
+      const written = questions.filter(function (q) {
         const a = state.interviewAnswers[q.id];
         return a && a.text && a.text.trim();
       }).length;
-      const cats = [];
-      QUESTION_BANK.forEach(function (q) { if (cats.indexOf(q.cat) < 0) cats.push(q.cat); });
-      let html = buildPrintHeaderHtml("بنك أسئلة مقابلة المدير") +
-        '<div class="section-head"><h2 class="section-title">بنك أسئلة مقابلة المدير</h2>' +
-        '<span class="tag">أُجيب: ' + answered + " / " + QUESTION_BANK.length + "</span></div>" +
-        '<p class="dash-note">اكتب إجابتك المختصرة مدعومة بالشواهد والأرقام، وقيّم جاهزيتك من ١ إلى ٥. يُحفظ تلقائياً عند مغادرة الحقل.</p>';
-      cats.forEach(function (cat) {
-        html += '<div class="sub-group-title"><span>' + escapeAttr(cat) + "</span></div>";
-        QUESTION_BANK.filter(function (q) { return q.cat === cat; }).forEach(function (q) {
-          const a = state.interviewAnswers[q.id] || { text: "", rating: "" };
-          if (!matchesQuery(q.cat + " " + q.q + " " + (a.text || ""))) return;
-          let opts = '<option value="">التقييم الذاتي</option>';
-          for (let r = 1; r <= 5; r++) opts += '<option value="' + r + '"' + (String(a.rating) === String(r) ? " selected" : "") + ">" + r + " / ٥</option>";
-          html += '<div class="qbank-item"><div class="qbank-q">' + escapeAttr(q.q) + "</div>" +
-            '<textarea class="field-input qbank-a" rows="3" placeholder="إجابتي والشواهد الداعمة..." data-q-answer="' + q.id + '">' + escapeAttr(a.text || "") + "</textarea>" +
-            '<select class="field-input qbank-r" data-q-rating="' + q.id + '">' + opts + "</select></div>";
+      const card = document.createElement("section");
+      card.className = "section-card qbank-card";
+      let html = buildPrintHeaderHtml("بنك أسئلة المقابلات") +
+        '<div class="section-head"><div><h2 class="section-title">بنك أسئلة المقابلات</h2>' +
+        '<p class="dash-note">تدريب اختيار من متعدد، مع مساحة إجابتك المكتوبة وتقييمك الذاتي محفوظة كما هي.</p></div>' +
+        '<span class="tag">التدريب: ' + answeredTraining + " / " + questions.length + "</span></div>" +
+        '<div class="view-tabs qbank-role-tabs" role="tablist">' +
+        '<button type="button" class="view-tab' + (role === "principal" ? " active" : "") + '" data-q-role="principal">مقابلة المدير</button>' +
+        '<button type="button" class="view-tab' + (role === "counselor" ? " active" : "") + '" data-q-role="counselor">مقابلة الموجه الطلابي</button></div>' +
+        '<div class="qbank-progress"><span style="width:' + Math.round(answeredTraining * 100 / questions.length) + '%"></span></div>';
+      let lastCat = "";
+      visible.forEach(function (q, idx) {
+        if (q.cat !== lastCat) { html += '<div class="sub-group-title"><span>' + escapeAttr(q.cat) + "</span></div>"; lastCat = q.cat; }
+        const a = state.interviewAnswers[q.id] || { text: "", rating: "" };
+        const selected = state.trainingAnswers[q.id] || "";
+        let opts = '<option value="">التقييم الذاتي</option>';
+        for (let r = 1; r <= 5; r++) opts += '<option value="' + r + '"' + (String(a.rating) === String(r) ? " selected" : "") + ">" + r + " / ٥</option>";
+        html += '<div class="qbank-item" data-q-item="' + q.id + '"><div class="qbank-q"><span class="qbank-num">' + (idx + 1) + "</span>" + escapeAttr(q.q) + "</div>" +
+          '<div class="qbank-options">' + trainingOptions(q).map(function (opt) {
+            const isSel = selected === opt;
+            const mark = complete && isSel ? (opt === q.correct ? " is-correct" : " is-wrong") :
+              complete && opt === q.correct ? " is-answer" : "";
+            const symbol = complete && isSel ? (opt === q.correct ? "✓ " : "✗ ") : "";
+            return '<button type="button" class="qbank-option' + (isSel ? " selected" : "") + mark + '" data-training-q="' + q.id + '" data-training-value="' + escapeAttr(opt) + '" aria-pressed="' + isSel + '">' + symbol + escapeAttr(opt) + "</button>";
+          }).join("") + "</div>" +
+          '<details class="qbank-written"><summary>إجابتي المكتوبة والشواهد — التقييم الذاتي</summary>' +
+          '<textarea class="field-input qbank-a" rows="2" placeholder="إجابتي والشواهد الداعمة..." data-q-answer="' + q.id + '">' + escapeAttr(a.text || "") + "</textarea>" +
+          '<select class="field-input qbank-r" data-q-rating="' + q.id + '">' + opts + "</select></details></div>";
+      });
+      if (!visible.length) html += '<div class="empty-note">لا أسئلة مطابقة للبحث</div>';
+      html += '<div class="qbank-result" id="qbankResult" aria-live="polite">';
+      if (complete) {
+        html += '<h3>نتيجة التدريب: ' + score + " / " + questions.length + " (" + Math.round(score * 100 / questions.length) + "٪)</h3>" +
+          '<div class="qbank-result-list">' + questions.map(function (q, i) {
+            const ok = state.trainingAnswers[q.id] === q.correct;
+            return '<div class="' + (ok ? "ok" : "bad") + '"><b>' + (ok ? "✓ صح" : "✗ خطأ") + "</b><span>" + (i + 1) + ". " + escapeAttr(q.q) + "</span>" +
+              (ok ? "" : "<small>الإجابة الأقوى: " + escapeAttr(q.correct) + "</small>") + "</div>";
+          }).join("") + "</div>";
+      } else {
+        html += '<h3>نتيجة التدريب</h3><p>أجب عن جميع الأسئلة لتظهر النتيجة وعلامات صح وخطأ تلقائياً. المتبقي: ' + (questions.length - answeredTraining) + " سؤالاً.</p>";
+      }
+      html += '<div class="mini-actions"><button type="button" class="mini-btn primary" id="btnRestartTraining">إعادة التدريب</button>' +
+        '<span class="tag">إجابات مكتوبة: ' + written + " / " + questions.length + "</span></div></div>";
+      card.innerHTML = html;
+      card.querySelectorAll("[data-q-role]").forEach(function (b) {
+        b.addEventListener("click", function () { state.uiTabs.qRole = b.dataset.qRole; render(); });
+      });
+      card.querySelectorAll("[data-training-q]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const vp = document.getElementById("contentViewport");
+          const top = vp ? vp.scrollTop : 0;
+          state.trainingAnswers[b.dataset.trainingQ] = b.dataset.trainingValue;
+          saveState(); render();
+          const nowComplete = questions.every(function (q) { return state.trainingAnswers[q.id]; });
+          if (nowComplete) {
+            const result = document.getElementById("qbankResult");
+            if (result) result.scrollIntoView({ block: "start" });
+            showToast("اكتمل التدريب وظهرت النتيجة أسفل الصفحة");
+          } else if (vp) vp.scrollTop = top;
         });
       });
-      card.innerHTML = html;
+      card.querySelector("#btnRestartTraining").addEventListener("click", function () {
+        questions.forEach(function (q) { delete state.trainingAnswers[q.id]; });
+        saveState(); render(); showToast("بدأ تدريب جديد");
+      });
       function saveAnswer(id, patch) {
         state.interviewAnswers[id] = Object.assign({}, state.interviewAnswers[id] || {}, patch);
         logChange("تحديث إجابة مقابلة", id);
@@ -4740,7 +4939,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       const results = catalogItems().filter(function (it) {
         return (it.section + " " + it.text).toLowerCase().indexOf(q) >= 0;
       });
-      const extra = QUESTION_BANK.filter(function (x) {
+      const extra = ALL_QUESTIONS.filter(function (x) {
         return (x.cat + " " + x.q).toLowerCase().indexOf(q) >= 0;
       });
       const card = document.createElement("section");
@@ -4775,7 +4974,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
           checks: state.checks, driveStatus: state.driveStatus, interviewStatus: state.interviewStatus,
           attachments: state.attachments, schoolAttach: state.schoolAttach, teamMembers: state.teamMembers,
           school: state.school, lists: state.lists, pdfMeta: state.pdfMeta,
-          tasks: state.tasks, interviewAnswers: state.interviewAnswers,
+          tasks: state.tasks, interviewAnswers: state.interviewAnswers, trainingAnswers: state.trainingAnswers,
           changelog: state.changelog, visitPlan: state.visitPlan, settings: state.settings
         }
       };
@@ -4817,6 +5016,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
           state.pdfMeta = d.pdfMeta || null;
           state.tasks = d.tasks && typeof d.tasks === "object" ? d.tasks : {};
           state.interviewAnswers = d.interviewAnswers && typeof d.interviewAnswers === "object" ? d.interviewAnswers : {};
+          state.trainingAnswers = d.trainingAnswers && typeof d.trainingAnswers === "object" ? d.trainingAnswers : {};
           state.changelog = Array.isArray(d.changelog) ? d.changelog : [];
           state.visitPlan = d.visitPlan && typeof d.visitPlan === "object" ? d.visitPlan : null;
           state.settings = Object.assign({ actorName: "", evalDate: "", templateMode: false }, d.settings || {});
@@ -4891,12 +5091,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       } else if (state.view === "tasks") {
         viewport.appendChild(buildTasksCard());
       } else if (state.view === "interviews" || state.view === "qbank" || state.view === "interview") {
-        if (!state.uiTabs) state.uiTabs = {};
-        const tab = state.uiTabs.interviews || (state.view === "qbank" ? "qbank" : "axes");
-        viewport.appendChild(buildTabsCard(
-          [{ id: "axes", label: "محاور المقابلة" }, { id: "qbank", label: "بنك الأسئلة" }],
-          tab, function (id) { state.uiTabs.interviews = id; }));
-        viewport.appendChild(tab === "qbank" ? buildQuestionBankCard() : buildInterviewCard());
+        viewport.appendChild(buildQuestionBankCard());
       } else if (state.view === "files" || state.view === "drive" || state.view === "cloud") {
         if (!state.uiTabs) state.uiTabs = {};
         const ftab = state.uiTabs.files || (state.view === "cloud" ? "cloud" : "drive");
@@ -4917,13 +5112,12 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
         viewport.appendChild(buildWelcomeWithGreetingCard());
         viewport.appendChild(buildRecordsDomainsCard());
         viewport.appendChild(buildEvidenceMatrixCard());
-        viewport.appendChild(buildInterviewCard());
         viewport.appendChild(buildScheduleCard());
         viewport.appendChild(buildDriveStructureCard());
         viewport.appendChild(buildInfoCloudCard());
-        viewport.appendChild(buildDirectoryCard("parents", "أرقام أولياء الأمور (966)", "اولياء_امور_966"));
-        viewport.appendChild(buildDirectoryCard("teachers", "أرقام المعلمين (966)", "معلمون_966"));
-        viewport.appendChild(buildDirectoryCard("students", "أرقام الطلاب (966)", "طلاب_966"));
+        viewport.appendChild(buildDirectoryCard("parents", "أرقام أولياء الأمور", "أرقام-أولياء-الأمور"));
+        viewport.appendChild(buildDirectoryCard("teachers", "أرقام المعلمين", "أرقام-المعلمين"));
+        viewport.appendChild(buildDirectoryCard("students", "أرقام الطلاب", "أرقام-الطلاب"));
       } else if (state.view === "welcome") {
         viewport.appendChild(buildWelcomeWithGreetingCard());
       } else if (state.view === "schedule") {
@@ -4936,9 +5130,9 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
         viewport.appendChild(buildEvidenceMatrixCard());
       } else if (state.view === "directories") {
         viewport.appendChild(buildSchoolSummaryCard());
-        viewport.appendChild(buildDirectoryCard("parents", "أرقام أولياء الأمور (966)", "اولياء_امور_966"));
-        viewport.appendChild(buildDirectoryCard("teachers", "أرقام المعلمين (966)", "معلمون_966"));
-        viewport.appendChild(buildDirectoryCard("students", "أرقام الطلاب (966)", "طلاب_966"));
+        viewport.appendChild(buildDirectoryCard("parents", "أرقام أولياء الأمور", "أرقام-أولياء-الأمور"));
+        viewport.appendChild(buildDirectoryCard("teachers", "أرقام المعلمين", "أرقام-المعلمين"));
+        viewport.appendChild(buildDirectoryCard("students", "أرقام الطلاب", "أرقام-الطلاب"));
       } else if (state.view === "closing") {
         viewport.appendChild(buildClosingCard());
       } else if (SECTIONS_DATA[state.view]) {
@@ -4948,6 +5142,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       if (state.view === "all" && viewport.children.length > 0) {
         viewport.appendChild(buildClosingCard());
       }
+      if (state.view === "dashboard") return;
       const credit = document.createElement("footer");
       credit.className = "app-credit-footer";
       credit.innerHTML = "<b>مدير المدرسة خلف فريح العنزي</b><span>اهداء التصميم والاعداد مدير متوسطة اسبطر عياش الاسمر العنزي</span>";
@@ -4976,8 +5171,8 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
     }
     function selectView(viewName, fromBack) {
       if (!state.uiTabs) state.uiTabs = {};
-      if (viewName === "qbank") { state.uiTabs.interviews = "qbank"; viewName = "interviews"; }
-      if (viewName === "interview") { state.uiTabs.interviews = "axes"; viewName = "interviews"; }
+      if (viewName === "qbank") { viewName = "interviews"; }
+      if (viewName === "interview") { viewName = "interviews"; }
       if (viewName === "drive") { state.uiTabs.files = "drive"; viewName = "files"; }
       if (viewName === "cloud") { state.uiTabs.files = "cloud"; viewName = "files"; }
       if (!fromBack && state.view && state.view !== viewName) {
@@ -5068,14 +5263,6 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
     });
 
     const surveyInput = document.getElementById("fileSurveyExcel");
-    document.getElementById("drawerBtnSurveyExcel").addEventListener("click", () => {
-      closeDrawer();
-      surveyInput.click();
-    });
-    document.getElementById("coverBtnExcel")?.addEventListener("click", () => {
-      document.getElementById("coverScreen").classList.add("hidden");
-      surveyInput.click();
-    });
     surveyInput.addEventListener("change", (e) => {
       if (e.target.files && e.target.files[0]) {
         handleSurveyExcel(e.target.files[0]);
@@ -5114,6 +5301,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
 
     updateCoverDateTime();
     loadSavedState();
+    setInterval(updateVisitCountdowns, 30000);
     updateCoverStats();
     state.view = "dashboard";
     incrementAndSyncVisitors();
