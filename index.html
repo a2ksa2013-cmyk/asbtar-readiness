@@ -1645,6 +1645,18 @@ th{font-weight:800}
   body{color:#111!important}
 }
 </style>
+
+<style id="bag-styles">
+.bag-filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.bag-filter{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #cbb99a;background:#fff;color:#4a0c16;font-weight:700;cursor:pointer}
+.bag-filter.active{background:#6d1220;color:#fff;border-color:#6d1220}
+.bag-search{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid #cbb99a;border-radius:10px;font:inherit;margin:6px 0}
+.bag-group{border:1px solid #e3cf9f;border-radius:12px;padding:10px;margin:12px 0}
+.bag-group summary{cursor:pointer;font-weight:800;color:#4a0c16;min-height:44px;display:flex;align-items:center}
+.bag-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #f0e6d2;padding:10px 2px}
+.bag-row-text{flex:1 1 240px;line-height:1.7}
+@media print{.bag-filter-bar,.bag-search{display:none!important}.bag-group{border:0}}
+</style>
 </head>
 <body>
   <div id="coverScreen" class="cover-screen" role="dialog" aria-label="غلاف ملف التهيئة التفاعلي">
@@ -1703,6 +1715,7 @@ th{font-weight:800}
 <button type="button" class="drawer-item" data-view="dashboard"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>لوحة مؤشر الجاهزية</span></span></button>
 <button type="button" class="drawer-item" data-view="tasks"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>مهام الفريق</span></span></button>
 <div class="drawer-group-label">ملف التقويم</div>
+<button type="button" class="drawer-item" data-view="bag"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>حقيبة ملفات التقويم</span></span><span class="drawer-badge" id="drawerBagCount">0/78</span></button>
 <button type="button" class="drawer-item" data-view="requirements"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>متطلبات الفريق والوثائق</span></span></button>
 <button type="button" class="drawer-item" data-view="welcome"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3v-10.5z"/></svg><span>الترحيب والخطوات</span></span></button>
 <button type="button" class="drawer-item" data-view="records"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3V7z"/></svg><span>السجلات الأساسية</span></span></button>
@@ -3782,6 +3795,74 @@ th{font-weight:800}
       return card;
     }
 
+
+    function buildBagCard() {
+      if (!state.uiTabs) state.uiTabs = {};
+      const filter = state.uiTabs.bagFilter || "all";
+      const query = (state.uiTabs.bagQuery || "").trim();
+      const groups = [];
+      groups.push({ title: "الوثائق الأساسية", items: REQUIRED_DOCUMENTS.map(function (text, i) { return { id: "doc_" + i, text: text, source: "وثيقة" }; }) });
+      RECORDS_DOMAINS.forEach(function (dom, d) {
+        groups.push({ title: dom.title, items: dom.items.map(function (text, i) { return { id: "rec_" + d + "_" + i, text: text, source: "سجل" }; }) });
+      });
+      let total = 0, attached = 0;
+      groups.forEach(function (g) { g.items.forEach(function (it) { total++; if (state.attachments[it.id]) attached++; }); });
+      const pct = total ? Math.round(attached * 100 / total) : 0;
+      const card = document.createElement("section");
+      card.className = "section-card";
+      let html = buildPrintHeaderHtml("حقيبة ملفات التقويم") +
+        '<div class="section-head"><h2 class="section-title">حقيبة ملفات التقويم</h2>' +
+        '<span class="tag">' + attached + " / " + total + " ملفاً مرفقاً (" + pct + "٪)</span></div>" +
+        '<p class="dash-note">كل الملفات المطلوبة في مكان واحد. الإرفاق هنا ينعكس مباشرة في السجلات والمصفوفة ولوحة الجاهزية.</p>' +
+        '<div class="dash-bar"><div class="dash-fill" style="width:' + pct + '%"></div></div>' +
+        '<input type="search" class="bag-search" id="bagSearch" placeholder="ابحث عن ملف..." value="' + escapeAttr(query) + '" aria-label="بحث في حقيبة الملفات" />' +
+        '<div class="bag-filter-bar">' +
+        [["all", "الكل"], ["missing", "بلا شاهد"], ["attached", "مرفق"]].map(function (f) {
+          return '<button type="button" class="bag-filter' + (filter === f[0] ? " active" : "") + '" data-bag-filter="' + f[0] + '">' + f[1] + "</button>";
+        }).join("") + "</div>";
+      let shown = 0;
+      groups.forEach(function (g) {
+        const items = g.items.filter(function (it) {
+          const has = !!state.attachments[it.id];
+          if (filter === "missing" && has) return false;
+          if (filter === "attached" && !has) return false;
+          if (query && it.text.indexOf(query) === -1) return false;
+          return true;
+        });
+        if (!items.length) return;
+        shown += items.length;
+        const gAttached = g.items.filter(function (it) { return !!state.attachments[it.id]; }).length;
+        html += '<details class="bag-group" open><summary>' + escapeAttr(g.title) + " (" + gAttached + "/" + g.items.length + ")</summary>";
+        items.forEach(function (it) {
+          html += '<div class="bag-row"><div class="bag-row-text"><span class="tag">' + it.source + "</span> " +
+            escapeAttr(it.text) + "</div>" + renderTriStateHtml(it.id) + renderAttachButtonHtml(it.id) + "</div>";
+        });
+        html += "</details>";
+      });
+      if (!shown) html += '<div class="empty-note">لا ملفات مطابقة للفلتر أو البحث الحالي.</div>';
+      card.innerHTML = html;
+      card.querySelectorAll("[data-bag-filter]").forEach(function (b) {
+        b.addEventListener("click", function () { state.uiTabs.bagFilter = b.dataset.bagFilter; render(); });
+      });
+      const search = card.querySelector("#bagSearch");
+      search.addEventListener("input", function () {
+        state.uiTabs.bagQuery = search.value;
+        const pos = search.selectionStart;
+        render();
+        const again = document.getElementById("bagSearch");
+        if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {} }
+      });
+      card.querySelectorAll("[data-attach-id]").forEach(function (btn) {
+        btn.addEventListener("click", function () { triggerAttachFor(btn.dataset.attachId); });
+      });
+      card.querySelectorAll("[data-check-id]").forEach(function (btn) {
+        btn.addEventListener("click", function () { setCheckStatus(btn.dataset.checkId, btn.dataset.val); });
+      });
+      const badge = document.getElementById("drawerBagCount");
+      if (badge) badge.textContent = attached + "/" + total;
+      return card;
+    }
+
     function buildSettingsCard() {
       const card = document.createElement("section");
       card.className = "section-card";
@@ -4140,6 +4221,8 @@ th{font-weight:800}
         viewport.appendChild(buildDirectoryCard("students", "أرقام الطلاب (966)", "طلاب_966"));
       } else if (state.view === "welcome") {
         viewport.appendChild(buildWelcomeWithGreetingCard());
+      } else if (state.view === "bag") {
+        viewport.appendChild(buildBagCard());
       } else if (state.view === "records") {
         viewport.appendChild(buildRecordsDomainsCard());
       } else if (state.view === "evidence") {
