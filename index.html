@@ -1335,6 +1335,40 @@ body{padding-bottom:84px;-webkit-text-size-adjust:100%}
 img,svg,video{max-width:100%}
 @media (max-width:640px){.attach-icon-btn{max-width:100%;font-size:11px}}
 </style>
+<style id="dashboard-styles">
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.dash-tile{border:1px solid #d8dee6;border-radius:12px;padding:12px;background:#fbfcfe;text-align:center}
+.dash-tile.big{grid-column:span 2}
+.dash-tile-label{font-size:12px;color:#52606e;font-weight:700}
+.dash-tile-val{font-size:30px;font-weight:800;color:#173a2e;line-height:1.3}
+.dash-bar{height:12px;background:#e5eaf0;border-radius:99px;overflow:hidden;margin:6px 0}
+.dash-fill{height:100%;background:#1d8a5f;border-radius:99px}
+.dash-row{display:flex;align-items:center;gap:10px;margin:7px 0}
+.dash-sec{flex:0 0 38%;text-align:right;background:none;border:0;font:inherit;font-weight:700;color:#173a2e;cursor:pointer;padding:4px}
+.dash-row .dash-bar{flex:1}
+.dash-num{flex:0 0 auto;font-weight:700}
+.dash-list{margin:6px 0 14px;padding-right:20px;line-height:1.9}
+.dash-list.small{font-size:13px;color:#3d4a57}
+.dash-link{background:none;border:0;font:inherit;color:#14532d;text-align:right;cursor:pointer;padding:2px}
+.dash-link:hover{text-decoration:underline}
+.dash-note{font-size:13px;color:#52606e;line-height:1.8}
+.dash-countdown{font-weight:800;color:#8a5a00}
+.alert-banner{background:#fff4e0;border:1px solid #e0a800;color:#6b4a00;border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:700}
+.task-row{display:flex;gap:8px;align-items:center;border:1px solid #d8dee6;border-radius:10px;padding:9px;margin:8px 0;flex-wrap:wrap;background:#fff}
+.task-row.task-overdue{border-color:#c62828;background:#fdf0f0}
+.task-row.task-soon{border-color:#e0a800;background:#fffaf0}
+.task-main{flex:1 1 260px;min-width:220px}
+.task-sec{font-size:12px;color:#52606e;font-weight:700}
+.task-due{font-size:12px;font-weight:800;color:#8a5a00}
+.task-overdue .task-due{color:#c62828}
+.task-owner{flex:0 1 170px}.task-date{flex:0 1 160px}
+.qbank-item{border:1px solid #d8dee6;border-radius:10px;padding:10px;margin:8px 0;background:#fff}
+.qbank-q{font-weight:800;margin-bottom:7px}
+.qbank-a{width:100%;margin-bottom:7px}
+.qbank-r{max-width:190px}
+.search-highlight{outline:3px solid #e0a800!important;background:#fff8e1!important}
+@media (max-width:640px){.dash-tile.big{grid-column:span 1}.dash-sec{flex-basis:44%}.task-owner,.task-date{flex:1 1 140px}}
+</style>
 </head>
 <body>
   <div id="coverScreen" class="cover-screen" role="dialog" aria-label="غلاف ملف التهيئة التفاعلي">
@@ -1414,6 +1448,27 @@ img,svg,video{max-width:100%}
         <span class="drawer-item-left">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span>متطلبات الفريق والوثائق</span>
+        </span>
+      </button>
+
+      <button type="button" class="drawer-item" data-view="dashboard">
+        <span class="drawer-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>📊 لوحة مؤشر الجاهزية</span>
+        </span>
+      </button>
+
+      <button type="button" class="drawer-item" data-view="tasks">
+        <span class="drawer-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          <span>👥 مهام الفريق</span>
+        </span>
+      </button>
+
+      <button type="button" class="drawer-item" data-view="qbank">
+        <span class="drawer-item-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r="0.5"/></svg>
+          <span>🎤 بنك أسئلة المقابلة</span>
         </span>
       </button>
 
@@ -1544,10 +1599,10 @@ img,svg,video{max-width:100%}
 
     <footer class="fixed-footer-note" aria-label="الهامش">
       <div class="note-lines">
-        <div class="note-line">مدير المدرسة خلف فريح العنزي</div>
+        <div class="note-line" id="footerPrincipalLine">مدير المدرسة خلف فريح العنزي</div>
         <div class="note-line">اهداء التصميم والاعداد مدير متوسطة اسبطر عياش الاسمر العنزي</div>
       </div>
-      <span class="note-badge">ثانوية اسبطر</span>
+      <span class="note-badge" id="footerSchoolBadge">ثانوية اسبطر</span>
     </footer>
   </div>
 
@@ -1782,6 +1837,10 @@ img,svg,video{max-width:100%}
         students: []
       },
       pdfMeta: null,
+      tasks: {},
+      interviewAnswers: {},
+      changelog: [],
+      settings: { actorName: "", evalDate: "", templateMode: false },
       pdfUrl: null,
       pendingAttachTarget: null
     };
@@ -1913,6 +1972,14 @@ img,svg,video{max-width:100%}
           state.lists.teachers = Array.isArray(parsed.lists?.teachers) ? parsed.lists.teachers : [];
           state.lists.students = Array.isArray(parsed.lists?.students) ? parsed.lists.students : [];
           state.pdfMeta = parsed.pdfMeta || null;
+          state.tasks = parsed.tasks && typeof parsed.tasks === "object" ? parsed.tasks : {};
+          state.interviewAnswers =
+            parsed.interviewAnswers && typeof parsed.interviewAnswers === "object" ? parsed.interviewAnswers : {};
+          state.changelog = Array.isArray(parsed.changelog) ? parsed.changelog : [];
+          state.settings = Object.assign(
+            { actorName: "", evalDate: "", templateMode: false },
+            parsed.settings && typeof parsed.settings === "object" ? parsed.settings : {}
+          );
         }
       } catch (e) {}
       syncHeaderTitle();
@@ -1932,7 +1999,11 @@ img,svg,video{max-width:100%}
             teamMembers: state.teamMembers,
             school: state.school,
             lists: state.lists,
-            pdfMeta: state.pdfMeta
+            pdfMeta: state.pdfMeta,
+            tasks: state.tasks,
+            interviewAnswers: state.interviewAnswers,
+            changelog: state.changelog,
+            settings: state.settings
           })
         );
       } catch (e) {}
@@ -1948,6 +2019,10 @@ img,svg,video{max-width:100%}
       if (headerPrincipal) headerPrincipal.textContent = `مدير المدرسة: ${principalName}`;
       const coverTitle = document.getElementById("coverSchoolTitle");
       if (coverTitle) coverTitle.textContent = schoolTitle;
+      const footerLine = document.getElementById("footerPrincipalLine");
+      if (footerLine) footerLine.textContent = "مدير المدرسة " + principalName;
+      const footerBadge = document.getElementById("footerSchoolBadge");
+      if (footerBadge) footerBadge.textContent = schoolTitle;
       const coverPrincipal = document.getElementById("coverPrincipalName");
       if (coverPrincipal) {
         coverPrincipal.innerHTML = `<span class="cover-principal-role">مدير المدرسة</span>${escapeAttr(principalName)}`;
@@ -2245,8 +2320,10 @@ img,svg,video{max-width:100%}
     function setCheckStatus(id, status) {
       if (state.checks[id] === status) {
         delete state.checks[id];
+        logChange("إلغاء حالة بند", id);
       } else {
         state.checks[id] = status;
+        logChange(status === "done" ? "إنجاز بند" : "تعليم بند لم يتم", id);
       }
       saveState();
       render();
@@ -3179,12 +3256,466 @@ img,svg,video{max-width:100%}
       return card;
     }
 
+
+    /* ===== تطوير شامل: لوحة جاهزية، مهام، شواهد ناقصة، بنك أسئلة، نسخ احتياطي ===== */
+    const QUESTION_BANK = [
+      { id: "q1", cat: "الخطة التشغيلية", q: "كيف بُنيت الخطة التشغيلية، وما أبرز أهدافها القابلة للقياس؟" },
+      { id: "q2", cat: "الخطة التشغيلية", q: "كيف تتابع تنفيذ البرامج والأنشطة وفق الخطة الزمنية، وما شواهد المتابعة؟" },
+      { id: "q3", cat: "الخطة التشغيلية", q: "ما نتائج تقويم الخطة، وكيف طُوّرت بناءً عليها؟" },
+      { id: "q4", cat: "نواتج التعلم", q: "ما أبرز نتائج نافس والاختبارات الوطنية، وكيف حُللت ووُظفت؟" },
+      { id: "q5", cat: "نواتج التعلم", q: "ما خطط المدرسة لرفع المهارات القرائية والعددية الأساسية؟" },
+      { id: "q6", cat: "نواتج التعلم", q: "كيف تُقدَّم التغذية الراجعة للمتعلمين، وما أثرها؟" },
+      { id: "q7", cat: "القيادة والحوكمة", q: "كيف توزع الأدوار والمسؤوليات على منسوبي المدرسة واللجان؟" },
+      { id: "q8", cat: "القيادة والحوكمة", q: "كيف تستقطب الكوادر وتعالج العجز أو عدم توافق التخصص؟" },
+      { id: "q9", cat: "القيادة والحوكمة", q: "كيف تُدار الميزانية وتوزع الموارد وفق الأولويات؟" },
+      { id: "q10", cat: "التطوير المهني", q: "كيف بُنيت خطة التطوير المهني وفق تقويم الأداء والاحتياجات؟" },
+      { id: "q11", cat: "التطوير المهني", q: "ما برامج التوعية بالرخص المهنية ونسب الحاصلين عليها؟" },
+      { id: "q12", cat: "التقويم والتحسين", q: "كيف يطبق التقويم الذاتي، ومن يشارك فيه؟" },
+      { id: "q13", cat: "التقويم والتحسين", q: "ما أولويات خطة التحسين، وكيف تتابع تنفيذها؟" },
+      { id: "q14", cat: "المناخ والسلوك", q: "ما برامج تعزيز القيم والهوية والسلوك الإيجابي والحد من التنمر؟" },
+      { id: "q15", cat: "المناخ والسلوك", q: "كيف تتابع قواعد السلوك والمواظبة والغياب والتأخر؟" },
+      { id: "q16", cat: "الشراكة المجتمعية", q: "ما قنوات التواصل مع الأسرة ومؤسسات المجتمع، وما أثرها؟" },
+      { id: "q17", cat: "الأمن والسلامة", q: "ما حالة شهادة الأمن والسلامة وخطط الإخلاء والصيانة؟" },
+      { id: "q18", cat: "التعلم الإلكتروني", q: "كيف يوظف التعلم الإلكتروني ومصادر التعلم في التدريس؟" }
+    ];
+
+    function catalogItems() {
+      const items = [];
+      TEAM_REQUIREMENTS.forEach(function (text, i) {
+        items.push({ id: "req_" + i, text: text, section: "متطلبات الفريق", view: "requirements", attachable: false, done: state.checks["req_" + i] === "done" });
+      });
+      REQUIRED_DOCUMENTS.forEach(function (text, i) {
+        items.push({ id: "doc_" + i, text: text, section: "الوثائق المطلوبة", view: "requirements", attachable: true, done: state.checks["doc_" + i] === "done" });
+      });
+      RECORDS_DOMAINS.forEach(function (dom, d) {
+        dom.items.forEach(function (text, i) {
+          const id = "rec_" + d + "_" + i;
+          items.push({ id: id, text: text, section: dom.title.replace("🔻 ", ""), view: "records", attachable: true, done: state.checks[id] === "done" });
+        });
+      });
+      EVIDENCE_MATRIX_ITEMS.forEach(function (text, i) {
+        const id = "ev_" + i;
+        items.push({ id: id, text: text, section: "مصفوفة الشواهد", view: "evidence", attachable: true, done: state.checks[id] === "done" });
+      });
+      INTERVIEW_ITEMS.forEach(function (it) {
+        items.push({ id: it.id, text: it.topic, section: "المقابلات", view: "interview", attachable: false, done: state.interviewStatus[it.id] === "جاهز" });
+      });
+      DRIVE_FOLDERS.forEach(function (f) {
+        items.push({ id: f.id, text: f.code + " — " + f.name, section: "هيكلة Drive", view: "drive", attachable: true, done: state.driveStatus[f.id] === "مكتمل" });
+      });
+      CLOUD_TAGS.forEach(function (t) {
+        items.push({ id: t.id, text: t.name, section: "سحابة المعلومات", view: "cloud", attachable: true, done: Boolean(state.attachments[t.id]) });
+      });
+      items.forEach(function (it) { it.hasAttach = Boolean(state.attachments[it.id]); });
+      return items;
+    }
+
+    function readinessStats() {
+      const items = catalogItems();
+      const bySection = {};
+      items.forEach(function (it) {
+        if (!bySection[it.section]) bySection[it.section] = { total: 0, done: 0, view: it.view };
+        bySection[it.section].total++;
+        if (it.done) bySection[it.section].done++;
+      });
+      const done = items.filter(function (i) { return i.done; }).length;
+      return {
+        items: items, total: items.length, done: done,
+        missing: items.filter(function (i) { return !i.done; }),
+        missingEvidence: items.filter(function (i) { return i.attachable && !i.hasAttach; }),
+        pct: items.length ? Math.round((done / items.length) * 100) : 0,
+        bySection: bySection
+      };
+    }
+
+    function taskDueInfo(id) {
+      const t = state.tasks[id] || {};
+      if (!t.due) return { cls: "", label: "بلا موعد" };
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const due = new Date(t.due + "T00:00:00");
+      if (isNaN(due.getTime())) return { cls: "", label: t.due };
+      const days = Math.round((due - today) / 86400000);
+      if (days < 0) return { cls: "task-overdue", label: "متأخر " + Math.abs(days) + " يوم", days: days };
+      if (days === 0) return { cls: "task-soon", label: "يستحق اليوم", days: days };
+      if (days <= 3) return { cls: "task-soon", label: "يستحق خلال " + days + " يوم", days: days };
+      return { cls: "", label: "يستحق بعد " + days + " يوم", days: days };
+    }
+
+    function overdueTasks() {
+      return catalogItems().filter(function (it) {
+        if (it.done) return false;
+        const info = taskDueInfo(it.id);
+        return typeof info.days === "number" && info.days < 0;
+      });
+    }
+    function soonTasks() {
+      return catalogItems().filter(function (it) {
+        if (it.done) return false;
+        const info = taskDueInfo(it.id);
+        return typeof info.days === "number" && info.days >= 0 && info.days <= 3;
+      });
+    }
+
+    function logChange(action, detail) {
+      const actor = (state.settings && state.settings.actorName) || state.school.principalName || "المستخدم";
+      state.changelog.unshift({ at: new Date().toISOString(), actor: actor, action: action, detail: detail || "" });
+      if (state.changelog.length > 200) state.changelog.length = 200;
+    }
+
+    function jumpToItem(view, text) {
+      selectView(view);
+      setTimeout(function () {
+        const vp = document.getElementById("contentViewport");
+        if (!vp) return;
+        const needle = String(text || "").slice(0, 40);
+        const els = vp.querySelectorAll(".req-row, tr, .cloud-tag-row");
+        for (let i = 0; i < els.length; i++) {
+          if (els[i].textContent.indexOf(needle) >= 0) {
+            els[i].classList.add("search-highlight");
+            els[i].scrollIntoView({ block: "center" });
+            break;
+          }
+        }
+      }, 60);
+    }
+
+    function buildDashboardCard() {
+      const st = readinessStats();
+      const over = overdueTasks();
+      const soon = soonTasks();
+      const card = document.createElement("section");
+      card.className = "section-card";
+      const evalDate = state.settings.evalDate || "";
+      let countdown = "";
+      if (evalDate) {
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const d = Math.round((new Date(evalDate + "T00:00:00") - today) / 86400000);
+        countdown = d >= 0 ? "متبقٍ على موعد التقييم: " + d + " يوم" : "موعد التقييم مضى منذ " + Math.abs(d) + " يوم";
+      }
+      const sectionRows = Object.keys(st.bySection).map(function (name) {
+        const s = st.bySection[name];
+        const p = s.total ? Math.round((s.done / s.total) * 100) : 0;
+        return '<div class="dash-row"><button type="button" class="dash-sec" data-jump-view="' + s.view + '">' + escapeAttr(name) + '</button>' +
+          '<div class="dash-bar"><div class="dash-fill" style="width:' + p + '%"></div></div>' +
+          '<span class="dash-num">' + s.done + "/" + s.total + " (" + p + "٪)</span></div>";
+      }).join("");
+      const missingList = st.missing.slice(0, 12).map(function (it) {
+        return '<li><button type="button" class="dash-link" data-jump-item="' + it.view + '" data-jump-text="' + escapeAttr(it.text) + '">' +
+          escapeAttr(it.section) + ": " + escapeAttr(it.text) + "</button></li>";
+      }).join("");
+      const evidenceList = st.missingEvidence.slice(0, 12).map(function (it) {
+        return '<li><button type="button" class="dash-link" data-jump-item="' + it.view + '" data-jump-text="' + escapeAttr(it.text) + '">' +
+          escapeAttr(it.section) + ": " + escapeAttr(it.text) + "</button></li>";
+      }).join("");
+      const logRows = state.changelog.slice(0, 15).map(function (r) {
+        return "<li>" + escapeAttr(new Date(r.at).toLocaleString("ar-SA")) + " — " + escapeAttr(r.actor) +
+          ": " + escapeAttr(r.action) + (r.detail ? " (" + escapeAttr(r.detail) + ")" : "") + "</li>";
+      }).join("");
+
+      card.innerHTML =
+        buildPrintHeaderHtml("لوحة مؤشر الجاهزية") +
+        '<div class="section-head"><h2 class="section-title">📊 لوحة مؤشر الجاهزية</h2>' +
+        '<div class="mini-actions"><button type="button" class="mini-btn primary" id="btnPrintReport">تقرير جاهزية للطباعة / PDF</button></div></div>' +
+        (over.length || soon.length
+          ? '<div class="alert-banner">⚠️ تنبيهات: ' + over.length + " مهمة متأخرة، و" + soon.length +
+            ' مهمة تستحق خلال ٣ أيام. <button type="button" class="mini-btn" data-jump-view="tasks">عرض مهام الفريق</button></div>'
+          : "") +
+        '<div class="dash-grid">' +
+        '<div class="dash-tile big"><div class="dash-tile-label">الجاهزية الشاملة</div><div class="dash-tile-val">' + st.pct + "٪</div>" +
+        '<div class="dash-bar"><div class="dash-fill" style="width:' + st.pct + '%"></div></div>' +
+        "<div>" + st.done + " منجز من " + st.total + " بنداً</div></div>" +
+        '<div class="dash-tile"><div class="dash-tile-label">بنود ناقصة</div><div class="dash-tile-val">' + st.missing.length + "</div></div>" +
+        '<div class="dash-tile"><div class="dash-tile-label">بنود بلا شاهد مرفق</div><div class="dash-tile-val">' + st.missingEvidence.length + "</div></div>" +
+        '<div class="dash-tile"><div class="dash-tile-label">مهام متأخرة</div><div class="dash-tile-val">' + over.length + "</div></div>" +
+        "</div>" +
+        (countdown ? '<p class="dash-countdown">🗓️ ' + countdown + "</p>" : "") +
+        '<div class="sub-group-title"><span>الجاهزية لكل محور</span></div>' + sectionRows +
+        '<div class="sub-group-title"><span>أبرز النواقص (أول ١٢)</span></div>' +
+        (missingList ? '<ul class="dash-list">' + missingList + "</ul>" : '<div class="empty-note">لا نواقص، أحسنتم 🎉</div>') +
+        '<div class="sub-group-title"><span>شواهد ناقصة — بنود بلا مرفق (أول ١٢ من ' + st.missingEvidence.length + ')</span></div>' +
+        (evidenceList ? '<ul class="dash-list">' + evidenceList + "</ul>" : '<div class="empty-note">كل البنود لها شواهد مرفقة 🎉</div>') +
+        '<div class="sub-group-title"><span>النسخة الاحتياطية والإعدادات</span></div>' +
+        '<div class="team-names-grid">' +
+        '<div class="field-box"><label class="field-label" for="inpActorName">اسمك (يظهر في سجل التغييرات)</label>' +
+        '<input id="inpActorName" class="field-input" type="text" placeholder="مثال: وكيل الشؤون التعليمية" value="' + escapeAttr(state.settings.actorName || "") + '" /></div>' +
+        '<div class="field-box"><label class="field-label" for="inpEvalDate">موعد زيارة التقييم</label>' +
+        '<input id="inpEvalDate" class="field-input" type="date" value="' + escapeAttr(evalDate) + '" /></div>' +
+        '<div class="field-box"><label class="field-label" for="inpTemplateMode">وضع القالب العام لأي مدرسة</label>' +
+        '<select id="inpTemplateMode" class="field-input"><option value="off"' + (!state.settings.templateMode ? " selected" : "") + '>مغلق (ثانوية اسبطر)</option>' +
+        '<option value="on"' + (state.settings.templateMode ? " selected" : "") + ">مفعّل (بيانات عامة)</option></select></div>" +
+        "</div>" +
+        '<p class="dash-note">لاستخدامه قالباً لمدرسة أخرى: فعّل وضع القالب، ثم عدّل اسم المدرسة والمدير ورابط Drive من بطاقة «بيانات المدرسة». البيانات الحالية لا تُحذف.</p>' +
+        '<div class="mini-actions" style="margin:10px 0;flex-wrap:wrap">' +
+        '<button type="button" class="mini-btn primary" id="btnExportBackup">⬇ تصدير نسخة احتياطية JSON</button>' +
+        '<button type="button" class="mini-btn" id="btnImportBackup">⬆ استيراد نسخة احتياطية</button>' +
+        '<input type="file" id="fileBackup" accept=".json,application/json" hidden />' +
+        '<button type="button" class="mini-btn" id="btnSaveSettings">حفظ الإعدادات</button></div>' +
+        '<div class="sub-group-title"><span>سجل التغييرات (آخر ١٥)</span></div>' +
+        (logRows ? '<ul class="dash-list small">' + logRows + "</ul>" : '<div class="empty-note">لا تغييرات مسجلة بعد</div>');
+
+      card.querySelectorAll("[data-jump-view]").forEach(function (b) {
+        b.addEventListener("click", function () { selectView(b.dataset.jumpView); });
+      });
+      card.querySelectorAll("[data-jump-item]").forEach(function (b) {
+        b.addEventListener("click", function () { jumpToItem(b.dataset.jumpItem, b.dataset.jumpText); });
+      });
+      card.querySelector("#btnPrintReport").addEventListener("click", printReadinessReport);
+      card.querySelector("#btnExportBackup").addEventListener("click", exportBackup);
+      const fileInput = card.querySelector("#fileBackup");
+      card.querySelector("#btnImportBackup").addEventListener("click", function () { fileInput.click(); });
+      fileInput.addEventListener("change", function () {
+        if (fileInput.files && fileInput.files[0]) importBackup(fileInput.files[0]);
+        fileInput.value = "";
+      });
+      card.querySelector("#btnSaveSettings").addEventListener("click", function () {
+        state.settings.actorName = card.querySelector("#inpActorName").value.trim();
+        state.settings.evalDate = card.querySelector("#inpEvalDate").value;
+        state.settings.templateMode = card.querySelector("#inpTemplateMode").value === "on";
+        logChange("حفظ إعدادات لوحة الجاهزية", state.settings.templateMode ? "وضع القالب مفعّل" : "");
+        saveState(); render(); showToast("تم حفظ الإعدادات");
+      });
+      return card;
+    }
+
+    function buildTasksCard() {
+      const card = document.createElement("section");
+      card.className = "section-card";
+      const items = catalogItems().filter(function (it) { return !it.done || state.tasks[it.id]; });
+      const filtered = items.filter(function (it) {
+        const t = state.tasks[it.id] || {};
+        return matchesQuery(it.section + " " + it.text + " " + (t.owner || ""));
+      });
+      const over = overdueTasks().length, soon = soonTasks().length;
+      const rows = filtered.map(function (it) {
+        const t = state.tasks[it.id] || {};
+        const info = taskDueInfo(it.id);
+        return '<div class="task-row ' + info.cls + '">' +
+          '<div class="task-main"><div class="task-sec">' + escapeAttr(it.section) + (it.done ? " — منجز ✓" : "") + "</div>" +
+          '<button type="button" class="dash-link" data-jump-item="' + it.view + '" data-jump-text="' + escapeAttr(it.text) + '">' + escapeAttr(it.text) + "</button>" +
+          '<div class="task-due">' + info.label + "</div></div>" +
+          '<input class="field-input task-owner" type="text" placeholder="المسؤول" value="' + escapeAttr(t.owner || "") + '" data-task-owner="' + it.id + '" />' +
+          '<input class="field-input task-date" type="date" value="' + escapeAttr(t.due || "") + '" data-task-due="' + it.id + '" />' +
+          "</div>";
+      }).join("");
+      card.innerHTML =
+        buildPrintHeaderHtml("مهام الفريق") +
+        '<div class="section-head"><h2 class="section-title">👥 مهام الفريق — إسناد ومواعيد</h2>' +
+        '<span class="tag">متأخر: ' + over + " • قريب: " + soon + "</span></div>" +
+        '<p class="dash-note">كل بند غير منجز مهمة قابلة للإسناد. اكتب المسؤول والموعد النهائي وسيُحفظ تلقائياً. المتأخر بالأحمر والمستحق خلال ٣ أيام بالأصفر.</p>' +
+        (rows || '<div class="empty-note">لا مهام مطابقة</div>');
+      function saveTask(id, patch) {
+        state.tasks[id] = Object.assign({}, state.tasks[id] || {}, patch);
+        logChange("إسناد مهمة", id + " — " + (state.tasks[id].owner || "بلا مسؤول") + " — " + (state.tasks[id].due || "بلا موعد"));
+        saveState();
+      }
+      card.querySelectorAll("[data-task-owner]").forEach(function (inp) {
+        inp.addEventListener("change", function () { saveTask(inp.dataset.taskOwner, { owner: inp.value.trim() }); showToast("تم حفظ المسؤول"); });
+      });
+      card.querySelectorAll("[data-task-due]").forEach(function (inp) {
+        inp.addEventListener("change", function () { saveTask(inp.dataset.taskDue, { due: inp.value }); render(); });
+      });
+      card.querySelectorAll("[data-jump-item]").forEach(function (b) {
+        b.addEventListener("click", function () { jumpToItem(b.dataset.jumpItem, b.dataset.jumpText); });
+      });
+      return card;
+    }
+
+    function buildQuestionBankCard() {
+      const card = document.createElement("section");
+      card.className = "section-card";
+      const answered = QUESTION_BANK.filter(function (q) {
+        const a = state.interviewAnswers[q.id];
+        return a && a.text && a.text.trim();
+      }).length;
+      const cats = [];
+      QUESTION_BANK.forEach(function (q) { if (cats.indexOf(q.cat) < 0) cats.push(q.cat); });
+      let html = buildPrintHeaderHtml("بنك أسئلة مقابلة المدير") +
+        '<div class="section-head"><h2 class="section-title">🎤 بنك أسئلة مقابلة المدير</h2>' +
+        '<span class="tag">أُجيب: ' + answered + " / " + QUESTION_BANK.length + "</span></div>" +
+        '<p class="dash-note">اكتب إجابتك المختصرة مدعومة بالشواهد والأرقام، وقيّم جاهزيتك من ١ إلى ٥. يُحفظ تلقائياً عند مغادرة الحقل.</p>';
+      cats.forEach(function (cat) {
+        html += '<div class="sub-group-title"><span>' + escapeAttr(cat) + "</span></div>";
+        QUESTION_BANK.filter(function (q) { return q.cat === cat; }).forEach(function (q) {
+          const a = state.interviewAnswers[q.id] || { text: "", rating: "" };
+          if (!matchesQuery(q.cat + " " + q.q + " " + (a.text || ""))) return;
+          let opts = '<option value="">التقييم الذاتي</option>';
+          for (let r = 1; r <= 5; r++) opts += '<option value="' + r + '"' + (String(a.rating) === String(r) ? " selected" : "") + ">" + r + " / ٥</option>";
+          html += '<div class="qbank-item"><div class="qbank-q">' + escapeAttr(q.q) + "</div>" +
+            '<textarea class="field-input qbank-a" rows="3" placeholder="إجابتي والشواهد الداعمة..." data-q-answer="' + q.id + '">' + escapeAttr(a.text || "") + "</textarea>" +
+            '<select class="field-input qbank-r" data-q-rating="' + q.id + '">' + opts + "</select></div>";
+        });
+      });
+      card.innerHTML = html;
+      function saveAnswer(id, patch) {
+        state.interviewAnswers[id] = Object.assign({}, state.interviewAnswers[id] || {}, patch);
+        logChange("تحديث إجابة مقابلة", id);
+        saveState();
+      }
+      card.querySelectorAll("[data-q-answer]").forEach(function (ta) {
+        ta.addEventListener("change", function () { saveAnswer(ta.dataset.qAnswer, { text: ta.value }); showToast("تم حفظ الإجابة"); });
+      });
+      card.querySelectorAll("[data-q-rating]").forEach(function (sel) {
+        sel.addEventListener("change", function () { saveAnswer(sel.dataset.qRating, { rating: sel.value }); });
+      });
+      return card;
+    }
+
+    function buildSearchResultsCard() {
+      const q = state.query.trim().toLowerCase();
+      if (!q) return null;
+      const results = catalogItems().filter(function (it) {
+        return (it.section + " " + it.text).toLowerCase().indexOf(q) >= 0;
+      });
+      const extra = QUESTION_BANK.filter(function (x) {
+        return (x.cat + " " + x.q).toLowerCase().indexOf(q) >= 0;
+      });
+      const card = document.createElement("section");
+      card.className = "section-card search-results";
+      let html = '<div class="section-head"><h2 class="section-title">🔍 نتائج البحث الشامل</h2>' +
+        '<span class="tag">' + (results.length + extra.length) + ' نتيجة</span></div>';
+      if (!results.length && !extra.length) {
+        html += '<div class="empty-note">لا نتائج لـ «' + escapeAttr(state.query) + '» في أي قسم</div>';
+      } else {
+        html += '<ul class="dash-list">' + results.slice(0, 30).map(function (it) {
+          return '<li><button type="button" class="dash-link" data-jump-item="' + it.view + '" data-jump-text="' + escapeAttr(it.text) + '">' +
+            escapeAttr(it.section) + ": " + escapeAttr(it.text) + (it.done ? " ✓" : "") + "</button></li>";
+        }).join("") + extra.map(function (x) {
+          return '<li><button type="button" class="dash-link" data-jump-view="qbank">بنك الأسئلة: ' + escapeAttr(x.q) + "</button></li>";
+        }).join("") + "</ul>";
+        if (results.length > 30) html += '<p class="dash-note">عُرضت أول ٣٠ نتيجة من ' + results.length + "</p>";
+      }
+      card.innerHTML = html;
+      card.querySelectorAll("[data-jump-item]").forEach(function (b) {
+        b.addEventListener("click", function () { jumpToItem(b.dataset.jumpItem, b.dataset.jumpText); });
+      });
+      card.querySelectorAll("[data-jump-view]").forEach(function (b) {
+        b.addEventListener("click", function () { selectView(b.dataset.jumpView); });
+      });
+      return card;
+    }
+
+    function backupPayload() {
+      return {
+        app: "asbtar-readiness", version: 10, exportedAt: new Date().toISOString(),
+        data: {
+          checks: state.checks, driveStatus: state.driveStatus, interviewStatus: state.interviewStatus,
+          attachments: state.attachments, schoolAttach: state.schoolAttach, teamMembers: state.teamMembers,
+          school: state.school, lists: state.lists, pdfMeta: state.pdfMeta,
+          tasks: state.tasks, interviewAnswers: state.interviewAnswers,
+          changelog: state.changelog, settings: state.settings
+        }
+      };
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(backupPayload(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "نسخة-احتياطية-جاهزية-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      logChange("تصدير نسخة احتياطية", "");
+      saveState();
+      showToast("تم تنزيل النسخة الاحتياطية");
+    }
+
+    function importBackup(file) {
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const parsed = JSON.parse(String(reader.result || ""));
+          const d = parsed && parsed.data ? parsed.data : parsed;
+          if (!d || typeof d !== "object" || !d.school || typeof d.school !== "object" ||
+              !d.checks || typeof d.checks !== "object") {
+            showToast("ملف غير صالح: ليست نسخة احتياطية من هذا التطبيق");
+            return;
+          }
+          if (!window.confirm("سيتم استبدال البيانات الحالية ببيانات النسخة الاحتياطية. متابعة؟")) return;
+          state.checks = d.checks || {};
+          state.driveStatus = d.driveStatus || {};
+          state.interviewStatus = d.interviewStatus || {};
+          state.attachments = d.attachments || {};
+          state.schoolAttach = d.schoolAttach || null;
+          state.teamMembers = Array.isArray(d.teamMembers) ? d.teamMembers : ["", "", ""];
+          state.school = Object.assign({}, state.school, d.school);
+          state.lists = d.lists && typeof d.lists === "object" ? d.lists : state.lists;
+          state.pdfMeta = d.pdfMeta || null;
+          state.tasks = d.tasks && typeof d.tasks === "object" ? d.tasks : {};
+          state.interviewAnswers = d.interviewAnswers && typeof d.interviewAnswers === "object" ? d.interviewAnswers : {};
+          state.changelog = Array.isArray(d.changelog) ? d.changelog : [];
+          state.settings = Object.assign({ actorName: "", evalDate: "", templateMode: false }, d.settings || {});
+          logChange("استيراد نسخة احتياطية", file.name);
+          saveState(); render();
+          showToast("تم استيراد النسخة الاحتياطية بنجاح");
+        } catch (e) {
+          showToast("تعذر قراءة الملف: تأكد أنه JSON صالح");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function printReadinessReport() {
+      const st = readinessStats();
+      const over = overdueTasks(), soon = soonTasks();
+      const esc = escapeAttr;
+      const sectionRows = Object.keys(st.bySection).map(function (name) {
+        const s = st.bySection[name];
+        const p = s.total ? Math.round((s.done / s.total) * 100) : 0;
+        return "<tr><td>" + esc(name) + "</td><td>" + s.done + "</td><td>" + s.total + "</td><td>" + p + "٪</td></tr>";
+      }).join("");
+      const missingRows = st.missing.map(function (it) {
+        const t = state.tasks[it.id] || {};
+        return "<tr><td>" + esc(it.section) + "</td><td>" + esc(it.text) + "</td><td>" +
+          esc(t.owner || "—") + "</td><td>" + esc(t.due || "—") + "</td><td>" +
+          (it.attachable ? (it.hasAttach ? "مرفق" : "بلا شاهد") : "—") + "</td></tr>";
+      }).join("");
+      const html = "<!DOCTYPE html><html lang='ar' dir='rtl'><head><meta charset='utf-8'>" +
+        "<title>تقرير جاهزية " + esc(state.school.name) + "</title><style>" +
+        "@page{size:A4;margin:14mm}body{font-family:Tahoma,Arial,sans-serif;color:#111;background:#fff;font-size:13px;line-height:1.7}" +
+        "h1{font-size:20px;text-align:center;margin:0 0 4px}h2{font-size:15px;border-bottom:2px solid #333;padding-bottom:4px}" +
+        ".meta{text-align:center;color:#333;margin-bottom:14px}table{width:100%;border-collapse:collapse;margin:8px 0 16px}" +
+        "th,td{border:1px solid #888;padding:5px 7px;text-align:right;vertical-align:top}th{background:#eee;color:#111}" +
+        ".big{font-size:34px;font-weight:bold;text-align:center}.sum{text-align:center;margin-bottom:10px}" +
+        "@media print{button{display:none}}</style></head><body>" +
+        "<h1>تقرير جاهزية " + esc(state.school.name) + "</h1>" +
+        "<div class='meta'>مدير المدرسة: " + esc(state.school.principalName) + " — " +
+        esc(new Date().toLocaleDateString("ar-SA")) +
+        (state.settings.evalDate ? " — موعد التقييم: " + esc(state.settings.evalDate) : "") + "</div>" +
+        "<div class='big'>" + st.pct + "٪</div>" +
+        "<div class='sum'>منجز " + st.done + " من " + st.total + " بنداً — ناقص " + st.missing.length +
+        " — بلا شاهد مرفق " + st.missingEvidence.length + " — مهام متأخرة " + over.length +
+        " — تستحق قريباً " + soon.length + "</div>" +
+        "<h2>الجاهزية لكل محور</h2><table><tr><th>المحور</th><th>منجز</th><th>الكل</th><th>النسبة</th></tr>" + sectionRows + "</table>" +
+        "<h2>البنود الناقصة والمسؤوليات</h2>" +
+        (missingRows
+          ? "<table><tr><th>القسم</th><th>البند</th><th>المسؤول</th><th>الموعد</th><th>الشاهد</th></tr>" + missingRows + "</table>"
+          : "<p>لا بنود ناقصة.</p>") +
+        "<button onclick='window.print()'>طباعة / حفظ PDF</button>" +
+        "<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script>" +
+        "</body></html>";
+      const w = window.open("", "_blank");
+      if (!w) { showToast("اسمح بالنوافذ المنبثقة لفتح تقرير الطباعة"); return; }
+      w.document.open(); w.document.write(html); w.document.close();
+      logChange("طباعة تقرير الجاهزية", st.pct + "٪");
+      saveState();
+    }
+
+
     function render() {
       const viewport = document.getElementById("contentViewport");
       if (!viewport) return;
       viewport.innerHTML = "";
 
-      if (state.view === "requirements") {
+      const searchCard = buildSearchResultsCard();
+      if (searchCard) viewport.appendChild(searchCard);
+
+      if (state.view === "dashboard") {
+        viewport.appendChild(buildDashboardCard());
+      } else if (state.view === "tasks") {
+        viewport.appendChild(buildTasksCard());
+      } else if (state.view === "qbank") {
+        viewport.appendChild(buildQuestionBankCard());
+      } else if (state.view === "requirements") {
         viewport.appendChild(buildWelcomeBannerCard());
         viewport.appendChild(buildSchoolInfoCard());
         viewport.appendChild(buildRequirementsScreen());
