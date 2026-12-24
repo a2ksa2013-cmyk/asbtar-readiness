@@ -5076,27 +5076,7 @@ textarea.field-input{height:auto!important;min-height:58px!important}
           : "<p>لا بنود ناقصة.</p>") +
         "<button onclick='window.print()'>طباعة / حفظ PDF</button>" +
         "<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script>" +
-        "
-<script>
-document.addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest("[data-view-attach]"):null;
-  if(!b)return;
-  var id=b.getAttribute("data-view-attach");
-  var att=null;
-  try{var raw=localStorage.getItem("asbtar_readiness_v9");if(raw){var st=JSON.parse(raw);att=st.attachments&&st.attachments[id];}}catch(err){}
-  if(!att){return;}
-  if(att.url){window.open(att.url,"_blank","noopener");return;}
-  var old=document.querySelector(".attach-modal");if(old)old.remove();
-  var m=document.createElement("div");m.className="attach-modal";
-  var size=att.size?("الحجم: "+Math.max(1,Math.round(att.size/1024))+" كيلوبايت"):"";
-  var date=att.at?("تاريخ الإرفاق: "+new Date(att.at).toLocaleDateString("ar-SA-u-ca-gregory")):"";
-  m.innerHTML='<div class="attach-modal-card" role="dialog" aria-label="عرض الشاهد"><h3>الشاهد المرفق</h3><p><b></b></p><p>'+size+'</p><p>'+date+'</p><div class="attach-modal-actions"><button type="button" class="view-attach-btn" data-close-attach>إغلاق</button></div></div>';
-  m.querySelector("b").textContent=att.name||"شاهد";
-  m.addEventListener("click",function(ev){if(ev.target===m||ev.target.hasAttribute("data-close-attach"))m.remove();});
-  document.body.appendChild(m);
-});
-</script>
-</body></html>";
+        "</body></html>";
       const w = window.open("", "_blank");
       if (!w) { showToast("اسمح بالنوافذ المنبثقة لفتح تقرير الطباعة"); return; }
       w.document.open(); w.document.write(html); w.document.close();
@@ -5337,5 +5317,24 @@ document.addEventListener("click",function(e){
       loadPdfFromDb();
     }
   </script>
+<script>
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-view-attach]"):null;
+  if(!b)return;
+  var id=b.getAttribute("data-view-attach");
+  var att=null;
+  try{var raw=localStorage.getItem("asbtar_readiness_v9");if(raw){var st=JSON.parse(raw);att=st.attachments&&st.attachments[id];}}catch(err){}
+  if(!att){return;}
+  if(att.url){window.open(att.url,"_blank","noopener");return;}
+  var old=document.querySelector(".attach-modal");if(old)old.remove();
+  var m=document.createElement("div");m.className="attach-modal";
+  var size=att.size?("الحجم: "+Math.max(1,Math.round(att.size/1024))+" كيلوبايت"):"";
+  var date=att.at?("تاريخ الإرفاق: "+new Date(att.at).toLocaleDateString("ar-SA-u-ca-gregory")):"";
+  m.innerHTML='<div class="attach-modal-card" role="dialog" aria-label="عرض الشاهد"><h3>الشاهد المرفق</h3><p><b></b></p><p>'+size+'</p><p>'+date+'</p><div class="attach-modal-actions"><button type="button" class="view-attach-btn" data-close-attach>إغلاق</button></div></div>';
+  m.querySelector("b").textContent=att.name||"شاهد";
+  m.addEventListener("click",function(ev){if(ev.target===m||ev.target.hasAttribute("data-close-attach"))m.remove();});
+  document.body.appendChild(m);
+});
+</script>
 </body>
 </html>
