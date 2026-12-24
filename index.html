@@ -2,8 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#6b0f1a" />
+  <meta name="description" content="منصة التهيئة والاستعداد للتقويم المدرسي في ثانوية اسبطر: لوحة جاهزية، مهام فريق، سجلات أساسية، ومصفوفة شواهد مرتبطة بها." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ثانوية اسبطر" />
@@ -1622,6 +1623,28 @@ th{font-weight:800}
   .ev-chevron{display:none!important}
 }
 </style>
+<style id="professional-v17">
+/* طبقة احترافية موحدة: هوية، وصول، طباعة */
+:root{--pro-maroon:#6b0f1a;--pro-maroon-dark:#4a0c16;--pro-gold:#a87b24;--pro-ink:#241a1c;--pro-muted:#55464a;--pro-line:#e2d3ae;--pro-radius:14px;--pro-shadow:0 2px 10px rgba(74,12,22,.08)}
+.section-card,.content-card,.dash-tile,.task-row,.qbank-item{border-radius:var(--pro-radius);box-shadow:var(--pro-shadow)}
+.section-card,.content-card{border:1px solid var(--pro-line)}
+.mini-btn,.view-tab,.drawer-item,.bottom-nav button{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.mini-btn.primary{background:var(--pro-maroon);border-color:var(--pro-maroon-dark);color:#fff}
+.mini-btn.primary:hover{background:var(--pro-maroon-dark)}
+:focus-visible{outline:3px solid var(--pro-gold);outline-offset:2px}
+.empty-note{border:1.5px dashed var(--pro-line);border-radius:var(--pro-radius);padding:14px;text-align:center;color:var(--pro-muted);background:#fdfaf3}
+.alert-banner{border-radius:var(--pro-radius);line-height:1.8}
+.cover-title{letter-spacing:0}
+.cover-welcome-card{border-radius:18px;box-shadow:0 10px 30px rgba(74,12,22,.16)}
+.tag{border-radius:999px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  .bottom-nav,.view-tabs,.task-filters,.drawer-cover-btn,.ev-chevron{display:none!important}
+  .section-card,.content-card{box-shadow:none!important;break-inside:avoid}
+  a{color:#111!important;text-decoration:none!important}
+  body{color:#111!important}
+}
+</style>
 </head>
 <body>
   <div id="coverScreen" class="cover-screen" role="dialog" aria-label="غلاف ملف التهيئة التفاعلي">
@@ -1741,7 +1764,7 @@ th{font-weight:800}
     </nav>
   </div>
 
-  <div id="statusToast" class="status-toast"></div>
+  <div id="statusToast" class="status-toast" role="status" aria-live="polite"></div>
 
   <script>
     const STORAGE_KEY = "asbtar_readiness_v9";
@@ -1778,7 +1801,7 @@ th{font-weight:800}
     const RECORDS_DOMAINS = [
       {
         id: "dom_admin",
-        title: "🔻 المجال الأول: الإدارة المدرسية — الخطة التشغيلية وتوابعها والسجلات",
+        title: "المجال الأول: الإدارة المدرسية — الخطة التشغيلية وتوابعها والسجلات",
         pct: "25٪",
         items: [
           "الخطة التشغيلية وبرامج الخطة المنفذة والمتابعة والتقويم وتطوير الخطة التشغيلية",
@@ -1792,7 +1815,7 @@ th{font-weight:800}
       },
       {
         id: "dom_outcomes",
-        title: "🔻 ثانياً: نواتج التعلم",
+        title: "ثانياً: نواتج التعلم",
         pct: "30٪",
         items: [
           "نتائج الاختبارات الوطنية (نافس) وتحليل نواتج التعلم",
@@ -1804,7 +1827,7 @@ th{font-weight:800}
       },
       {
         id: "dom_teaching",
-        title: "🔻 ثالثاً: التعلم والتعليم",
+        title: "ثالثاً: التعلم والتعليم",
         pct: "30٪",
         items: [
           "خطة الدرس مع خطة توزيع المقرر الدراسي وأهداف المادة",
@@ -1815,7 +1838,7 @@ th{font-weight:800}
       },
       {
         id: "dom_safety",
-        title: "🔻 رابعاً: المبنى والأمن والسلامة",
+        title: "رابعاً: المبنى والأمن والسلامة",
         pct: "15٪",
         items: [
           "لجنة الأمن والسلامة وشهادة الأمن والسلامة من الدفاع المدني وخطط الإخلاء",
@@ -1901,7 +1924,7 @@ th{font-weight:800}
       if (!m) return null;
       const dom = RECORDS_DOMAINS[Number(m[1])];
       if (!dom || dom.items[Number(m[2])] === undefined) return null;
-      return { id: recordId, domainTitle: dom.title.replace("🔻 ", ""), text: dom.items[Number(m[2])] };
+      return { id: recordId, domainTitle: dom.title.replace("", ""), text: dom.items[Number(m[2])] };
     }
 
     function evidenceRecordId(evIndex) {
@@ -3518,7 +3541,7 @@ th{font-weight:800}
       RECORDS_DOMAINS.forEach(function (dom, d) {
         dom.items.forEach(function (text, i) {
           const id = "rec_" + d + "_" + i;
-          items.push({ id: id, text: text, section: dom.title.replace("🔻 ", ""), view: "records", attachable: true, done: state.checks[id] === "done" });
+          items.push({ id: id, text: text, section: dom.title.replace("", ""), view: "records", attachable: true, done: state.checks[id] === "done" });
         });
       });
       EVIDENCE_MATRIX_ITEMS.forEach(function (text, i) {
@@ -3667,7 +3690,7 @@ th{font-weight:800}
         '<div class="section-head"><h2 class="section-title">لوحة مؤشر الجاهزية</h2>' +
         '<div class="mini-actions"><button type="button" class="mini-btn primary" id="btnPrintReport">تقرير جاهزية للطباعة / PDF</button></div></div>' +
         (over.length || soon.length
-          ? '<div class="alert-banner">⚠️ تنبيهات: ' + over.length + " مهمة متأخرة، و" + soon.length +
+          ? '<div class="alert-banner">تنبيهات: ' + over.length + " مهمة متأخرة، و" + soon.length +
             ' مهمة تستحق خلال ٣ أيام. <button type="button" class="mini-btn" data-jump-view="tasks">عرض مهام الفريق</button></div>'
           : "") +
         '<div class="dash-grid">' +
@@ -3678,28 +3701,13 @@ th{font-weight:800}
         '<div class="dash-tile"><div class="dash-tile-label">بنود بلا شاهد مرفق</div><div class="dash-tile-val">' + st.missingEvidence.length + "</div></div>" +
         '<div class="dash-tile"><div class="dash-tile-label">مهام متأخرة</div><div class="dash-tile-val">' + over.length + "</div></div>" +
         "</div>" +
-        (countdown ? '<p class="dash-countdown">🗓️ ' + countdown + "</p>" : "") +
+        (countdown ? '<p class="dash-countdown">' + countdown + "</p>" : "") +
         '<div class="sub-group-title"><span>الجاهزية لكل محور</span></div>' + sectionRows +
         '<div class="sub-group-title"><span>أبرز النواقص (أول ١٢)</span></div>' +
-        (missingList ? '<ul class="dash-list">' + missingList + "</ul>" : '<div class="empty-note">لا نواقص، أحسنتم 🎉</div>') +
+        (missingList ? '<ul class="dash-list">' + missingList + "</ul>" : '<div class="empty-note">لا نواقص، أحسنتم</div>') +
         '<div class="sub-group-title"><span>شواهد ناقصة — بنود بلا مرفق (أول ١٢ من ' + st.missingEvidence.length + ')</span></div>' +
-        (evidenceList ? '<ul class="dash-list">' + evidenceList + "</ul>" : '<div class="empty-note">كل البنود لها شواهد مرفقة 🎉</div>') +
-        '<div class="sub-group-title"><span>النسخة الاحتياطية والإعدادات</span></div>' +
-        '<div class="team-names-grid">' +
-        '<div class="field-box"><label class="field-label" for="inpActorName">اسمك (يظهر في سجل التغييرات)</label>' +
-        '<input id="inpActorName" class="field-input" type="text" placeholder="مثال: وكيل الشؤون التعليمية" value="' + escapeAttr(state.settings.actorName || "") + '" /></div>' +
-        '<div class="field-box"><label class="field-label" for="inpEvalDate">موعد زيارة التقييم</label>' +
-        '<input id="inpEvalDate" class="field-input" type="date" value="' + escapeAttr(evalDate) + '" /></div>' +
-        '<div class="field-box"><label class="field-label" for="inpTemplateMode">وضع القالب العام لأي مدرسة</label>' +
-        '<select id="inpTemplateMode" class="field-input"><option value="off"' + (!state.settings.templateMode ? " selected" : "") + '>مغلق (ثانوية اسبطر)</option>' +
-        '<option value="on"' + (state.settings.templateMode ? " selected" : "") + ">مفعّل (بيانات عامة)</option></select></div>" +
-        "</div>" +
-        '<p class="dash-note">لاستخدامه قالباً لمدرسة أخرى: فعّل وضع القالب، ثم عدّل اسم المدرسة والمدير ورابط Drive من بطاقة «بيانات المدرسة». البيانات الحالية لا تُحذف.</p>' +
-        '<div class="mini-actions" style="margin:10px 0;flex-wrap:wrap">' +
-        '<button type="button" class="mini-btn primary" id="btnExportBackup">⬇ تصدير نسخة احتياطية JSON</button>' +
-        '<button type="button" class="mini-btn" id="btnImportBackup">⬆ استيراد نسخة احتياطية</button>' +
-        '<input type="file" id="fileBackup" accept=".json,application/json" hidden />' +
-        '<button type="button" class="mini-btn" id="btnSaveSettings">حفظ الإعدادات</button></div>' +
+        (evidenceList ? '<ul class="dash-list">' + evidenceList + "</ul>" : '<div class="empty-note">كل البنود لها شواهد مرفقة</div>') +
+        (state.settings.lastBackupAt ? "" : '<div class="alert-banner">لم تُصدَّر نسخة احتياطية بعد. يُنصح بتصدير نسخة وحفظها خارج الجهاز. <button type="button" class="mini-btn" data-jump-view="settings">الذهاب إلى الإعدادات</button></div>') +
         '<div class="sub-group-title"><span>سجل التغييرات (آخر ١٥)</span></div>' +
         (logRows ? '<ul class="dash-list small">' + logRows + "</ul>" : '<div class="empty-note">لا تغييرات مسجلة بعد</div>');
 
@@ -3710,20 +3718,6 @@ th{font-weight:800}
         b.addEventListener("click", function () { jumpToItem(b.dataset.jumpItem, b.dataset.jumpText); });
       });
       card.querySelector("#btnPrintReport").addEventListener("click", printReadinessReport);
-      card.querySelector("#btnExportBackup").addEventListener("click", exportBackup);
-      const fileInput = card.querySelector("#fileBackup");
-      card.querySelector("#btnImportBackup").addEventListener("click", function () { fileInput.click(); });
-      fileInput.addEventListener("change", function () {
-        if (fileInput.files && fileInput.files[0]) importBackup(fileInput.files[0]);
-        fileInput.value = "";
-      });
-      card.querySelector("#btnSaveSettings").addEventListener("click", function () {
-        state.settings.actorName = card.querySelector("#inpActorName").value.trim();
-        state.settings.evalDate = card.querySelector("#inpEvalDate").value;
-        state.settings.templateMode = card.querySelector("#inpTemplateMode").value === "on";
-        logChange("حفظ إعدادات لوحة الجاهزية", state.settings.templateMode ? "وضع القالب مفعّل" : "");
-        saveState(); render(); showToast("تم حفظ الإعدادات");
-      });
       return card;
     }
 
@@ -3762,8 +3756,26 @@ th{font-weight:800}
         '<button type="button" class="mini-btn" id="btnImportBackup">استيراد نسخة احتياطية</button>' +
         '<input type="file" id="fileBackup" accept=".json,application/json" hidden />' +
         '<button type="button" class="mini-btn" id="btnPrintReport2">تقرير جاهزية للطباعة / PDF</button>' +
-        '<button type="button" class="mini-btn" data-jump-view="all">عرض الملف للطباعة</button></div>';
+        '<button type="button" class="mini-btn" data-jump-view="all">عرض الملف للطباعة</button></div>' +
+        '<p class="dash-note">' + (state.settings.lastBackupAt ? "آخر نسخة احتياطية مُصدَّرة: " + escapeAttr(new Date(state.settings.lastBackupAt).toLocaleString("ar-SA-u-ca-gregory")) : "لم تُصدَّر نسخة احتياطية بعد؛ يُنصح بتصدير نسخة الآن وحفظها خارج الجهاز.") + '</p>';
       card.querySelector("#btnPrintReport2").addEventListener("click", printReadinessReport);
+      card.querySelector("#btnExportBackup").addEventListener("click", exportBackup);
+      const fileInput = card.querySelector("#fileBackup");
+      card.querySelector("#btnImportBackup").addEventListener("click", function () { fileInput.click(); });
+      fileInput.addEventListener("change", function () {
+        if (fileInput.files && fileInput.files[0]) importBackup(fileInput.files[0]);
+        fileInput.value = "";
+      });
+      card.querySelector("#btnSaveSettings").addEventListener("click", function () {
+        state.settings.actorName = card.querySelector("#inpActorName").value.trim();
+        state.settings.evalDate = card.querySelector("#inpEvalDate").value;
+        state.settings.templateMode = card.querySelector("#inpTemplateMode").value === "on";
+        logChange("حفظ الإعدادات", state.settings.templateMode ? "وضع القالب مفعّل" : "");
+        saveState(); render(); showToast("تم حفظ الإعدادات");
+      });
+      card.querySelectorAll("[data-jump-view]").forEach(function (b) {
+        b.addEventListener("click", function () { selectView(b.dataset.jumpView); });
+      });
       return card;
     }
 
@@ -3899,7 +3911,7 @@ th{font-weight:800}
       });
       const card = document.createElement("section");
       card.className = "section-card search-results";
-      let html = '<div class="section-head"><h2 class="section-title">🔍 نتائج البحث الشامل</h2>' +
+      let html = '<div class="section-head"><h2 class="section-title">نتائج البحث الشامل</h2>' +
         '<span class="tag">' + (results.length + extra.length) + ' نتيجة</span></div>';
       if (!results.length && !extra.length) {
         html += '<div class="empty-note">لا نتائج لـ «' + escapeAttr(state.query) + '» في أي قسم</div>';
@@ -3942,6 +3954,7 @@ th{font-weight:800}
       a.download = "نسخة-احتياطية-جاهزية-" + new Date().toISOString().slice(0, 10) + ".json";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      state.settings.lastBackupAt = new Date().toISOString();
       logChange("تصدير نسخة احتياطية", "");
       saveState();
       showToast("تم تنزيل النسخة الاحتياطية");
@@ -3979,6 +3992,7 @@ th{font-weight:800}
           showToast("تعذر قراءة الملف: تأكد أنه JSON صالح");
         }
       };
+      reader.onerror = function () { showToast("تعذر قراءة الملف، حاول مرة أخرى"); };
       reader.readAsText(file);
     }
 
