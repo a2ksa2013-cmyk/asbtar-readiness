@@ -2034,12 +2034,8 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
 /* الغلاف: شاشة كاملة دون تمرير، خلفية وشفافية أرقى، تاريخ سطر واحد أصغر */
 .cover-screen{
   overflow:hidden!important;padding:8px!important;
-  background:
-    radial-gradient(circle at 85% -10%,rgba(217,180,92,.38),rgba(217,180,92,0) 42%),
-    radial-gradient(circle at 8% 108%,rgba(125,26,43,.65),rgba(125,26,43,0) 46%),
-    radial-gradient(rgba(232,207,143,.16) 1.1px,rgba(232,207,143,0) 1.2px),
-    linear-gradient(165deg,#20040b 0%,#4a0c16 42%,#6d1220 78%,#7d1a2b 100%)!important;
-  background-size:auto,auto,24px 24px,100% 100%!important;
+  background-color:#3d0a14!important;
+  background-image:linear-gradient(165deg,#20040b 0%,#4a0c16 42%,#6d1220 78%,#7d1a2b 100%)!important;
 }
 .cover-inner-frame{
   height:100%!important;min-height:0!important;overflow:hidden!important;
@@ -2089,7 +2085,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
 </style>
 </head>
 <body>
-  <div id="coverScreen" class="cover-screen" role="dialog" aria-label="غلاف ملف التهيئة التفاعلي">
+  <div id="coverScreen" class="cover-screen" style="background-color:#3d0a14;background-image:linear-gradient(165deg,#20040b,#4a0c16 45%,#6d1220 80%,#7d1a2b)" role="dialog" aria-label="غلاف ملف التهيئة التفاعلي">
     <div class="cover-inner-frame">
       <div class="cover-top-wrap">
         <div class="cover-top-badge">التقويم المدرسي الخارجي • ملف التهيئة الرقمي</div>
