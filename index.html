@@ -2298,6 +2298,17 @@ textarea.field-input{height:auto!important;min-height:58px!important}
   .visit-countdown-units b,.visit-countdown-title span{color:#111!important}
 }
 </style>
+
+<style id="view-attach-style">
+.attach-wrap{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:100%}
+.view-attach-btn{min-height:40px;padding:7px 16px;border-radius:999px;border:1px solid #c39a3b;background:#fdf6e0;color:#6d1220;font-weight:800;font-size:13.5px;cursor:pointer}
+.view-attach-btn:active{transform:scale(.97)}
+.attach-modal{position:fixed;inset:0;background:rgba(20,4,8,.55);z-index:300;display:flex;align-items:center;justify-content:center;padding:18px}
+.attach-modal-card{background:#fffdf7;border:2px solid #c39a3b;border-radius:20px;padding:20px;max-width:420px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.attach-modal-card h3{color:#4a0c16;margin:0 0 8px;font-size:18px}
+.attach-modal-card p{color:#4a3a2a;margin:4px 0;word-break:break-word}
+.attach-modal-actions{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+</style>
 </head>
 
 <body>
@@ -3277,12 +3288,8 @@ textarea.field-input{height:auto!important;min-height:58px!important}
       const icon = att
         ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`
         : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>`;
-      return `
-        <button type="button" class="${cls}" data-attach-id="${targetId}" title="${escapeAttr(title)}" aria-label="${escapeAttr(title)}">
-          ${icon}
-          <span>${escapeAttr(label)}</span>
-        </button>
-      `;
+      const viewBtn = att ? `<button type="button" class="view-attach-btn" data-view-attach="${targetId}" title="عرض الشاهد المرفق" aria-label="عرض الشاهد المرفق">عرض</button>` : "";
+      return `<span class="attach-wrap"><button type="button" class="${cls}" data-attach-id="${targetId}" title="${escapeAttr(title)}" aria-label="${escapeAttr(title)}">${icon}<span>${escapeAttr(label)}</span></button>${viewBtn}</span>`;
     }
 
     function renderTriStateHtml(id) {
@@ -5069,7 +5076,27 @@ textarea.field-input{height:auto!important;min-height:58px!important}
           : "<p>لا بنود ناقصة.</p>") +
         "<button onclick='window.print()'>طباعة / حفظ PDF</button>" +
         "<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script>" +
-        "</body></html>";
+        "
+<script>
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-view-attach]"):null;
+  if(!b)return;
+  var id=b.getAttribute("data-view-attach");
+  var att=null;
+  try{var raw=localStorage.getItem("asbtar_readiness_v9");if(raw){var st=JSON.parse(raw);att=st.attachments&&st.attachments[id];}}catch(err){}
+  if(!att){return;}
+  if(att.url){window.open(att.url,"_blank","noopener");return;}
+  var old=document.querySelector(".attach-modal");if(old)old.remove();
+  var m=document.createElement("div");m.className="attach-modal";
+  var size=att.size?("الحجم: "+Math.max(1,Math.round(att.size/1024))+" كيلوبايت"):"";
+  var date=att.at?("تاريخ الإرفاق: "+new Date(att.at).toLocaleDateString("ar-SA-u-ca-gregory")):"";
+  m.innerHTML='<div class="attach-modal-card" role="dialog" aria-label="عرض الشاهد"><h3>الشاهد المرفق</h3><p><b></b></p><p>'+size+'</p><p>'+date+'</p><div class="attach-modal-actions"><button type="button" class="view-attach-btn" data-close-attach>إغلاق</button></div></div>';
+  m.querySelector("b").textContent=att.name||"شاهد";
+  m.addEventListener("click",function(ev){if(ev.target===m||ev.target.hasAttribute("data-close-attach"))m.remove();});
+  document.body.appendChild(m);
+});
+</script>
+</body></html>";
       const w = window.open("", "_blank");
       if (!w) { showToast("اسمح بالنوافذ المنبثقة لفتح تقرير الطباعة"); return; }
       w.document.open(); w.document.write(html); w.document.close();
