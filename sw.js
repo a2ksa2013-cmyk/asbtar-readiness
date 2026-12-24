@@ -1,4 +1,4 @@
-const CACHE_NAME = "asbtar-readiness-v28";
+const CACHE_NAME = "asbtar-readiness-v29";
 const ASSETS = [
   "./",
   "./index.html",
