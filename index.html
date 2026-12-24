@@ -2309,6 +2309,8 @@ textarea.field-input{height:auto!important;min-height:58px!important}
 .attach-modal-card p{color:#4a3a2a;margin:4px 0;word-break:break-word}
 .attach-modal-actions{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 </style>
+
+<style id="date-field-fix">input[type="date"].field-input{max-width:100%;box-sizing:border-box;width:100%}</style>
 </head>
 
 <body>
@@ -2904,8 +2906,8 @@ textarea.field-input{height:auto!important;min-height:58px!important}
                 ? String(parsed.school.principalName).trim()
                 : DEFAULT_PRINCIPAL_NAME,
             ministryId: parsed.school?.ministryId ?? "",
-            teachersCount: parsed.school?.teachersCount ?? "",
-            studentsCount: parsed.school?.studentsCount ?? "",
+            teachersCount: (Number(parsed.school?.teachersCount) > 0 ? parsed.school.teachersCount : ""),
+            studentsCount: (Number(parsed.school?.studentsCount) > 0 ? parsed.school.studentsCount : ""),
             driveUrl: parsed.school?.driveUrl || DEFAULT_CLOUD_DRIVE_URL
           };
           state.lists.parents = Array.isArray(parsed.lists?.parents) ? parsed.lists.parents : [];
