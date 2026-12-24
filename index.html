@@ -1982,6 +1982,111 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
 @media(max-width:640px){.brand-titles{display:none}.header-actions{flex:1}.cover-reopen-btn span{display:none}}
 @media print{.digital-alert,.app-credit-footer{display:none!important}}
 </style>
+
+<style id="ux-v26">
+/* الخطة الزمنية: خط زمني بيومين وأنشطة بأيقونات */
+.plan-summary{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.plan-chip{background:#f7efe0;border:1px solid #d9c49a;color:#4a0c16;border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:700}
+.plan-chip b{color:#6d1220;font-size:15px}
+.plan-day-banner{margin-top:16px}
+.plan-day-sub{font-weight:600;opacity:.85;font-size:12.5px}
+.plan-timeline{position:relative;margin:10px 0 4px;padding-right:22px}
+.plan-timeline:before{content:"";position:absolute;top:8px;bottom:8px;right:8px;width:3px;border-radius:3px;background:linear-gradient(180deg,#d9b45c,#6d1220)}
+.plan-row{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fcfaf5;border:1px solid #efe4cf;border-radius:14px;padding:10px 12px;margin:0 0 9px;transition:transform .18s ease,box-shadow .18s ease}
+.plan-row:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(74,12,22,.12)}
+.plan-dot{position:absolute;right:-20px;top:50%;width:13px;height:13px;margin-top:-7px;border-radius:50%;background:#d9b45c;border:3px solid #6d1220;box-shadow:0 0 0 3px rgba(217,180,92,.35)}
+.plan-icon{flex:0 0 auto;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#7e1522,#4a0810);color:#f9e2a4;border:1.5px solid #c89d3c}
+.plan-icon svg{width:23px;height:23px}
+.plan-fields{flex:1 1 190px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.plan-type,.plan-note,.plan-time,.plan-add-select,.plan-add-time{min-height:44px;border:1.5px solid #d9c49a;border-radius:10px;background:#fff;color:#241a1c;font:inherit;font-size:14.5px;padding:7px 10px}
+.plan-type{font-weight:800;color:#4a0c16}
+.plan-note{font-size:13.5px}
+.plan-time,.plan-add-time{flex:0 0 auto;direction:ltr;text-align:center;font-weight:800}
+.plan-row-btns{display:flex;gap:5px;flex:0 0 auto}
+.plan-mini{width:40px;height:44px;border-radius:10px;border:1.5px solid #d9c49a;background:#fff;color:#6d1220;font-size:14px;cursor:pointer}
+.plan-mini:disabled{opacity:.35;cursor:default}
+.plan-mini.danger{color:#b3261e;border-color:#e5b4b4}
+.plan-print-text{display:none}
+.plan-add-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 14px;padding:10px;border:1.5px dashed #cbb99a;border-radius:14px;background:#fffaf0}
+.plan-add-select{flex:1 1 180px;font-weight:800}
+.plan-empty{border:1.5px dashed #d9c49a;border-radius:14px;padding:18px;text-align:center;background:#fffaf0}
+/* المصفوفة بروح السجلات: مجالات وشبكة بطاقات */
+.ev-domain-banner{margin-top:16px}
+.ev-progress{height:7px;border-radius:99px;background:#f0e6d2;overflow:hidden;margin:0 0 10px}
+.ev-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d9b45c,#1d7a4c);transition:width .5s ease}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:9px}
+.ev-item{border-radius:14px;box-shadow:0 2px 10px rgba(74,12,22,.07);transition:transform .18s ease,box-shadow .18s ease}
+.ev-item:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(74,12,22,.14)}
+@media(max-width:640px){.ev-grid{grid-template-columns:minmax(0,1fr)}}
+/* لمسات إبداعية هادئة */
+.drawer-item{transition:transform .16s ease,background .16s ease}
+.drawer-item:hover{transform:translateX(-3px)}
+.empty-note{border-radius:14px}
+@media(prefers-reduced-motion:reduce){.plan-row,.ev-item,.drawer-item,.ev-progress span{transition:none}.plan-row:hover,.ev-item:hover,.drawer-item:hover{transform:none}}
+@media print{
+  .plan-add-bar,.plan-row-btns,.plan-fields,.plan-time{display:none!important}
+  .plan-print-text{display:block;flex:1 1 auto;font-weight:700;color:#111}
+  .plan-row{border:1px solid #bbb;box-shadow:none;break-inside:avoid}
+  .plan-timeline:before{background:#999}
+  .ev-grid{grid-template-columns:1fr 1fr}
+  .ev-item{box-shadow:none;break-inside:avoid}
+}
+/* الغلاف: شاشة كاملة دون تمرير، خلفية وشفافية أرقى، تاريخ سطر واحد أصغر */
+.cover-screen{
+  overflow:hidden!important;padding:8px!important;
+  background:
+    radial-gradient(circle at 85% -10%,rgba(217,180,92,.38),rgba(217,180,92,0) 42%),
+    radial-gradient(circle at 8% 108%,rgba(125,26,43,.65),rgba(125,26,43,0) 46%),
+    radial-gradient(rgba(232,207,143,.16) 1.1px,rgba(232,207,143,0) 1.2px),
+    linear-gradient(165deg,#20040b 0%,#4a0c16 42%,#6d1220 78%,#7d1a2b 100%)!important;
+  background-size:auto,auto,24px 24px,100% 100%!important;
+}
+.cover-inner-frame{
+  height:100%!important;min-height:0!important;overflow:hidden!important;
+  justify-content:space-between!important;gap:6px!important;padding:12px 14px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02))!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.cover-top-wrap{gap:4px!important;width:100%}
+.cover-top-badge{font-size:11px!important;padding:3px 12px!important}
+.cover-datetime-pill{
+  font-size:11px!important;line-height:1.5!important;padding:3px 12px!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important;
+  background:rgba(0,0,0,.32)!important;
+}
+.cover-logo{width:74px!important;height:74px!important;object-fit:cover}
+.cover-title{font-size:27px!important;line-height:1.3!important;margin:4px 0 0!important}
+.cover-principal-name{font-size:13.5px!important;line-height:1.5!important}
+.cover-subtitle{font-size:13px!important;line-height:1.5!important}
+.cover-stats{margin:8px auto 2px!important;gap:7px!important}
+.cover-stat{padding:8px 6px!important;border-radius:14px!important;background:rgba(255,255,255,.07)!important}
+.cover-stat-val{font-size:19px!important}
+.cover-stat-label{font-size:11px!important;margin-top:0!important}
+.cover-welcome-card{padding:9px 14px!important;border-radius:16px!important;background:rgba(255,255,255,.055)!important}
+.cover-welcome-heading{font-size:14.5px!important;margin:0 0 3px!important}
+.cover-welcome-text{font-size:12.5px!important;line-height:1.65!important;margin:0!important}
+.cover-below-welcome{width:100%}
+.cover-icons-row{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+.cover-icon-action{min-height:50px!important;padding:7px 3px!important;font-size:11.5px!important;border-radius:14px!important;background:rgba(255,255,255,.06)!important}
+.cover-icon-action svg{width:20px;height:20px}
+.cover-visitors-line{margin:3px 0!important}
+.cover-visitors-line button{font-size:11.5px!important;min-height:24px!important;padding:2px 8px!important}
+.cover-enter-btn{min-height:48px!important;font-size:15.5px!important;margin:2px 0 0!important;padding:10px 18px!important}
+.cover-credit{margin:0 auto!important;padding:7px 14px!important;font-size:12px!important;line-height:1.6!important;border-radius:14px!important;background:rgba(0,0,0,.24)!important}
+@media(max-height:720px){
+  .cover-logo{width:56px!important;height:56px!important}
+  .cover-title{font-size:23px!important}
+  .cover-welcome-text{font-size:11.5px!important;line-height:1.55!important}
+  .cover-icon-action{min-height:44px!important}
+  .cover-enter-btn{min-height:44px!important}
+}
+@media(max-height:600px){
+  .cover-logo{width:44px!important;height:44px!important}
+  .cover-welcome-heading{display:none!important}
+  .cover-stat-val{font-size:16px!important}
+  .cover-credit{font-size:11px!important;padding:5px 10px!important}
+}
+</style>
 </head>
 <body>
   <div id="coverScreen" class="cover-screen" role="dialog" aria-label="غلاف ملف التهيئة التفاعلي">
@@ -2045,13 +2150,13 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
 <button type="button" class="drawer-item" data-view="dashboard"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>لوحة مؤشر الجاهزية</span></span></button>
 <button type="button" class="drawer-item" data-view="tasks"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>مهام الفريق</span></span></button>
 <div class="drawer-group-label">ملف التقويم</div>
+<button type="button" class="drawer-item" data-view="welcome"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3v-10.5z"/></svg><span>الترحيب والخطوات</span></span></button>
+<button type="button" class="drawer-item" data-view="schedule"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>الخطة الزمنية</span></span></button>
 <button type="button" class="drawer-item" data-view="bag"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>حقيبة ملفات التقويم</span></span><span class="drawer-badge" id="drawerBagCount">0/78</span></button>
 <button type="button" class="drawer-item" data-view="requirements"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>متطلبات الفريق والوثائق</span></span></button>
-<button type="button" class="drawer-item" data-view="welcome"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3v-10.5z"/></svg><span>الترحيب والخطوات</span></span></button>
 <button type="button" class="drawer-item" data-view="records"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3V7z"/></svg><span>السجلات الأساسية</span></span></button>
 <button type="button" class="drawer-item" data-view="evidence"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>مصفوفة الشواهد</span></span></button>
 <button type="button" class="drawer-item" data-view="interviews"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg><span>المقابلات وبنك الأسئلة</span></span></button>
-<button type="button" class="drawer-item" data-view="schedule"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>الجدول الزمني</span></span></button>
 <button type="button" class="drawer-item" data-view="closing"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>الخاتمة والشكر</span></span></button>
 <div class="drawer-group-label">الملفات والبيانات</div>
 <button type="button" class="drawer-item" data-view="files"><span class="drawer-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H7a5 5 0 0 1-.6-9.96A7 7 0 0 1 19.9 7.6 4.5 4.5 0 0 1 17.5 19z"/></svg><span>الملفات والسحابة</span></span><span class="drawer-badge" id="drawerCloudCount">0</span></button>
@@ -2424,6 +2529,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       tasks: {},
       interviewAnswers: {},
       changelog: [],
+      visitPlan: null,
       settings: { actorName: "", evalDate: "", templateMode: false },
       pdfUrl: null,
       pendingAttachTarget: null
@@ -2575,6 +2681,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
           state.interviewAnswers =
             parsed.interviewAnswers && typeof parsed.interviewAnswers === "object" ? parsed.interviewAnswers : {};
           state.changelog = Array.isArray(parsed.changelog) ? parsed.changelog : [];
+          state.visitPlan = parsed.visitPlan && typeof parsed.visitPlan === "object" ? parsed.visitPlan : null;
           state.settings = Object.assign(
             { actorName: "", evalDate: "", templateMode: false },
             parsed.settings && typeof parsed.settings === "object" ? parsed.settings : {}
@@ -2602,6 +2709,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
             tasks: state.tasks,
             interviewAnswers: state.interviewAnswers,
             changelog: state.changelog,
+            visitPlan: state.visitPlan,
             settings: state.settings
           })
         );
@@ -3343,6 +3451,164 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       return card;
     }
 
+
+    const PLAN_ACTIVITIES = [
+      { id: "welcome", label: "استقبال وترحيب", icon: '<path d="M3 10.5L12 3l9 7.5V21H3v-10.5z"/><path d="M9.5 21v-6h5v6"/>' },
+      { id: "principal", label: "مقابلة المدير", icon: '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/>' },
+      { id: "class", label: "زيارات صفية", icon: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>' },
+      { id: "tour", label: "جولة ميدانية للمبنى", icon: '<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>' },
+      { id: "files", label: "فحص ملفات", icon: '<path d="M3 7h6l2 2h10v10H3V7z"/><path d="M9 15l2 2 4-4"/>' },
+      { id: "students", label: "مقابلة طلاب", icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>' },
+      { id: "teachers", label: "مقابلة معلمين", icon: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>' },
+      { id: "counselor", label: "مقابلة الموجه الطلابي", icon: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/>' },
+      { id: "meeting", label: "اجتماع فريق التقويم", icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>' },
+      { id: "break", label: "استراحة", icon: '<path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>' },
+      { id: "closing", label: "اجتماع ختامي", icon: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>' },
+      { id: "other", label: "نشاط آخر", icon: '<path d="M12 5v14M5 12h14"/>' }
+    ];
+
+    function planActivity(id) {
+      for (let i = 0; i < PLAN_ACTIVITIES.length; i++) if (PLAN_ACTIVITIES[i].id === id) return PLAN_ACTIVITIES[i];
+      return PLAN_ACTIVITIES[PLAN_ACTIVITIES.length - 1];
+    }
+
+    function planIconSvg(id) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + planActivity(id).icon + '</svg>';
+    }
+
+    function defaultVisitPlan() {
+      let n = 0;
+      const mk = (type, time) => ({ id: "plan_" + (++n), type: type, time: time, note: "" });
+      return {
+        day1: [mk("welcome", "07:30"), mk("principal", "08:00"), mk("class", "09:00"), mk("files", "11:00"), mk("students", "12:00")],
+        day2: [mk("tour", "07:30"), mk("teachers", "09:00"), mk("files", "10:30"), mk("counselor", "11:30"), mk("closing", "12:30")]
+      };
+    }
+
+    function ensureVisitPlan() {
+      const valid = (arr) => Array.isArray(arr) ? arr.filter((a) => a && typeof a === "object").map((a, i) => ({
+        id: String(a.id || ("plan_x" + i)),
+        type: planActivity(a.type).id,
+        time: typeof a.time === "string" ? a.time : "",
+        note: typeof a.note === "string" ? a.note : ""
+      })) : null;
+      if (!state.visitPlan || typeof state.visitPlan !== "object") state.visitPlan = defaultVisitPlan();
+      const d1 = valid(state.visitPlan.day1), d2 = valid(state.visitPlan.day2);
+      if (d1 === null && d2 === null) state.visitPlan = defaultVisitPlan();
+      else state.visitPlan = { day1: d1 || [], day2: d2 || [] };
+      return state.visitPlan;
+    }
+
+    function buildScheduleCard() {
+      const plan = ensureVisitPlan();
+      const card = document.createElement("section");
+      card.className = "section-card plan-card";
+      const total = plan.day1.length + plan.day2.length;
+      const optionsHtml = (sel) => PLAN_ACTIVITIES.map((a) =>
+        '<option value="' + a.id + '"' + (a.id === sel ? " selected" : "") + ">" + a.label + "</option>").join("");
+      const dayHtml = (dayKey, dayTitle, daySub) => {
+        const items = plan[dayKey];
+        const rows = items.length ? items.map((a, idx) => `
+          <div class="plan-row" data-plan-row="${dayKey}:${idx}">
+            <span class="plan-dot" aria-hidden="true"></span>
+            <span class="plan-icon">${planIconSvg(a.type)}</span>
+            <div class="plan-fields">
+              <select class="plan-type" data-plan-type="${dayKey}:${idx}" aria-label="نوع النشاط">${optionsHtml(a.type)}</select>
+              <input type="text" class="plan-note" data-plan-note="${dayKey}:${idx}" placeholder="ملحوظة اختيارية (مكان، مسؤول...)" value="${escapeAttr(a.note)}" aria-label="ملحوظة النشاط" />
+            </div>
+            <input type="time" class="plan-time" data-plan-time="${dayKey}:${idx}" value="${escapeAttr(a.time)}" aria-label="وقت النشاط" />
+            <span class="plan-print-text">${escapeAttr(planActivity(a.type).label)}${a.time ? " — " + escapeAttr(a.time) : ""}${a.note ? " (" + escapeAttr(a.note) + ")" : ""}</span>
+            <div class="plan-row-btns">
+              <button type="button" class="plan-mini" data-plan-move="${dayKey}:${idx}:-1" ${idx === 0 ? "disabled" : ""} aria-label="تقديم النشاط" title="تقديم">▲</button>
+              <button type="button" class="plan-mini" data-plan-move="${dayKey}:${idx}:1" ${idx === items.length - 1 ? "disabled" : ""} aria-label="تأخير النشاط" title="تأخير">▼</button>
+              <button type="button" class="plan-mini danger" data-plan-del="${dayKey}:${idx}" aria-label="حذف النشاط" title="حذف">✕</button>
+            </div>
+          </div>`).join("")
+          : '<div class="empty-note plan-empty">لا أنشطة بعد في هذا اليوم — أضف أول نشاط من الأسفل.</div>';
+        return `
+          <div class="domain-banner plan-day-banner">
+            <span class="domain-banner-title">${dayTitle} <span class="plan-day-sub">${daySub}</span></span>
+            <span class="domain-banner-pct">${items.length} نشاط</span>
+          </div>
+          <div class="plan-timeline">${rows}</div>
+          <div class="plan-add-bar">
+            <select class="plan-add-select" id="planAddType_${dayKey}" aria-label="اختر نشاطاً لإضافته">${optionsHtml("class")}</select>
+            <input type="time" class="plan-add-time" id="planAddTime_${dayKey}" aria-label="وقت النشاط الجديد" />
+            <button type="button" class="mini-btn primary" data-plan-add="${dayKey}">+ إضافة نشاط</button>
+          </div>`;
+      };
+      card.innerHTML = `
+        ${buildPrintHeaderHtml("٢. الخطة الزمنية لزيارة التقويم")}
+        <div class="section-head">
+          <h2 class="section-title">٢. الخطة الزمنية لزيارة التقويم (يومان)</h2>
+          <div class="mini-actions">
+            ${createPrintButtonHtml("الخطة الزمنية لزيارة التقويم")}
+            <span class="tag">${total} نشاطاً</span>
+          </div>
+        </div>
+        <p class="ev-hint">اختر النشاط من القائمة المنسدلة، وحدّد وقته، وأضف أكثر من نشاط في اليوم الواحد. تُحفظ الخطة تلقائياً.</p>
+        <div class="plan-summary">
+          <span class="plan-chip">اليوم الأول: <b>${plan.day1.length}</b></span>
+          <span class="plan-chip">اليوم الثاني: <b>${plan.day2.length}</b></span>
+        </div>
+        ${dayHtml("day1", "اليوم الأول", "الاستقبال والزيارات والمقابلات")}
+        ${dayHtml("day2", "اليوم الثاني", "الجولة والفحص والختام")}
+      `;
+      const parseKey = (v) => { const p = String(v).split(":"); return { day: p[0], idx: Number(p[1]), dir: Number(p[2] || 0) }; };
+      card.querySelectorAll("[data-plan-add]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const day = btn.dataset.planAdd;
+          const type = card.querySelector("#planAddType_" + day).value;
+          const time = card.querySelector("#planAddTime_" + day).value;
+          ensureVisitPlan()[day].push({ id: "plan_" + Date.now(), type: type, time: time, note: "" });
+          logChange("إضافة نشاط للخطة الزمنية", planActivity(type).label);
+          saveState(); render();
+          showToast("أُضيف النشاط إلى الخطة الزمنية");
+        });
+      });
+      card.querySelectorAll("[data-plan-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = parseKey(btn.dataset.planDel);
+          const removed = ensureVisitPlan()[k.day].splice(k.idx, 1)[0];
+          logChange("حذف نشاط من الخطة الزمنية", removed ? planActivity(removed.type).label : "");
+          saveState(); render();
+        });
+      });
+      card.querySelectorAll("[data-plan-move]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = parseKey(btn.dataset.planMove);
+          const arr = ensureVisitPlan()[k.day];
+          const j = k.idx + k.dir;
+          if (j < 0 || j >= arr.length) return;
+          const tmp = arr[k.idx]; arr[k.idx] = arr[j]; arr[j] = tmp;
+          saveState(); render();
+        });
+      });
+      card.querySelectorAll("[data-plan-type]").forEach((sel) => {
+        sel.addEventListener("change", () => {
+          const k = parseKey(sel.dataset.planType);
+          ensureVisitPlan()[k.day][k.idx].type = sel.value;
+          saveState(); render();
+        });
+      });
+      card.querySelectorAll("[data-plan-time]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const k = parseKey(inp.dataset.planTime);
+          ensureVisitPlan()[k.day][k.idx].time = inp.value;
+          saveState();
+        });
+      });
+      card.querySelectorAll("[data-plan-note]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const k = parseKey(inp.dataset.planNote);
+          ensureVisitPlan()[k.day][k.idx].note = inp.value.trim();
+          saveState();
+        });
+      });
+      bindPrintButtons(card);
+      return card;
+    }
+
     function buildRecordsDomainsCard() {
       const card = document.createElement("section");
       card.className = "section-card";
@@ -3438,8 +3704,15 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
       const checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
       const chevronIcon = '<svg class="ev-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
-      const itemsHtml = filtered.length
-        ? filtered.map((item) => {
+      const evDomainOf = (text) => {
+        if (text.indexOf("(الإدارة المدرسية)") >= 0) return "الإدارة المدرسية";
+        if (text.indexOf("(التعليم والتعلم)") >= 0) return "التعليم والتعلم";
+        if (text.indexOf("(نواتج التعلم)") >= 0) return "نواتج التعلم";
+        if (text.indexOf("(البيئة المدرسية)") >= 0) return "البيئة المدرسية";
+        return "المقابلات والزيارات الصفية";
+      };
+      const evDomainOrder = ["الإدارة المدرسية", "التعليم والتعلم", "نواتج التعلم", "البيئة المدرسية", "المقابلات والزيارات الصفية"];
+      const evItemHtml = (item) => {
             const st = state.checks[item.id] || "";
             const evIdx = item.num - 1;
             const recId = evidenceRecordId(evIdx);
@@ -3464,7 +3737,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
                       <span class="ev-face ev-face-back">${att ? checkIcon : clipIcon}</span>
                     </span></span>
                     <span class="ev-num">${item.num}</span>
-                    <span class="ev-text">${escapeAttr(item.text)}${att ? ' <span class="ev-linked-badge">شاهد مرتبط ✓</span>' : ""}</span>
+                    <span class="ev-text">${escapeAttr(item.text.replace(/\s*\([^)]*\)\s*$/, ""))}${att ? ' <span class="ev-linked-badge">شاهد مرتبط ✓</span>' : ""}</span>
                     ${chevronIcon}
                   </button>
                   <div class="row-controls">${renderTriStateHtml(item.id)}</div>
@@ -3479,6 +3752,18 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
                 </div>
               </article>
             `;
+          };
+      const itemsHtml = filtered.length
+        ? evDomainOrder.map((domName) => {
+            const domItems = filtered.filter((it) => evDomainOf(it.text) === domName);
+            if (!domItems.length) return "";
+            const doneCount = domItems.filter((it) => state.checks[it.id] === "done").length;
+            const linkedCount = domItems.filter((it) => evidenceLinkedAttachment(it.num - 1)).length;
+            const pct = Math.round(doneCount * 100 / domItems.length);
+            return '<div class="domain-banner ev-domain-banner"><span class="domain-banner-title">' + domName +
+              '</span><span class="domain-banner-pct">' + doneCount + "/" + domItems.length + " منجز • " + linkedCount + ' شاهد مرتبط</span></div>' +
+              '<div class="ev-progress" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
+              '<div class="ev-grid">' + domItems.map(evItemHtml).join("") + "</div>";
           }).join("")
         : `<div class="empty-note">لا توجد شواهد مطابقة للبحث</div>`;
 
@@ -3492,7 +3777,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
           </div>
         </div>
         <p class="ev-hint">اضغط أي بند لقلب أيقونته وعرض السجل المرتبط به وشاهده. الإرفاق يتم من السجلات الأساسية فقط.</p>
-        <div class="ev-list">${itemsHtml}</div>
+        <div class="ev-groups">${itemsHtml}</div>
       `;
 
       card.querySelectorAll("[data-ev-toggle]").forEach((btn) => {
@@ -4420,7 +4705,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
           attachments: state.attachments, schoolAttach: state.schoolAttach, teamMembers: state.teamMembers,
           school: state.school, lists: state.lists, pdfMeta: state.pdfMeta,
           tasks: state.tasks, interviewAnswers: state.interviewAnswers,
-          changelog: state.changelog, settings: state.settings
+          changelog: state.changelog, visitPlan: state.visitPlan, settings: state.settings
         }
       };
     }
@@ -4462,6 +4747,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
           state.tasks = d.tasks && typeof d.tasks === "object" ? d.tasks : {};
           state.interviewAnswers = d.interviewAnswers && typeof d.interviewAnswers === "object" ? d.interviewAnswers : {};
           state.changelog = Array.isArray(d.changelog) ? d.changelog : [];
+          state.visitPlan = d.visitPlan && typeof d.visitPlan === "object" ? d.visitPlan : null;
           state.settings = Object.assign({ actorName: "", evalDate: "", templateMode: false }, d.settings || {});
           logChange("استيراد نسخة احتياطية", file.name);
           saveState(); render();
@@ -4561,7 +4847,7 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
         viewport.appendChild(buildRecordsDomainsCard());
         viewport.appendChild(buildEvidenceMatrixCard());
         viewport.appendChild(buildInterviewCard());
-        viewport.appendChild(buildSectionCard("schedule", SECTIONS_DATA.schedule));
+        viewport.appendChild(buildScheduleCard());
         viewport.appendChild(buildDriveStructureCard());
         viewport.appendChild(buildInfoCloudCard());
         viewport.appendChild(buildDirectoryCard("parents", "أرقام أولياء الأمور (966)", "اولياء_امور_966"));
@@ -4569,6 +4855,8 @@ body{font-family:"Segoe UI",Tahoma,"Geeza Pro",Arial,sans-serif!important;font-s
         viewport.appendChild(buildDirectoryCard("students", "أرقام الطلاب (966)", "طلاب_966"));
       } else if (state.view === "welcome") {
         viewport.appendChild(buildWelcomeWithGreetingCard());
+      } else if (state.view === "schedule") {
+        viewport.appendChild(buildScheduleCard());
       } else if (state.view === "bag") {
         viewport.appendChild(buildBagCard());
       } else if (state.view === "records") {
