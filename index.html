@@ -3342,5 +3342,100 @@
       loadPdfFromDb();
     }
   </script>
+
+<style id="approved-14578-10">
+#coverReadiness{margin:8px auto 0;padding:7px 18px;border:1.5px solid var(--gold);border-radius:999px;background:rgba(244,214,140,.18);color:#fff;font-weight:800;width:fit-content;max-width:92%}
+#coverReadiness b{font-size:26px;color:#f4d68c}
+#btnOneUpload{margin-top:8px;padding:7px 18px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:#fff;font-weight:800;cursor:pointer;font-family:inherit}
+#cloudDot{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline-end:10px;width:13px;height:13px;border-radius:50%;background:#c89d3c;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.3);z-index:9999}
+@media print{#cloudDot,#btnOneUpload{display:none!important}}
+</style>
+<script id="approved-14578-10-js">
+(function(){
+var LS="asbtar_readiness_v9",TOTAL=90;
+function data(){try{return JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){return{}}}
+function stats(){var d=data(),checks=d.checks||{},done=0;Object.keys(checks).forEach(function(k){if(checks[k]==="done")done++});done=Math.min(done,TOTAL);return{done:done,total:TOTAL,pct:TOTAL?Math.round(done/TOTAL*100):0,d:d}}
+function ar(n){return Number(n).toLocaleString("ar-SA")}
+function readiness(){
+ var wrap=document.querySelector(".cover-emblem-wrap");if(!wrap)return;
+ var el=document.getElementById("coverReadiness");
+ if(!el){el=document.createElement("div");el.id="coverReadiness";wrap.appendChild(el);
+  var b=document.createElement("button");b.type="button";b.id="btnOneUpload";b.textContent="رفع شاهد واحد — يصنّف ويربط تلقائياً";wrap.appendChild(b);
+  var inp=document.createElement("input");inp.type="file";inp.hidden=true;inp.accept=".xlsx,.xls,.csv,.pdf,.doc,.docx,.png,.jpg,.jpeg";document.body.appendChild(inp);
+  b.onclick=function(){inp.click()};inp.onchange=function(){if(inp.files[0])oneUpload(inp.files[0]);inp.value=""};}
+ var s=stats(),h="الجاهزية <b>"+ar(s.pct)+"٪</b> — المنجز "+ar(s.done)+" من "+ar(s.total);if(el.innerHTML!==h)el.innerHTML=h;
+}
+function classify(name){
+ var n=name.toLowerCase();
+ var rules=[
+  [/نافس|اختبار|نواتج|تحصيل/,"cld_8","نواتج التعلم"],
+  [/سلامة|دفاع|إخلاء|صيانة|مبنى|صحي/,"cld_4","المبنى والأمن والسلامة"],
+  [/تعليم|تعلم|درس|منهج|معلم|رخص|تطوير مهني/,"cld_3","التعلم والتعليم"],
+  [/شراكة|ولي|أولياء|مجتمع/,"cld_6","الشراكة المجتمعية"],
+  [/تقويم ذاتي|تحسين/,"cld_5","التقويم الذاتي وخطة التحسين"],
+  [/خطة|تشغيلية|إدارة|لجنة|اجتماع/,"cld_1","الإدارة المدرسية"]];
+ for(var i=0;i<rules.length;i++)if(rules[i][0].test(n))return{id:rules[i][1],label:rules[i][2]};
+ return{id:"cld_0",label:"التقويم المدرسي الخارجي"};
+}
+function oneUpload(f){
+ var c=classify(f.name),d=data();d.attachments=d.attachments||{};d.checks=d.checks||{};
+ d.attachments[c.id]={name:f.name,sizeKb:Math.max(1,Math.round(f.size/1024)),domain:c.label,at:new Date().toISOString()};
+ try{localStorage.setItem(LS,JSON.stringify(d))}catch(e){}
+ alert("تم رفع الشاهد وتصنيفه وربطه بمحور: "+c.label);location.reload();
+}
+function fixText(){
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+ while(n=w.nextNode()){var s=n.nodeValue;if(!s)continue;var o=s;
+  s=s.replace(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g,"$3/$1/$2");
+  s=s.replace(/\b(\d{1,2}):(\d{2})\s*AM\b/gi,"$1:$2 صباحاً").replace(/\b(\d{1,2}):(\d{2})\s*PM\b/gi,"$1:$2 مساءً");
+  s=s.replace(/تم:\s*(\d+)\s*\/\s*(\d+)/g,"المنجز $1 من $2");
+  s=s.replace(/المرفقات السحابية:\s*(\d+)\s*\/\s*(\d+)/g,"المرفقات السحابية: المنجز $1 من $2");
+  if(s!==o)n.nodeValue=s;}
+ document.querySelectorAll(".drawer-badge,.tag").forEach(function(el){
+  var t=(el.textContent||"").trim();
+  if(t==="0"||/^0\s*\/\s*\d+$/.test(t))el.style.display="none";});
+ document.querySelectorAll("input").forEach(function(inp){
+  if(inp.value==="0")inp.value="";if(inp.placeholder==="0")inp.placeholder="";});
+}
+function report(){
+ var s=stats(),d=s.d,att=d.attachments||{},rows="";
+ Object.keys(att).forEach(function(k){rows+="<tr><td>"+(att[k].domain||"شاهد")+"</td><td>"+String(att[k].name||"").replace(/</g,"&lt;")+"</td></tr>"});
+ if(!rows)rows="<tr><td colspan='2'>لا شواهد مرفقة بعد</td></tr>";
+ var date=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
+ var w=window.open("","_blank");if(!w){window.print();return}
+ w.document.write("<html dir='rtl' lang='ar'><head><meta charset='utf-8'><title>تقرير الجاهزية</title><style>body{font-family:serif;padding:32px;color:#33121f}h1{color:#6b0f1a}.pct{font-size:44px;font-weight:900;color:#6b0f1a}table{width:100%;border-collapse:collapse}td,th{border:1px solid #cbb99a;padding:8px;text-align:right}</style></head><body><h1>تقرير جاهزية ثانوية اسبطر</h1><p>"+date+"</p><div class='pct'>"+ar(s.pct)+"٪</div><p>المنجز "+ar(s.done)+" من "+ar(s.total)+" بنداً</p><h2>الشواهد المرفقة مصنفة بمحاورها</h2><table><tr><th>المحور</th><th>الشاهد</th></tr>"+rows+"</table><p>مدير المدرسة: خلف فريح العنزي</p><script>window.onload=function(){window.print()}<\/script></body></html>");
+ w.document.close();
+}
+/* مزامنة سحابية بنقطة صغيرة */
+var SB="https://jyexrwgjhepcrgnmicak.supabase.co",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp5ZXhyd2dqaGVwY3Jnbm1pY2FrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTIzMDYsImV4cCI6MjExMzcyODMwNn0.mybqZasZ0D-MR7Y5lcQBHfrBnw7ljT-23aTvvbowM-4",ROW="asbtar-readiness",TS="asbtar_cloud_ts";
+var dot=document.createElement("div");dot.id="cloudDot";dot.title="المزامنة السحابية";
+function setDot(c,t){dot.style.background=c;dot.title=t}
+function hdr(){return{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"}}
+var pushing=false,timer=null,applying=false;
+function push(){var raw=localStorage.getItem(LS);if(!raw||pushing)return;pushing=true;setDot("#c89d3c","جارٍ الحفظ السحابي");
+ var h=hdr();h.Prefer="resolution=merge-duplicates,return=minimal";
+ fetch(SB+"/rest/v1/campaign_state",{method:"POST",headers:h,body:JSON.stringify({id:ROW,data:JSON.parse(raw),updated_at:new Date().toISOString()})})
+ .then(function(r){pushing=false;if(r.ok){localStorage.setItem(TS,String(Date.now()));setDot("#2e7d32","محفوظ سحابياً")}else setDot("#b3261e","تعذّر الحفظ السحابي")})
+ .catch(function(){pushing=false;setDot(navigator.onLine?"#b3261e":"#888",navigator.onLine?"تعذّر الحفظ السحابي":"غير متصل — محفوظ محلياً")});}
+function pull(){fetch(SB+"/rest/v1/campaign_state?id=eq."+ROW+"&select=data,updated_at",{headers:hdr()})
+ .then(function(r){return r.ok?r.json():[]}).then(function(rows){
+  if(!rows.length){push();return}
+  var ct=Date.parse(rows[0].updated_at)||0,lt=parseInt(localStorage.getItem(TS)||"0",10)||0;
+  var cr=JSON.stringify(rows[0].data),lr=localStorage.getItem(LS);
+  if(ct>lt+2000&&cr!==lr){applying=true;localStorage.setItem(LS,cr);localStorage.setItem(TS,String(ct));applying=false;setDot("#2e7d32","تم التحديث سحابياً");
+   if(!sessionStorage.getItem("asbtar_cloud_reloaded")){sessionStorage.setItem("asbtar_cloud_reloaded","1");location.reload()}}
+  else setDot("#2e7d32","محفوظ سحابياً");})
+ .catch(function(){setDot(navigator.onLine?"#b3261e":"#888","المزامنة غير متاحة — العمل محفوظ محلياً")});}
+try{var orig=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(k===LS&&!applying){clearTimeout(timer);timer=setTimeout(push,1500);readiness()}}}catch(e){}
+window.addEventListener("online",function(){push();pull()});
+setInterval(function(){if(navigator.onLine)pull()},60000);
+function run(){document.body.appendChild(dot);readiness();fixText();
+ var tp=document.getElementById("btnTopPrint");if(tp&&!tp.dataset.report){tp.dataset.report="1";tp.textContent="تقرير الطباعة";tp.title="تقرير الجاهزية بضغطة واحدة";
+  tp.addEventListener("click",function(e){e.stopImmediatePropagation();e.preventDefault();report()},true);}
+ setTimeout(pull,800);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+var obs=new MutationObserver(function(){obs.disconnect();fixText();readiness();obs.observe(document.documentElement,{childList:true,subtree:true})});obs.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
