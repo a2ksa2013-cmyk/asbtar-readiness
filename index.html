@@ -3350,7 +3350,17 @@
 #managerSignature{display:block;width:100%;max-width:260px;height:90px;margin:6px auto 2px;background:#fff;border:1px dashed var(--gold);border-radius:8px;touch-action:none}
 #btnClearSignature{margin:4px auto 0;padding:3px 14px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--maroon);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
 #signatureHint{font-size:11px;color:var(--muted);font-weight:700}
-@media print{#cloudDot,#btnOneUpload,#btnClearSignature,#signatureHint{display:none!important}#managerSignature{border:0}}
+#cloudDot{display:none!important}
+#coverLoginSelect{font-family:inherit;font-size:1em;font-weight:700;color:#f9e6b8;background:rgba(0,0,0,.26);border:1px solid rgba(200,157,60,.55);border-radius:999px;padding:5px 14px;cursor:pointer;text-align:center}
+#coverLoginSelect option{color:#2b060a;font-family:inherit;font-size:1em}
+select.mini-btn{font-family:inherit}
+.witness-overlay{position:fixed;inset:0;background:rgba(43,6,10,.72);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px}
+.witness-card{background:#fffdf9;color:#33121f;border:1.5px solid var(--gold);border-radius:14px;max-width:560px;width:100%;max-height:88dvh;overflow:auto;padding:18px;text-align:center;font-family:inherit}
+.witness-card h3{margin:0 0 10px;color:var(--maroon-dark)}
+.witness-card img,.witness-card iframe{max-width:100%;width:100%;border:0;border-radius:8px}
+.witness-card iframe{height:55dvh}
+.witness-close{margin-top:12px;padding:6px 22px;border-radius:999px;border:1.5px solid var(--gold);background:var(--gold-light);color:var(--maroon-dark);font-family:inherit;font-weight:800;cursor:pointer}
+@media print{#cloudDot,#btnOneUpload,#btnClearSignature,#signatureHint,#coverLoginSelect{display:none!important}#managerSignature{border:0}}
 </style>
 <script id="approved-14578-10-js">
 (function(){
@@ -3360,12 +3370,20 @@ function stats(){var d=data(),checks=d.checks||{},done=0;Object.keys(checks).for
 function ar(n){return Number(n).toLocaleString("ar-SA")}
 function readiness(){
  var wrap=document.querySelector(".cover-emblem-wrap");if(!wrap)return;
- var el=document.getElementById("coverReadiness");
- if(!el){el=document.createElement("button");el.type="button";el.id="coverReadiness";el.title="الجاهزية";el.setAttribute("aria-label","الجاهزية");wrap.appendChild(el);
+ var old=document.getElementById("coverReadiness");if(old)old.remove();
+ if(!document.getElementById("btnOneUpload")){
   var b=document.createElement("button");b.type="button";b.id="btnOneUpload";b.textContent="رفع شاهد واحد — يصنّف ويربط تلقائياً";wrap.appendChild(b);
   var inp=document.createElement("input");inp.type="file";inp.hidden=true;inp.accept=".xlsx,.xls,.csv,.pdf,.doc,.docx,.png,.jpg,.jpeg";document.body.appendChild(inp);
   b.onclick=function(){inp.click()};inp.onchange=function(){if(inp.files[0])oneUpload(inp.files[0]);inp.value=""};}
- var s=stats(),h=ar(s.pct)+"٪";if(el.textContent!==h)el.textContent=h;
+ var vis=document.getElementById("coverBtnVisitors");
+ var ach=document.getElementById("coverBtnAchievement");
+ if(vis&&!ach){
+  ach=document.createElement("button");ach.type="button";ach.className="cover-icon-action";ach.id="coverBtnAchievement";ach.title="عداد الإنجاز";
+  ach.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>الإنجاز</span><span class="cover-visitor-badge" id="coverAchievementCount">٠٪</span>';
+  vis.parentNode.insertBefore(ach,vis.nextSibling);
+ }
+ var badge=document.getElementById("coverAchievementCount");
+ if(badge){var h=ar(stats().pct)+"٪";if(badge.textContent!==h)badge.textContent=h;}
 }
 function classify(name){
  var n=name.toLowerCase();
@@ -3380,10 +3398,14 @@ function classify(name){
  return{id:"cld_0",label:"التقويم المدرسي الخارجي"};
 }
 function oneUpload(f){
- var c=classify(f.name),d=data();d.attachments=d.attachments||{};d.checks=d.checks||{};
- d.attachments[c.id]={name:f.name,sizeKb:Math.max(1,Math.round(f.size/1024)),domain:c.label,at:new Date().toISOString()};
- try{localStorage.setItem(LS,JSON.stringify(d))}catch(e){}
- alert("تم رفع الشاهد وتصنيفه وربطه بمحور: "+c.label);location.reload();
+ var c=classify(f.name);
+ function save(dataUrl){var d=data();d.attachments=d.attachments||{};d.checks=d.checks||{};
+  d.attachments[c.id]={name:f.name,sizeKb:Math.max(1,Math.round(f.size/1024)),domain:c.label,at:new Date().toISOString(),type:f.type||""};
+  if(dataUrl)d.attachments[c.id].dataUrl=dataUrl;
+  try{localStorage.setItem(LS,JSON.stringify(d))}catch(e){}
+  alert("تم رفع الشاهد وتصنيفه وربطه بمحور: "+c.label);location.reload();}
+ if(f.size<=2621440&&window.FileReader){var r=new FileReader();r.onload=function(){save(r.result)};r.onerror=function(){save(null)};r.readAsDataURL(f);}
+ else save(null);
 }
 function fixText(){
  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
@@ -3461,32 +3483,138 @@ function signaturePad(){
  var hintEl=document.getElementById("signatureHint");if(hintEl)hintEl.style.display=mgr?"":"none";
  var clrEl=document.getElementById("btnClearSignature");if(clrEl)clrEl.style.display=mgr?"":"none";
 }
+
+function escHtml(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function openWitness(att){
+ var old=document.querySelector(".witness-overlay");if(old)old.remove();
+ var ov=document.createElement("div");ov.className="witness-overlay";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","عرض الشاهد");
+ var src=att&&(att.dataUrl||att.url||att.href||"");
+ var type=(att&&att.type)||"";
+ var body="";
+ if(src&&(/image\//.test(type)||/^data:image\//.test(src)||/\.(png|jpe?g|gif|webp)(\?|$)/i.test(src)))body='<img alt="الشاهد المرفق" src="'+escHtml(src)+'">';
+ else if(src&&(/pdf/.test(type)||/^data:application\/pdf/.test(src)||/\.pdf(\?|$)/i.test(src)))body='<iframe title="الشاهد المرفق" src="'+escHtml(src)+'"></iframe>';
+ else if(src)body='<p><a href="'+escHtml(src)+'" target="_blank" rel="noopener">فتح الشاهد للعرض</a></p>';
+ else body='<p>هذا الشاهد مسجل باسمه وبياناته، ولم يُحفظ محتوى ملفه للعرض. يعيد المدير رفعه ليظهر هنا للمشاهد.</p>';
+ var meta=[];
+ if(att&&att.domain)meta.push("المحور: "+escHtml(att.domain));
+ if(att&&att.sizeKb)meta.push("الحجم: "+ar(att.sizeKb)+" كيلوبايت");
+ if(att&&att.at){try{meta.push(new Intl.DateTimeFormat("ar-SA",{day:"numeric",month:"long",year:"numeric"}).format(new Date(att.at)))}catch(e){}}
+ ov.innerHTML='<div class="witness-card"><h3>عرض الشاهد</h3><p><strong>'+escHtml(att?att.name:"")+'</strong></p>'+(meta.length?'<p>'+meta.join(" • ")+'</p>':"")+body+'<br><button type="button" class="witness-close">إغلاق</button></div>';
+ ov.addEventListener("click",function(e){if(e.target===ov||e.target.closest(".witness-close"))ov.remove()});
+ document.body.appendChild(ov);
+}
+function downloadList(type,file,format){
+ var rows=((data()||{}).lists||{})[type]||[];
+ if(!rows.length){alert("لا توجد أرقام للتنزيل");return}
+ var cols=[];rows.forEach(function(r){Object.keys(r).forEach(function(k){if(cols.indexOf(k)<0)cols.push(k)})});
+ if(format==="excel"){
+  if(window.XLSX&&XLSX.utils&&XLSX.writeFile){
+   var ws=XLSX.utils.json_to_sheet(rows);var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"الأرقام");XLSX.writeFile(wb,file+".xlsx");return;
+  }
+  var html='<html dir="rtl"><head><meta charset="utf-8"></head><body><table border="1"><tr>'+cols.map(function(c){return "<th>"+escHtml(c)+"</th>"}).join("")+"</tr>"+
+   rows.map(function(r){return "<tr>"+cols.map(function(c){return "<td>"+escHtml(r[c])+"</td>"}).join("")+"</tr>"}).join("")+"</table></body></html>";
+  var blob=new Blob(["\ufeff"+html],{type:"application/vnd.ms-excel;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file+".xls";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);return;
+ }
+ var w=window.open("","_blank");
+ if(!w){alert("تعذر فتح نافذة PDF");return}
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>تنزيل الأرقام</title><style>body{font-family:serif;padding:28px;color:#33121f}h1{color:#6b0f1a}table{width:100%;border-collapse:collapse}td,th{border:1px solid #cbb99a;padding:8px;text-align:right}</style></head><body><h1>'+escHtml(file.replace(/_/g," "))+'</h1><table><tr><th>م</th>'+cols.map(function(c){return "<th>"+escHtml(c)+"</th>"}).join("")+"</tr>"+
+  rows.map(function(r,i){return "<tr><td>"+ar(i+1)+"</td>"+cols.map(function(c){return "<td>"+escHtml(r[c])+"</td>"}).join("")+"</tr>"}).join("")+
+  '</table><script>window.onload=function(){window.print()}<\/script></body></html>');
+ w.document.close();
+}
+function transformDownloads(){
+ document.querySelectorAll("[data-export]").forEach(function(btn){
+  var sel=document.createElement("select");
+  sel.className=btn.className;sel.setAttribute("aria-label","تنزيل الأرقام");
+  sel.innerHTML='<option value="">تنزيل</option><option value="excel">Excel</option><option value="pdf">PDF</option>';
+  var type=btn.getAttribute("data-export"),file=btn.getAttribute("data-file")||"الأرقام";
+  sel.addEventListener("change",function(){if(sel.value)downloadList(type,file,sel.value);sel.value="";});
+  btn.parentNode.replaceChild(sel,btn);
+ });
+}
+function ensureLogin(){
+ var host=document.querySelector(".cover-below-welcome");if(!host)return;
+ var sel=document.getElementById("coverLoginSelect");
+ if(!sel){
+  sel=document.createElement("select");sel.id="coverLoginSelect";sel.setAttribute("aria-label","أسلوب الدخول");
+  var enter=document.getElementById("btnEnterApp");
+  if(enter&&enter.parentNode===host)host.insertBefore(sel,enter.nextSibling);else host.appendChild(sel);
+  sel.addEventListener("change",function(){
+   var v=sel.value;
+   if(v==="manager")managerLogin();
+   else if(v==="lock"){localStorage.removeItem(ROLE_KEY);applyRole();alert("تم القفل. أنت الآن مشاهد: عرض الشاهد فقط دون إضافة أو تعديل.");}
+   else if(v==="change"){
+    var a=prompt("أدخل رمز مدير جديداً من 4 أرقام فأكثر:","");
+    if(a!==null){a=a.trim();if(/^\d{4,}$/.test(a)){localStorage.setItem(CODE_KEY,a);alert("تم تغيير رمز المدير.");}else alert("الرمز يجب أن يكون 4 أرقام فأكثر.");}
+   }
+   applyRole();
+  });
+ }
+ var mgr=isManager();
+ var want=mgr?'<option value="manager">الدخول: المدير</option><option value="lock">قفل (مشاهد)</option><option value="change">تغيير رمز المدير</option>'
+             :'<option value="viewer">الدخول: مشاهد</option><option value="manager">دخول المدير</option>';
+ if(sel.innerHTML!==want)sel.innerHTML=want;
+ sel.value=mgr?"manager":"viewer";
+}
+function managerLogin(){
+ var c=prompt("دخول المدير فقط لإضافة المرفقات وتعديلها.\nأدخل رمز المدير:","");
+ if(c===null)return;
+ if(c.trim()===managerCode()){localStorage.setItem(ROLE_KEY,"manager");applyRole();alert("تم تفعيل وضع المدير: يمكنك إضافة المرفقات وتعديلها.");}
+ else alert("رمز غير صحيح. تبقى مشاهداً: عرض الشاهد فقط دون إضافة أو تعديل.");
+}
 function applyRole(){
- var mgr=isManager();signaturePad();
+ var mgr=isManager();signaturePad();ensureLogin();transformDownloads();
  var one=document.getElementById("btnOneUpload");if(one)one.style.display=mgr?"":"none";
  document.querySelectorAll("[data-attach-id]").forEach(function(b){
   var has=b.classList.contains("has-file");
-  if(!mgr&&!has)b.style.display="none";else b.style.display="";
-  if(!mgr&&has)b.title="عرض المرفق";
+  var span=b.querySelector("span");
+  if(span&&!b.dataset.origLabel)b.dataset.origLabel=span.textContent;
+  if(!mgr&&!has){b.style.display="none";}
+  else{b.style.display="";}
+  if(!mgr&&has){b.title="عرض الشاهد";if(span)span.textContent="عرض الشاهد";}
+  if(mgr&&span&&b.dataset.origLabel)span.textContent=b.dataset.origLabel;
  });
- ["coverBtnExcel","coverBtnPdf","drawerBtnSurveyExcel","drawerBtnSchedulePdf","btnSchoolAttachFile"].forEach(function(id){
+ ["coverBtnExcel","coverBtnPdf","drawerBtnSurveyExcel","drawerBtnSchedulePdf","btnSchoolAttachFile","btnSchoolClearAttach","inlinePdfUpload","inlinePdfClear"].forEach(function(id){
   var el=document.getElementById(id);if(el)el.style.display=mgr?"":"none";});
- document.querySelectorAll("[data-attach-excel]").forEach(function(el){el.style.display=mgr?"":"none"});
- dot.title=mgr?"وضع المدير — اضغط للقفل أو تغيير الرمز":"وضع المشاهد — اضغط لدخول المدير";
+ document.querySelectorAll("[data-attach-excel],[data-remove-attach]").forEach(function(el){el.style.display=mgr?"":"none"});
+ /* هيكلة مجلد درايف للمدير فقط */
+ document.querySelectorAll('.drawer-item[data-view="drive"]').forEach(function(el){el.style.display=mgr?"":"none"});
+ var driveOnly=false;
+ document.querySelectorAll(".section-card").forEach(function(card){
+  var h=card.querySelector("h2");
+  if(h&&h.textContent.indexOf("هيكلة مجلدات Drive")>=0){
+   card.style.display=mgr?"":"none";
+   var vp=document.getElementById("contentViewport");
+   if(!mgr&&vp&&vp.children.length===1)driveOnly=true;
+  }
+ });
+ if(driveOnly){var req=document.querySelector('.drawer-item[data-view="requirements"]');if(req)req.click();}
+ var bar=document.querySelector(".school-attach-bar");
+ if(bar){
+  var sa=(data()||{}).schoolAttach;
+  if(!mgr&&!sa)bar.style.display="none";else bar.style.display="";
+  if(sa&&!document.getElementById("btnViewSchoolAttach")){
+   var vb=document.createElement("button");vb.type="button";vb.id="btnViewSchoolAttach";vb.className="mini-btn";vb.textContent="عرض الشاهد";
+   vb.onclick=function(){openWitness((data()||{}).schoolAttach)};
+   var host=bar.querySelector(".mini-actions")||bar;host.appendChild(vb);
+  }
+ }
+ dot.style.display="none";
 }
 dot.style.cursor="pointer";
 dot.addEventListener("click",function(){
  if(isManager()){
   var a=prompt("وضع المدير مفعل.\nاكتب: قفل  للخروج، أو رمزاً جديداً من 4 أرقام فأكثر لتغيير رمز المدير","");
   if(a===null)return;a=a.trim();
-  if(a==="قفل"){localStorage.removeItem(ROLE_KEY);applyRole();alert("تم القفل. أنت الآن مشاهد: عرض المرفقات فقط.");}
+  if(a==="قفل"){localStorage.removeItem(ROLE_KEY);applyRole();alert("تم القفل. أنت الآن مشاهد: عرض الشاهد فقط دون إضافة أو تعديل.");}
   else if(/^\d{4,}$/.test(a)){localStorage.setItem(CODE_KEY,a);alert("تم تغيير رمز المدير.");}
   return;
  }
  var c=prompt("دخول المدير فقط لإضافة المرفقات وتعديلها.\nأدخل رمز المدير:","");
  if(c===null)return;
  if(c.trim()===managerCode()){localStorage.setItem(ROLE_KEY,"manager");applyRole();alert("تم تفعيل وضع المدير: يمكنك إضافة المرفقات وتعديلها.");}
- else alert("رمز غير صحيح. تبقى مشاهداً: عرض المرفقات فقط.");
+ else alert("رمز غير صحيح. تبقى مشاهداً: عرض الشاهد فقط دون إضافة أو تعديل.");
 });
 document.addEventListener("click",function(e){
  if(isManager())return;
@@ -3494,11 +3622,37 @@ document.addEventListener("click",function(e){
  if(b){
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   var d=data(),att=(d.attachments||{})[b.getAttribute("data-attach-id")];
-  if(att)alert("المرفق: "+(att.name||"")+(att.domain?"\nالمحور: "+att.domain:"")+(att.sizeKb?"\nالحجم: "+att.sizeKb+" كيلوبايت":"")+"\nوضع المشاهد: عرض فقط دون إضافة أو تعديل.");
+  if(att)openWitness(att);
   return;
  }
  var up=e.target.closest?e.target.closest("#btnOneUpload,#coverBtnExcel,#coverBtnPdf,#drawerBtnSurveyExcel,#drawerBtnSchedulePdf,#btnSchoolAttachFile,[data-attach-excel]"):null;
- if(up){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();alert("إضافة المرفقات للمدير فقط. أنت مشاهد: عرض فقط.");}
+ if(up){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();alert("إضافة المرفقات للمدير فقط. أنت مشاهد: عرض الشاهد فقط دون إضافة أو تعديل.");}
+},true);
+
+/* حفظ محتوى الشاهد الجديد ليعرضه المشاهد */
+var lastAttachId=null;
+document.addEventListener("click",function(e){
+ if(!isManager())return;
+ var b=e.target.closest?e.target.closest("[data-attach-id]"):null;
+ if(b)lastAttachId=b.getAttribute("data-attach-id");
+},true);
+document.addEventListener("change",function(e){
+ if(!isManager())return;
+ var inp=e.target;
+ if(!inp||!inp.files||!inp.files[0])return;
+ var isItem=inp.id==="fileItemAttach",isSchool=inp.id==="fileSchoolAttach";
+ if(!isItem&&!isSchool)return;
+ var f=inp.files[0],id=lastAttachId;
+ if(f.size>2621440||!window.FileReader)return;
+ var r=new FileReader();
+ r.onload=function(){setTimeout(function(){
+  var d=data();
+  if(isSchool&&d.schoolAttach){d.schoolAttach.dataUrl=r.result;d.schoolAttach.type=f.type||"";}
+  else if(id&&d.attachments&&d.attachments[id]){d.attachments[id].dataUrl=r.result;d.attachments[id].type=f.type||"";d.attachments[id].at=new Date().toISOString();}
+  else return;
+  try{localStorage.setItem(LS,JSON.stringify(d))}catch(err){}
+ },600);};
+ r.readAsDataURL(f);
 },true);
 function run(){document.body.appendChild(dot);readiness();fixText();applyRole();
  var tp=document.getElementById("btnTopPrint");if(tp&&!tp.dataset.report){tp.dataset.report="1";tp.textContent="تقرير الطباعة";tp.title="تقرير الجاهزية بضغطة واحدة";
