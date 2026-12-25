@@ -3344,8 +3344,7 @@
   </script>
 
 <style id="approved-14578-10">
-#coverReadiness{margin:8px auto 0;padding:7px 18px;border:1.5px solid var(--gold);border-radius:999px;background:rgba(244,214,140,.18);color:#fff;font-weight:800;width:fit-content;max-width:92%}
-#coverReadiness b{font-size:26px;color:#f4d68c}
+#coverReadiness{display:block;margin:8px auto 0;padding:3px 14px;border:1.5px solid var(--gold);border-radius:999px;background:rgba(244,214,140,.18);color:#f4d68c;font-family:inherit;font-size:16px;font-weight:800;line-height:1.4;width:fit-content;max-width:92%;cursor:default}
 #btnOneUpload{margin-top:8px;padding:7px 18px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:#fff;font-weight:800;cursor:pointer;font-family:inherit}
 #cloudDot{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline-end:10px;width:13px;height:13px;border-radius:50%;background:#c89d3c;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.3);z-index:9999}
 @media print{#cloudDot,#btnOneUpload{display:none!important}}
@@ -3359,11 +3358,11 @@ function ar(n){return Number(n).toLocaleString("ar-SA")}
 function readiness(){
  var wrap=document.querySelector(".cover-emblem-wrap");if(!wrap)return;
  var el=document.getElementById("coverReadiness");
- if(!el){el=document.createElement("div");el.id="coverReadiness";wrap.appendChild(el);
+ if(!el){el=document.createElement("button");el.type="button";el.id="coverReadiness";el.title="الجاهزية";el.setAttribute("aria-label","الجاهزية");wrap.appendChild(el);
   var b=document.createElement("button");b.type="button";b.id="btnOneUpload";b.textContent="رفع شاهد واحد — يصنّف ويربط تلقائياً";wrap.appendChild(b);
   var inp=document.createElement("input");inp.type="file";inp.hidden=true;inp.accept=".xlsx,.xls,.csv,.pdf,.doc,.docx,.png,.jpg,.jpeg";document.body.appendChild(inp);
   b.onclick=function(){inp.click()};inp.onchange=function(){if(inp.files[0])oneUpload(inp.files[0]);inp.value=""};}
- var s=stats(),h="الجاهزية <b>"+ar(s.pct)+"٪</b> — المنجز "+ar(s.done)+" من "+ar(s.total);if(el.innerHTML!==h)el.innerHTML=h;
+ var s=stats(),h=ar(s.pct)+"٪";if(el.textContent!==h)el.textContent=h;
 }
 function classify(name){
  var n=name.toLowerCase();
