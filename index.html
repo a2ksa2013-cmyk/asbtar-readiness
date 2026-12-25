@@ -3347,7 +3347,10 @@
 #coverReadiness{display:block;margin:8px auto 0;padding:3px 14px;border:1.5px solid var(--gold);border-radius:999px;background:rgba(244,214,140,.18);color:#f4d68c;font-family:inherit;font-size:16px;font-weight:800;line-height:1.4;width:fit-content;max-width:92%;cursor:default}
 #btnOneUpload{margin-top:8px;padding:7px 18px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:#fff;font-weight:800;cursor:pointer;font-family:inherit}
 #cloudDot{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline-end:10px;width:13px;height:13px;border-radius:50%;background:#c89d3c;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.3);z-index:9999}
-@media print{#cloudDot,#btnOneUpload{display:none!important}}
+#managerSignature{display:block;width:100%;max-width:260px;height:90px;margin:6px auto 2px;background:#fff;border:1px dashed var(--gold);border-radius:8px;touch-action:none}
+#btnClearSignature{margin:4px auto 0;padding:3px 14px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--maroon);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+#signatureHint{font-size:11px;color:var(--muted);font-weight:700}
+@media print{#cloudDot,#btnOneUpload,#btnClearSignature,#signatureHint{display:none!important}#managerSignature{border:0}}
 </style>
 <script id="approved-14578-10-js">
 (function(){
@@ -3433,8 +3436,33 @@ setInterval(function(){if(navigator.onLine)pull()},60000);
 var ROLE_KEY="asbtar_role",CODE_KEY="asbtar_manager_code";
 function isManager(){return localStorage.getItem(ROLE_KEY)==="manager"}
 function managerCode(){return localStorage.getItem(CODE_KEY)||"800800"}
+var SIG_KEY="asbtar_manager_signature";
+function signaturePad(){
+ var stamp=document.querySelector(".closing-sig-stamp");if(!stamp)return;
+ var mgr=isManager(),cv=document.getElementById("managerSignature");
+ if(!cv){
+  cv=document.createElement("canvas");cv.id="managerSignature";cv.width=520;cv.height=180;cv.setAttribute("aria-label","خانة توقيع المدير");
+  var hint=document.createElement("div");hint.id="signatureHint";hint.textContent="وقّع بالإصبع هنا";
+  var clr=document.createElement("button");clr.type="button";clr.id="btnClearSignature";clr.textContent="مسح التوقيع";
+  stamp.appendChild(cv);stamp.appendChild(hint);stamp.appendChild(clr);
+  var ctx=cv.getContext("2d");ctx.scale(2,2);ctx.lineWidth=2.2;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#33121f";
+  var saved=(data()||{}).managerSignature||localStorage.getItem(SIG_KEY);
+  if(saved){var img=new Image();img.onload=function(){ctx.drawImage(img,0,0,260,90)};img.src=saved;}
+  var drawing=false,last=null;
+  function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*260/r.width,y:(e.clientY-r.top)*90/r.height}}
+  function save(){try{var url=cv.toDataURL("image/png");localStorage.setItem(SIG_KEY,url);var d=data();d.managerSignature=url;localStorage.setItem(LS,JSON.stringify(d));}catch(err){}}
+  cv.addEventListener("pointerdown",function(e){if(!isManager())return;drawing=true;last=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault();});
+  cv.addEventListener("pointermove",function(e){if(!drawing||!isManager())return;var p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;e.preventDefault();});
+  function end(){if(drawing){drawing=false;save();}}
+  cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+  clr.onclick=function(){if(!isManager())return;ctx.clearRect(0,0,260,90);try{localStorage.removeItem(SIG_KEY);var d=data();delete d.managerSignature;localStorage.setItem(LS,JSON.stringify(d));}catch(err){}};
+ }
+ cv.style.pointerEvents=mgr?"auto":"none";
+ var hintEl=document.getElementById("signatureHint");if(hintEl)hintEl.style.display=mgr?"":"none";
+ var clrEl=document.getElementById("btnClearSignature");if(clrEl)clrEl.style.display=mgr?"":"none";
+}
 function applyRole(){
- var mgr=isManager();
+ var mgr=isManager();signaturePad();
  var one=document.getElementById("btnOneUpload");if(one)one.style.display=mgr?"":"none";
  document.querySelectorAll("[data-attach-id]").forEach(function(b){
   var has=b.classList.contains("has-file");
