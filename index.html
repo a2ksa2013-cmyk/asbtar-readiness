@@ -5420,5 +5420,67 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 else setTimeout(pull,800);
 })();
 </script>
+
+<style id="asbtar-approved-v39">
+:root{--maroon:#7a153f;--maroon-dark:#5c0e2e;--gold:#c99a3f;--bg:#fdf6f8;--card:#fff;--text:#33121f;--muted:#7a5a66}
+body{background:#fdf6f8!important;color:#33121f}
+#cloudSyncPill{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;bottom:auto!important;inset-inline-end:10px!important;width:14px!important;height:14px!important;min-width:14px!important;padding:0!important;border-radius:50%!important;overflow:hidden!important;color:transparent!important;font-size:0!important;background:#c99a3f!important;border:2px solid #fff!important;box-shadow:0 1px 6px rgba(0,0,0,.25);z-index:400}
+.cover-visitors-line{display:none!important}
+.cover-credit{font-size:11px!important;opacity:.85;line-height:1.5!important;margin-top:4px!important}
+.cover-stat-val{font-size:clamp(26px,8vw,42px)!important;color:#f0d48a!important;font-weight:900!important}
+#coverStatPct{font-size:clamp(38px,12vw,64px)!important}
+.cover-stats{gap:10px!important}
+.cover-countdown{font-size:13px!important;padding:6px 12px!important}
+.top-header{gap:8px!important}
+#searchInput{min-width:110px!important;flex:1!important}
+@media(max-width:640px){#btnTopSettings,#btnOpenCover{display:none!important}.header-principal-tag{display:none!important}.brand-title{white-space:normal!important}.dash-grid{grid-template-columns:1fr!important}}
+.dash-grid>*{min-height:0!important}
+[class*="progress"],progress{height:14px!important;min-height:14px!important;border-radius:999px!important}
+progress::-webkit-progress-bar{background:#f3dbe4;border-radius:999px}progress::-webkit-progress-value{background:linear-gradient(90deg,#7a153f,#c99a3f);border-radius:999px}
+table{width:100%!important;border-collapse:collapse}
+@media(max-width:640px){table,thead,tbody,tr,td,th{display:block!important;width:100%!important;box-sizing:border-box}thead{display:none!important}tr{border:1px solid #eccdd8;border-radius:14px;margin:0 0 10px;padding:8px;background:#fff}td{border:0!important;padding:6px 8px!important;word-break:break-word}}
+[class*="bag-card"],[class*="file-card"]{min-height:0!important;height:auto!important}
+[class*="filter"],[class*="tabs"]{flex-wrap:wrap!important;overflow:visible!important}
+button{min-height:44px}
+button[class*="toggle"],button[class*="done"],button[class*="status"]{min-width:64px!important;padding:10px 16px!important;margin:4px!important}
+.approved-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:linear-gradient(180deg,#fff,#fdf2f5);border:1px solid #eccdd8;border-inline-start:6px solid #7a153f;border-radius:16px;padding:10px;margin:10px}
+.approved-bar b{color:#5c0e2e}
+.approved-bar button{border:1px solid #c99a3f;background:#7a153f;color:#fff;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+.approved-bar button.alt{background:#fff;color:#7a153f}
+.approved-alert{width:100%;color:#7a153f;font-weight:700;font-size:14px}
+@media print{.top-header,.bottom-nav,#cloudSyncPill,.approved-bar,.side-drawer,.drawer-backdrop{display:none!important}body{background:#fff!important}}
+</style>
+<script id="asbtar-approved-v39-js">
+(function(){
+function nav(view){var b=document.querySelector('[data-view="'+view+'"]');if(b)b.click();}
+function fixText(root){
+ var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);var n;
+ while(n=walker.nextNode()){var s=n.nodeValue;if(!s)continue;var o=s;
+  s=s.replace(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g,'$3/$1/$2');
+  s=s.replace(/\b(\d{1,2}):(\d{2})\s*AM\b/g,'$1:$2 صباحاً').replace(/\b(\d{1,2}):(\d{2})\s*PM\b/g,'$1:$2 مساءً');
+  s=s.replace(/تم:\s*(\d+)\s*\/\s*(\d+)/g,'المنجز $2 من $1');
+  if(s!==o)n.nodeValue=s;
+ }
+}
+function addBar(){
+ var vp=document.getElementById('contentViewport');if(!vp||document.getElementById('approvedBar'))return;
+ var bar=document.createElement('div');bar.id='approvedBar';bar.className='approved-bar';
+ var pct=(document.getElementById('coverStatPct')||{}).textContent||'';
+ bar.innerHTML='<b>مسار المقوّم:</b><button type="button" data-a="welcome">الترحيب</button><button type="button" data-a="schedule">خطة اليومين</button><button type="button" data-a="evidence">الشواهد</button><button type="button" class="alt" data-a="missing">النواقص فقط</button><button type="button" class="alt" data-a="print">تقرير الطباعة</button><div class="approved-alert">تنبيه النواقص الحرجة: راجع البنود غير المنجزة أولاً قبل الزيارة'+(pct&&pct!=='—'?' — الجاهزية الحالية '+pct:'')+'</div>';
+ bar.addEventListener('click',function(e){var a=e.target.getAttribute('data-a');if(!a)return;
+  if(a==='print'){window.print();return;}
+  if(a==='missing'){nav('dashboard');setTimeout(function(){document.querySelectorAll('button').forEach(function(b){if(/ناقص|غير منجز|لم يتم/.test(b.textContent))b.scrollIntoView({behavior:'smooth',block:'center'});});},350);return;}
+  nav(a);});
+ vp.insertBefore(bar,vp.firstChild);
+}
+function run(){
+ var cd=document.getElementById('coverCountdown');
+ if(cd&&/حدّد تاريخ الزيارة/.test(cd.textContent))cd.style.display='none';
+ var s=document.getElementById('searchInput');if(s)s.placeholder='بحث شامل في الملف...';
+ var cdone=document.getElementById('coverStatDone');if(cdone){var m=/^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(cdone.textContent);if(m)cdone.textContent=m[2]+' من '+m[1];} fixText(document.body);addBar();
+}
+document.addEventListener('DOMContentLoaded',function(){run();new MutationObserver(function(){run();}).observe(document.getElementById('contentViewport')||document.body,{childList:true,subtree:false});});
+})();
+</script>
 </body>
 </html>
