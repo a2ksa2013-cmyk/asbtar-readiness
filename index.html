@@ -784,6 +784,19 @@
       flex: 0 0 auto;
     }
 
+    .attach-icon-btn.viewer-view-btn {
+      min-height: 30px;
+      padding: 0 10px;
+      font-size: 11px;
+      gap: 5px;
+      max-width: none;
+    }
+
+    .attach-icon-btn.viewer-view-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
     .circle-actions {
       flex: 0 0 auto;
       display: inline-flex;
@@ -3611,7 +3624,8 @@ function openWitness(att){
  if(src&&(/image\//.test(type)||/^data:image\//.test(src)||/\.(png|jpe?g|gif|webp)(\?|$)/i.test(src)))body='<img alt="الشاهد المرفق" src="'+escHtml(src)+'">';
  else if(src&&(/pdf/.test(type)||/^data:application\/pdf/.test(src)||/\.pdf(\?|$)/i.test(src)))body='<iframe title="الشاهد المرفق" src="'+escHtml(src)+'"></iframe>';
  else if(src)body='<p><a href="'+escHtml(src)+'" target="_blank" rel="noopener">فتح الشاهد للعرض</a></p>';
- else body='<p>هذا الشاهد مسجل باسمه وبياناته، ولم يُحفظ محتوى ملفه للعرض. يعيد المدير رفعه ليظهر هنا للمشاهد.</p>';
+ else if(att)body='<p>هذا الشاهد مسجل باسمه وبياناته، ولم يُحفظ محتوى ملفه للعرض. يعيد المدير رفعه ليظهر هنا للمشاهد.</p>';
+ else body='<p>لا يوجد شاهد مرفق لهذا البند بعد.</p>';
  var meta=[];
  if(att&&att.domain)meta.push("المحور: "+escHtml(att.domain));
  if(att&&att.sizeKb)meta.push("الحجم: "+ar(att.sizeKb)+" كيلوبايت");
@@ -3684,13 +3698,23 @@ function applyRole(){
  var mgr=isManager();signaturePad();ensureLogin();transformDownloads();
  var one=document.getElementById("btnOneUpload");if(one)one.style.display=mgr?"":"none";
  document.querySelectorAll("[data-attach-id]").forEach(function(b){
-  var has=b.classList.contains("has-file");
   var span=b.querySelector("span");
+  var svg=b.querySelector("svg");
   if(span&&!b.dataset.origLabel)b.dataset.origLabel=span.textContent;
-  if(!mgr&&!has){b.style.display="none";}
-  else{b.style.display="";}
-  if(!mgr&&has){b.title="عرض الشاهد";if(span)span.textContent="عرض الشاهد";}
-  if(mgr&&span&&b.dataset.origLabel)span.textContent=b.dataset.origLabel;
+  if(svg&&!b.dataset.origIcon)b.dataset.origIcon=svg.innerHTML;
+  b.style.display="";
+  if(!mgr){
+   b.classList.add("viewer-view-btn");
+   b.title="عرض الشاهد";
+   b.setAttribute("aria-label","عرض الشاهد");
+   if(span)span.textContent="عرض الشاهد";
+   if(svg)svg.innerHTML='<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
+  }else{
+   b.classList.remove("viewer-view-btn");
+   b.removeAttribute("aria-label");
+   if(span&&b.dataset.origLabel)span.textContent=b.dataset.origLabel;
+   if(svg&&b.dataset.origIcon)svg.innerHTML=b.dataset.origIcon;
+  }
  });
  ["coverBtnExcel","coverBtnPdf","drawerBtnSurveyExcel","drawerBtnSchedulePdf","btnSchoolAttachFile","btnSchoolClearAttach","inlinePdfUpload","inlinePdfClear","btnSaveSchool","btnClearSchool","btnSaveTeamNames","btnClearTeamNames"].forEach(function(id){
   var el=document.getElementById(id);if(el)el.style.display=mgr?"":"none";});
@@ -3709,13 +3733,16 @@ function applyRole(){
  if(driveOnly){var req=document.querySelector('.drawer-item[data-view="requirements"]');if(req)req.click();}
  var bar=document.querySelector(".school-attach-bar");
  if(bar){
-  var sa=(data()||{}).schoolAttach;
-  if(!mgr&&!sa)bar.style.display="none";else bar.style.display="";
-  if(sa&&!document.getElementById("btnViewSchoolAttach")){
-   var vb=document.createElement("button");vb.type="button";vb.id="btnViewSchoolAttach";vb.className="mini-btn";vb.textContent="عرض الشاهد";
-   vb.onclick=function(){openWitness((data()||{}).schoolAttach)};
+  bar.style.display="";
+  var vb=document.getElementById("btnViewSchoolAttach");
+  if(!vb){
+   vb=document.createElement("button");vb.type="button";vb.id="btnViewSchoolAttach";vb.className="mini-btn";
+   vb.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> عرض الشاهد';
+   vb.setAttribute("aria-label","عرض الشاهد");
+   vb.onclick=function(){openWitness((data()||{}).schoolAttach||null)};
    var host=bar.querySelector(".mini-actions")||bar;host.appendChild(vb);
   }
+  vb.style.display=mgr?"none":"";
  }
  dot.style.display="none";
 }
@@ -3739,7 +3766,7 @@ document.addEventListener("click",function(e){
  if(b){
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   var d=data(),att=(d.attachments||{})[b.getAttribute("data-attach-id")];
-  if(att)openWitness(att);
+  openWitness(att||null);
   return;
  }
  var up=e.target.closest?e.target.closest("#btnOneUpload,#coverBtnExcel,#coverBtnPdf,#drawerBtnSurveyExcel,#drawerBtnSchedulePdf,#btnSchoolAttachFile,[data-attach-excel]"):null;
