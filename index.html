@@ -3439,7 +3439,8 @@ select.mini-btn{font-family:inherit}
 .witness-card img,.witness-card iframe{max-width:100%;width:100%;border:0;border-radius:8px}
 .witness-card iframe{height:55dvh}
 .witness-close{margin-top:12px;padding:6px 22px;border-radius:999px;border:1.5px solid var(--gold);background:var(--gold-light);color:var(--maroon-dark);font-family:inherit;font-weight:800;cursor:pointer}
-@media print{#cloudDot,#btnOneUpload,#btnClearSignature,#signatureHint,#coverLoginSelect{display:none!important}#managerSignature{border:0}}
+.schedule-select{font:inherit;color:inherit;background:#fffdf8;border:1px solid var(--gold);border-radius:7px;padding:2px 4px;width:100%;max-width:100%;cursor:pointer}
+@media print{#cloudDot,#btnOneUpload,#btnClearSignature,#signatureHint,#coverLoginSelect{display:none!important}#managerSignature{border:0}.schedule-select{border:0;background:transparent;appearance:none;-webkit-appearance:none;padding:0}}
 </style>
 <script id="approved-14578-10-js">
 (function(){
@@ -3733,12 +3734,59 @@ document.addEventListener("change",function(e){
  },600);};
  r.readAsDataURL(f);
 },true);
-function run(){document.body.appendChild(dot);readiness();fixText();applyRole();
+/* الجدول الزمني: النشاط والمنفذ قوائم منسدلة مع حفظ دائم */
+var SCHEDULE_ACTIVITIES=[
+ "استقبال فريق التقويم والترحيب بهم","استقبال الفريق ومتابعة ما تم استكماله من النواقص",
+ "عرض نبذة المدرسة وخطة التهيئة ومؤشرات الجاهزية","جولة في المبنى ومرافقه والاطلاع على الأمن والسلامة",
+ "زيارات صفية وملاحظة ممارسات التعلم والتعليم","زيارات صفية تكميلية في مواد وصفوف مختلفة",
+ "استراحة وملاحظة بيئة المدرسة وانضباط الطلاب","استراحة ومتابعة الأنشطة وبيئة المدرسة",
+ "فحص السجلات الأساسية وشواهد الإدارة المدرسية","مقابلات مدير المدرسة والموجه الطلابي والمعلمين",
+ "مراجعة مصفوفة الشواهد ونواتج التعلم ونتائج نافس","اجتماع ختامي لليوم الأول وتحديد نواقص اليوم الثاني",
+ "مقابلات الطلاب وأولياء الأمور والشراكة المجتمعية","فحص شواهد التعلم والتعليم والتقويم والتحصيل",
+ "مراجعة التقويم الذاتي وخطة التحسين والتطوير المهني","التدقيق النهائي للسجلات والشواهد واستكمال النواقص",
+ "عرض النتائج الأولية ومناقشة نقاط القوة وفرص التحسين","الخاتمة وكلمة الشكر وتوقيع مدير المدرسة",
+ "مراجعة الخطة التشغيلية وبرامجها","فحص ملفات المعلمين والتطوير المهني",
+ "متابعة الانضباط والحضور والغياب","لقاء فريق التقويم مع لجان المدرسة","جولة في المعامل ومصادر التعلم","اجتماع متابعة النواقص"];
+var SCHEDULE_EXECUTORS=[
+ "مدير المدرسة","الإدارة","لجنة الأمن والسلامة","الفريق","اللجان المدرسية","لجنة التميز",
+ "الإدارة والفريق","الموجه الطلابي","منسق التوثيق","وكيل المدرسة","رائد النشاط","أمين مصادر التعلم","المعلمون","أولياء الأمور"];
+function scheduleSelect(options,value,label){
+ var opts=options.slice();if(value&&opts.indexOf(value)<0)opts.unshift(value);
+ return '<select class="schedule-select" aria-label="'+escHtml(label)+'">'+opts.map(function(o){
+  return '<option value="'+escHtml(o)+'"'+(o===value?' selected':'')+'>'+escHtml(o)+'</option>'}).join("")+'</select>';
+}
+function scheduleDropdowns(){
+ document.querySelectorAll(".section-card table").forEach(function(table){
+  var heads=Array.prototype.map.call(table.querySelectorAll("thead th"),function(th){return th.textContent.trim()});
+  var ai=heads.indexOf("النشاط"),ei=heads.indexOf("المنفذ");
+  if(ai<0||ei<0)return;
+  var saved=(data()||{}).scheduleChoices||{};
+  table.querySelectorAll("tbody tr").forEach(function(tr){
+   var cells=tr.querySelectorAll("td");if(cells.length<=Math.max(ai,ei))return;
+   if(cells[ai].querySelector("select.schedule-select"))return;
+   var key=(cells[0].textContent.trim()+"|"+cells[1].textContent.trim());
+   var choice=saved[key]||{};
+   var activity=choice.activity||cells[ai].textContent.trim();
+   var executor=choice.executor||cells[ei].textContent.trim();
+   cells[ai].innerHTML=scheduleSelect(SCHEDULE_ACTIVITIES,activity,"النشاط");
+   cells[ei].innerHTML=scheduleSelect(SCHEDULE_EXECUTORS,executor,"المنفذ");
+   var aSel=cells[ai].querySelector("select"),eSel=cells[ei].querySelector("select");
+   function saveChoice(){
+    var d=data();d.scheduleChoices=d.scheduleChoices||{};
+    d.scheduleChoices[key]={activity:aSel.value,executor:eSel.value};
+    try{localStorage.setItem(LS,JSON.stringify(d))}catch(err){}
+   }
+   aSel.addEventListener("change",saveChoice);
+   eSel.addEventListener("change",saveChoice);
+  });
+ });
+}
+function run(){document.body.appendChild(dot);readiness();fixText();applyRole();scheduleDropdowns();
  var tp=document.getElementById("btnTopPrint");if(tp&&!tp.dataset.report){tp.dataset.report="1";tp.textContent="تقرير الطباعة";tp.title="تقرير الجاهزية بضغطة واحدة";
   tp.addEventListener("click",function(e){e.stopImmediatePropagation();e.preventDefault();report()},true);}
  setTimeout(pull,800);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
-var obs=new MutationObserver(function(){obs.disconnect();fixText();readiness();applyRole();obs.observe(document.documentElement,{childList:true,subtree:true})});obs.observe(document.documentElement,{childList:true,subtree:true});
+var obs=new MutationObserver(function(){obs.disconnect();fixText();readiness();applyRole();scheduleDropdowns();obs.observe(document.documentElement,{childList:true,subtree:true})});obs.observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 </body>
