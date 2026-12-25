@@ -3432,7 +3432,7 @@ setInterval(function(){if(navigator.onLine)pull()},60000);
 
 /* صلاحيات المرفقات: المدير فقط يضيف ويعدل، والمشاهد يعرض فقط */
 var ROLE_KEY="asbtar_role",CODE_KEY="asbtar_manager_code";
-function isManager(){return sessionStorage.getItem(ROLE_KEY)==="manager"}
+function isManager(){return localStorage.getItem(ROLE_KEY)==="manager"}
 function managerCode(){return localStorage.getItem(CODE_KEY)||"800800"}
 function applyRole(){
  var mgr=isManager();
@@ -3452,13 +3452,13 @@ dot.addEventListener("click",function(){
  if(isManager()){
   var a=prompt("وضع المدير مفعل.\nاكتب: قفل  للخروج، أو رمزاً جديداً من 4 أرقام فأكثر لتغيير رمز المدير","");
   if(a===null)return;a=a.trim();
-  if(a==="قفل"){sessionStorage.removeItem(ROLE_KEY);applyRole();alert("تم القفل. أنت الآن مشاهد: عرض المرفقات فقط.");}
+  if(a==="قفل"){localStorage.removeItem(ROLE_KEY);applyRole();alert("تم القفل. أنت الآن مشاهد: عرض المرفقات فقط.");}
   else if(/^\d{4,}$/.test(a)){localStorage.setItem(CODE_KEY,a);alert("تم تغيير رمز المدير.");}
   return;
  }
  var c=prompt("دخول المدير فقط لإضافة المرفقات وتعديلها.\nأدخل رمز المدير:","");
  if(c===null)return;
- if(c.trim()===managerCode()){sessionStorage.setItem(ROLE_KEY,"manager");applyRole();alert("تم تفعيل وضع المدير: يمكنك إضافة المرفقات وتعديلها.");}
+ if(c.trim()===managerCode()){localStorage.setItem(ROLE_KEY,"manager");applyRole();alert("تم تفعيل وضع المدير: يمكنك إضافة المرفقات وتعديلها.");}
  else alert("رمز غير صحيح. تبقى مشاهداً: عرض المرفقات فقط.");
 });
 document.addEventListener("click",function(e){
