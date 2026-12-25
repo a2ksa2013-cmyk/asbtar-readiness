@@ -3429,12 +3429,56 @@ function pull(){fetch(SB+"/rest/v1/campaign_state?id=eq."+ROW+"&select=data,upda
 try{var orig=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(k===LS&&!applying){clearTimeout(timer);timer=setTimeout(push,1500);readiness()}}}catch(e){}
 window.addEventListener("online",function(){push();pull()});
 setInterval(function(){if(navigator.onLine)pull()},60000);
-function run(){document.body.appendChild(dot);readiness();fixText();
+
+/* صلاحيات المرفقات: المدير فقط يضيف ويعدل، والمشاهد يعرض فقط */
+var ROLE_KEY="asbtar_role",CODE_KEY="asbtar_manager_code";
+function isManager(){return sessionStorage.getItem(ROLE_KEY)==="manager"}
+function managerCode(){return localStorage.getItem(CODE_KEY)||"800800"}
+function applyRole(){
+ var mgr=isManager();
+ var one=document.getElementById("btnOneUpload");if(one)one.style.display=mgr?"":"none";
+ document.querySelectorAll("[data-attach-id]").forEach(function(b){
+  var has=b.classList.contains("has-file");
+  if(!mgr&&!has)b.style.display="none";else b.style.display="";
+  if(!mgr&&has)b.title="عرض المرفق";
+ });
+ ["coverBtnExcel","coverBtnPdf","drawerBtnSurveyExcel","drawerBtnSchedulePdf","btnSchoolAttachFile"].forEach(function(id){
+  var el=document.getElementById(id);if(el)el.style.display=mgr?"":"none";});
+ document.querySelectorAll("[data-attach-excel]").forEach(function(el){el.style.display=mgr?"":"none"});
+ dot.title=mgr?"وضع المدير — اضغط للقفل أو تغيير الرمز":"وضع المشاهد — اضغط لدخول المدير";
+}
+dot.style.cursor="pointer";
+dot.addEventListener("click",function(){
+ if(isManager()){
+  var a=prompt("وضع المدير مفعل.\nاكتب: قفل  للخروج، أو رمزاً جديداً من 4 أرقام فأكثر لتغيير رمز المدير","");
+  if(a===null)return;a=a.trim();
+  if(a==="قفل"){sessionStorage.removeItem(ROLE_KEY);applyRole();alert("تم القفل. أنت الآن مشاهد: عرض المرفقات فقط.");}
+  else if(/^\d{4,}$/.test(a)){localStorage.setItem(CODE_KEY,a);alert("تم تغيير رمز المدير.");}
+  return;
+ }
+ var c=prompt("دخول المدير فقط لإضافة المرفقات وتعديلها.\nأدخل رمز المدير:","");
+ if(c===null)return;
+ if(c.trim()===managerCode()){sessionStorage.setItem(ROLE_KEY,"manager");applyRole();alert("تم تفعيل وضع المدير: يمكنك إضافة المرفقات وتعديلها.");}
+ else alert("رمز غير صحيح. تبقى مشاهداً: عرض المرفقات فقط.");
+});
+document.addEventListener("click",function(e){
+ if(isManager())return;
+ var b=e.target.closest?e.target.closest("[data-attach-id]"):null;
+ if(b){
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  var d=data(),att=(d.attachments||{})[b.getAttribute("data-attach-id")];
+  if(att)alert("المرفق: "+(att.name||"")+(att.domain?"\nالمحور: "+att.domain:"")+(att.sizeKb?"\nالحجم: "+att.sizeKb+" كيلوبايت":"")+"\nوضع المشاهد: عرض فقط دون إضافة أو تعديل.");
+  return;
+ }
+ var up=e.target.closest?e.target.closest("#btnOneUpload,#coverBtnExcel,#coverBtnPdf,#drawerBtnSurveyExcel,#drawerBtnSchedulePdf,#btnSchoolAttachFile,[data-attach-excel]"):null;
+ if(up){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();alert("إضافة المرفقات للمدير فقط. أنت مشاهد: عرض فقط.");}
+},true);
+function run(){document.body.appendChild(dot);readiness();fixText();applyRole();
  var tp=document.getElementById("btnTopPrint");if(tp&&!tp.dataset.report){tp.dataset.report="1";tp.textContent="تقرير الطباعة";tp.title="تقرير الجاهزية بضغطة واحدة";
   tp.addEventListener("click",function(e){e.stopImmediatePropagation();e.preventDefault();report()},true);}
  setTimeout(pull,800);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
-var obs=new MutationObserver(function(){obs.disconnect();fixText();readiness();obs.observe(document.documentElement,{childList:true,subtree:true})});obs.observe(document.documentElement,{childList:true,subtree:true});
+var obs=new MutationObserver(function(){obs.disconnect();fixText();readiness();applyRole();obs.observe(document.documentElement,{childList:true,subtree:true})});obs.observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 </body>
