@@ -852,6 +852,17 @@
       color: #5a2d82;
     }
 
+
+    .qb-question { padding: 6px 8px; border: 1px solid #efe4cf; border-radius: 8px; background: #fcfaf5; margin-bottom: 5px; }
+    .qb-q-text { font-size: 11px; line-height: 1.4; color: var(--text); font-weight: 700; margin-bottom: 5px; }
+    .qb-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px; }
+    .qb-opt { min-height: 24px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--gold-light); color: var(--maroon-dark); font-size: 10.5px; font-weight: 700; cursor: pointer; text-align: right; line-height: 1.35; }
+    .qb-opt.is-correct { background: #e6f6ec; border-color: var(--done); color: var(--done); }
+    .qb-opt.is-wrong { background: #fdecec; border-color: #e6b8b8; color: #8f1d1d; }
+    .qb-feedback { font-size: 10.5px; font-weight: 700; margin-top: 5px; color: var(--maroon-dark); }
+    .qb-feedback.ok { color: var(--done); }
+    .qb-feedback.no { color: #8f1d1d; }
+
     .pdf-box {
       display: flex;
       align-items: center;
@@ -1437,7 +1448,7 @@
       <button type="button" class="drawer-item" data-view="interview">
         <span class="drawer-item-left">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
-          <span>٤. مقابلة المدير</span>
+          <span>٤. بنك الأسئلة</span>
         </span>
       </button>
 
@@ -1681,26 +1692,40 @@
       "53. استمارات وملفات المقابلات والزيارات الصفية (مدير المدرسة، الوكيل، الموجه الطلابي، المعلمون، المتعلمون، الزيارة الصفية)"
     ];
 
-    const INTERVIEW_ITEMS = [
+    const QUESTION_BANK = [
       {
-        id: "int_1",
-        num: "١",
-        topic: "مقابلة مدير المدرسة: الخطة التشغيلية، متابعة التحسين، استقطاب الكوادر، الميزانية، خطة التعلم الإلكتروني"
+        role: "مدير المدرسة",
+        questions: [
+          { id: "qb_p1", q: "على ماذا تُبنى الخطة التشغيلية للمدرسة؟", options: ["التقويم الذاتي ونواتج التعلم وأولويات التحسين", "رغبات فردية دون بيانات", "نسخ خطة مدرسة أخرى", "الأنشطة المتاحة فقط"], answer: 0 },
+          { id: "qb_p2", q: "كيف تتابع تنفيذ خطة التحسين؟", options: ["بنهاية العام فقط", "بمؤشرات ومسؤول وموعد ومراجعة دورية موثقة", "بالانطباع العام", "عند طلب الإدارة فقط"], answer: 1 },
+          { id: "qb_p3", q: "ما أساس استقطاب الكوادر وتوزيع المهام؟", options: ["الأقدمية فقط", "القرب الشخصي", "الاحتياج الفعلي والكفايات والأداء", "من يطلب أولاً"], answer: 2 },
+          { id: "qb_p4", q: "كيف تُصرف ميزانية المدرسة؟", options: ["حسب الأولويات المرتبطة بالخطة مع توثيق ومتابعة أثر", "بالتساوي على الجميع", "على المظاهر أولاً", "دون خطة مسبقة"], answer: 0 },
+          { id: "qb_p5", q: "ما مؤشر نجاح خطة التعلم الإلكتروني؟", options: ["عدد الأجهزة فقط", "توظيف المنصات وقياس أثرها في تعلم الطلاب", "كثرة الروابط المرسلة", "وجود حسابات للمعلمين"], answer: 1 },
+          { id: "qb_p6", q: "عند انخفاض نتائج نافس، ما الإجراء الأول؟", options: ["لوم الطلاب", "إخفاء النتائج", "تحليل الفجوات وبناء خطة علاجية ومتابعتها", "زيادة الاختبارات فقط"], answer: 2 },
+          { id: "qb_p7", q: "هدف مجتمعات التعلم المهنية؟", options: ["تبادل الخبرات وتحسين ممارسات التدريس بناء على الأدلة", "اجتماعات شكلية", "توزيع أعمال إدارية", "إعداد محاضر فقط"], answer: 0 },
+          { id: "qb_p8", q: "كيف تُبنى شراكة فاعلة مع الأسرة؟", options: ["رسائل عامة متباعدة", "تواصل منتظم ومشاركة في متابعة تعلم الأبناء وسلوكهم", "دعوة عند المشكلات فقط", "نشر صور الأنشطة"], answer: 1 },
+          { id: "qb_p9", q: "ما ركيزة الأمن والسلامة في المدرسة؟", options: ["وجود طفايات فقط", "خطط إخلاء وتدريب وصيانة وقائية ومتابعة موثقة", "إغلاق المخارج", "تنبيه شفهي سنوي"], answer: 1 },
+          { id: "qb_p10", q: "كيف تحفّز المعلمين على التطوير المهني؟", options: ["بالعقوبات", "بتجاهل المتميزين", "بخطط تطوير فردية وتقدير ومجتمعات تعلم", "بمهام إضافية دون دعم"], answer: 2 },
+          { id: "qb_p11", q: "كيف توظّف البيانات في اتخاذ القرار؟", options: ["تحليل مؤشرات الحضور والتحصيل والسلوك وربطها بإجراءات تحسين", "حفظها في ملفات فقط", "عرضها دون تحليل", "الاعتماد على الذاكرة"], answer: 0 },
+          { id: "qb_p12", q: "ما صفة التقويم الذاتي الجيد؟", options: ["مبالغة في التقدير", "صدق مبني على شواهد ومؤشرات وخطة تحسين", "نسخ تقويم سابق", "تقدير بلا أدلة"], answer: 1 }
+        ]
       },
       {
-        id: "int_2",
-        num: "٢",
-        topic: "مقابلة الموجه الطلابي: القيم والهوية، الوقاية من التنمر، السلوك والمواظبة، إشراك الأسرة، نواتج التعلم"
-      },
-      {
-        id: "int_3",
-        num: "٣",
-        topic: "مقابلة المعلمين: العلاقات الإيجابية، التطوير المهني، استراتيجيات التدريس، المهارات العاطفية والاجتماعية، توظيف التقويم"
-      },
-      {
-        id: "int_4",
-        num: "٤",
-        topic: "مقابلة المتعلمين وتقييم الزيارة الصفية: مصادر وأنشطة التعلم، تطبيق المعرفة، القراءة والكتابة والمهارات العددية، التفكير وحل المشكلات، التغذية الراجعة والثقة بالنفس"
+        role: "الموجه الطلابي",
+        questions: [
+          { id: "qb_c1", q: "كيف تُعزَّز القيم والهوية لدى الطلاب؟", options: ["بأنشطة مقصودة وقدوة ومتابعة أثرها", "بلوحات فقط", "بمحاضرة سنوية", "بتركها للأسرة وحدها"], answer: 0 },
+          { id: "qb_c2", q: "ما التعامل الصحيح مع التنمر؟", options: ["تجاهله حتى ينتهي", "وقاية واكتشاف مبكر وتدخل وتوثيق ومتابعة", "معاقبة الجميع", "نقل الطالب فوراً"], answer: 1 },
+          { id: "qb_c3", q: "كيف تُدار قواعد السلوك بفاعلية؟", options: ["عقوبات فقط", "قواعد إيجابية معلنة وتعزيز ومتابعة عادلة", "تغييرها كل أسبوع", "تركها دون إعلان"], answer: 1 },
+          { id: "qb_c4", q: "ما إجراء تحسين المواظبة؟", options: ["رصد مبكر للغياب وتواصل مع الأسرة ودراسة الأسباب", "خصم درجات فقط", "انتظار نهاية الفصل", "إعلان أسماء الغائبين"], answer: 0 },
+          { id: "qb_c5", q: "كيف تُشرك الأسرة في الإرشاد؟", options: ["عند الأزمات فقط", "تواصل منتظم وخطط مشتركة لمتابعة الطالب", "رسائل تحذير فقط", "اجتماع سنوي عام"], answer: 1 },
+          { id: "qb_c6", q: "كيف تدعم الطلاب المتعثرين دراسياً؟", options: ["تشخيص أسباب التعثر وخطة دعم ومتابعة تقدمهم", "إعادة الاختبار فقط", "مقارنتهم بزملائهم", "تركهم للمعلم وحده"], answer: 0 },
+          { id: "qb_c7", q: "ما أساس التعامل مع الحالة الفردية؟", options: ["نشر تفاصيلها", "سرية تامة وخطة إرشادية ومتابعة موثقة", "حكم سريع من موقف واحد", "إحالة فورية دائماً"], answer: 1 },
+          { id: "qb_c8", q: "هدف التوجيه الأكاديمي والمهني؟", options: ["اختيار مسار الطالب عنه", "مساعدته على اكتشاف ميوله واتخاذ قرار مستنير", "توجيه الجميع لمسار واحد", "تأجيله لنهاية المرحلة"], answer: 1 },
+          { id: "qb_c9", q: "متى تُحال الحالة لجهة مختصة؟", options: ["عند تجاوزها اختصاص المدرسة أو وجود خطر على الطالب", "في كل حالة بسيطة", "لا تُحال أبداً", "عند طلب الزملاء"], answer: 0 },
+          { id: "qb_c10", q: "كيف تعالج الغياب المتكرر؟", options: ["بالتهديد فقط", "دراسة الأسباب مع الأسرة وخطة تدخل ومتابعة", "تجاهله إن كان متفوقاً", "حسمه بإنذار واحد"], answer: 1 },
+          { id: "qb_c11", q: "كيف ترعى الطلاب المتفوقين والموهوبين؟", options: ["تكليفهم بمهام إضافية مملة", "برامج إثرائية ومسابقات ومتابعة نموهم", "تركهم دون دعم", "مقارنتهم بغيرهم"], answer: 1 },
+          { id: "qb_c12", q: "كيف تقيس أثر البرامج الإرشادية؟", options: ["بعدّ الحضور فقط", "بمؤشرات قبلية وبعدية في السلوك والمواظبة والتحصيل", "بانطباع المنفذ", "بعدد الصور الموثقة"], answer: 1 }
+        ]
       }
     ];
 
@@ -1754,6 +1779,7 @@
       checks: {},
       driveStatus: {},
       interviewStatus: {},
+      questionBankAnswers: {},
       attachments: {},
       schoolAttach: null,
       teamMembers: ["", "", ""],
@@ -1878,6 +1904,8 @@
           state.driveStatus = parsed.driveStatus && typeof parsed.driveStatus === "object" ? parsed.driveStatus : {};
           state.interviewStatus =
             parsed.interviewStatus && typeof parsed.interviewStatus === "object" ? parsed.interviewStatus : {};
+          state.questionBankAnswers =
+            parsed.questionBankAnswers && typeof parsed.questionBankAnswers === "object" ? parsed.questionBankAnswers : {};
           state.attachments = parsed.attachments && typeof parsed.attachments === "object" ? parsed.attachments : {};
           state.schoolAttach = parsed.schoolAttach || null;
           state.teamMembers =
@@ -1916,6 +1944,7 @@
             checks: state.checks,
             driveStatus: state.driveStatus,
             interviewStatus: state.interviewStatus,
+            questionBankAnswers: state.questionBankAnswers,
             attachments: state.attachments,
             schoolAttach: state.schoolAttach,
             teamMembers: state.teamMembers,
@@ -2773,70 +2802,104 @@
       const card = document.createElement("section");
       card.className = "section-card";
 
-      const filtered = INTERVIEW_ITEMS.filter((item) =>
-        matchesQuery(`${item.num} ${item.topic} ${state.interviewStatus[item.id] || "جاهز"}`)
-      );
+      const groups = QUESTION_BANK.map((group) => ({
+        role: group.role,
+        questions: group.questions.filter((item) =>
+          matchesQuery(`${group.role} ${item.q} ${item.options.join(" ")}`)
+        )
+      })).filter((group) => group.questions.length);
+
+      const allQuestions = QUESTION_BANK.flatMap((group) => group.questions);
+      const answered = allQuestions.filter((item) => state.questionBankAnswers[item.id] !== undefined);
+      const correct = answered.filter((item) => state.questionBankAnswers[item.id] === item.answer).length;
+      const pct = allQuestions.length ? Math.round((correct / allQuestions.length) * 100) : 0;
 
       card.innerHTML = `
-        ${buildPrintHeaderHtml("٤. مقابلة مدير المدرسة والمنسوبين والمتعلمين")}
+        ${buildPrintHeaderHtml("٤. بنك أسئلة المدير والموجه الطلابي")}
         <div class="section-head">
-          <h2 class="section-title">٤. مقابلة مدير المدرسة والمنسوبين والمتعلمين</h2>
+          <h2 class="section-title">٤. بنك أسئلة المدير والموجه الطلابي</h2>
           <div class="mini-actions">
-            ${createPrintButtonHtml("مقابلة المدير والمنسوبين")}
-            <span class="tag">${filtered.length} محاور</span>
+            ${createPrintButtonHtml("بنك الأسئلة")}
+            <button type="button" class="mini-btn danger" data-qb-reset>إعادة المحاولة</button>
+            <span class="tag">النتيجة: ${correct} من ${allQuestions.length} (${pct}٪) • أُجيب ${answered.length}</span>
           </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>م</th>
-                <th>المحور</th>
-                <th>الحالة (جاهز / جزئي / ورقي)</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${
-                filtered.length
-                  ? filtered
-                      .map((item) => {
-                        const val = state.interviewStatus[item.id] || "جاهز";
-                        const stCls =
-                          val === "جاهز"
-                            ? "st-ready"
-                            : val === "جزئي"
-                            ? "st-partial"
-                            : "st-paper";
+        ${
+          groups.length
+            ? groups
+                .map((group) => {
+                  const gAnswered = group.questions.filter(
+                    (item) => state.questionBankAnswers[item.id] !== undefined
+                  );
+                  const gCorrect = gAnswered.filter(
+                    (item) => state.questionBankAnswers[item.id] === item.answer
+                  ).length;
+                  return `
+                    <div class="sub-group-title">
+                      <span>أسئلة ${group.role}</span>
+                      <span class="tag">${gCorrect} من ${group.questions.length}</span>
+                    </div>
+                    ${group.questions
+                      .map((item, idx) => {
+                        const chosen = state.questionBankAnswers[item.id];
+                        const done = chosen !== undefined;
+                        const isRight = done && chosen === item.answer;
                         return `
-                          <tr>
-                            <td>${item.num}</td>
-                            <td>${item.topic}</td>
-                            <td>
-                              <select class="status-select ${stCls}" data-interview-id="${item.id}">
-                                <option value="جاهز" ${val === "جاهز" ? "selected" : ""}>جاهز</option>
-                                <option value="جزئي" ${val === "جزئي" ? "selected" : ""}>جزئي</option>
-                                <option value="ورقي" ${val === "ورقي" ? "selected" : ""}>ورقي</option>
-                              </select>
-                            </td>
-                          </tr>
+                          <div class="qb-question">
+                            <div class="qb-q-text">${idx + 1}. ${item.q}</div>
+                            <div class="qb-opts">
+                              ${item.options
+                                .map((opt, oi) => {
+                                  const cls = done
+                                    ? oi === item.answer
+                                      ? " is-correct"
+                                      : oi === chosen
+                                      ? " is-wrong"
+                                      : ""
+                                    : "";
+                                  return `<button type="button" class="qb-opt${cls}" data-qb-id="${item.id}" data-qb-opt="${oi}">${opt}</button>`;
+                                })
+                                .join("")}
+                            </div>
+                            ${
+                              done
+                                ? `<div class="qb-feedback ${isRight ? "ok" : "no"}">${
+                                    isRight ? "✓ إجابة صحيحة" : `✗ إجابة خاطئة — الصحيحة: ${item.options[item.answer]}`
+                                  }</div>`
+                                : ""
+                            }
+                          </div>
                         `;
                       })
-                      .join("")
-                  : `<tr><td colspan="3" class="empty-note">لا توجد محاور مطابقة للبحث</td></tr>`
-              }
-            </tbody>
-          </table>
-        </div>
+                      .join("")}
+                  `;
+                })
+                .join("")
+            : `<div class="empty-note">لا توجد أسئلة مطابقة للبحث</div>`
+        }
       `;
 
-      card.querySelectorAll("[data-interview-id]").forEach((sel) => {
-        sel.addEventListener("change", () => {
-          state.interviewStatus[sel.dataset.interviewId] = sel.value;
+      card.querySelectorAll("[data-qb-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const viewport = document.getElementById("contentViewport");
+          const scrollTop = viewport ? viewport.scrollTop : 0;
+          state.questionBankAnswers[btn.dataset.qbId] = parseInt(btn.dataset.qbOpt, 10);
           saveState();
           render();
-          showToast(`تم تحديث حالة المقابلة إلى: ${sel.value}`);
+          const vp = document.getElementById("contentViewport");
+          if (vp) vp.scrollTop = scrollTop;
         });
       });
+
+      const resetBtn = card.querySelector("[data-qb-reset]");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          state.questionBankAnswers = {};
+          saveState();
+          render();
+          showToast("تمت إعادة بنك الأسئلة");
+        });
+      }
 
       bindPrintButtons(card);
       return card;
